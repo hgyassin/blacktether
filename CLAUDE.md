@@ -44,7 +44,7 @@ npm install
 npm run dev        # http://localhost:5173 (form submissions are simulated in dev)
 npm run typecheck
 npm run build      # tsc -b && vite build → dist/
-npm run preview    # serve dist/ on :4173
+npm run preview    # serve dist/ on :4173 (use /privacy/, /terms/, /book/ with a trailing slash locally; Vercel serves them without)
 ```
 
 Useful URL flags:
@@ -84,7 +84,8 @@ src/
   styles/tailwind.css (tokens, variants, utilities), _tokens.scss, _glass.scss
 public/
   plates/          graded background plates (webp + jpg, 1024/1600/2560) and depth maps
-  video/           exported cinematic loops (MP4 H.264 + WebM VP9, 16:9 and 9:16) + posters
+  video/           cinematic loops rendered from the scene: 720p web versions (MP4 + WebM, 16:9 and 9:16) + posters;
+                   video/master/ holds the 1080p masters for sharing and ads
   og-image.jpg, favicon.svg
 scripts/build-plates.py  regenerates plates + heuristic depth maps from source photos
 docs/
@@ -289,7 +290,8 @@ bloom problems. Use `?tier=high&capture` and `__wfEngine.captureFrame(t, time, d
 **Video loops** (`public/video/`) are rendered from the live scene, deterministically:
 
 - Load `?capture&tier=high`, hide the DOM, then step `captureFrame` over the storyboard: hero → impact → rewind → hero.
-- Encode 24 fps with ffmpeg to H.264 MP4 and VP9 WebM, in 1920×1080 and 1080×1920.
+- Render 1920×1080 and 1080×1920 at 24 fps and crossfade the last 0.5 s into the first frames, so the loop is seamless.
+- Encode with ffmpeg to H.264 MP4 and VP9 WebM: 1080p masters in `video/master/`, plus 720p denoised web versions of about 3–4 MB in `video/`.
 - They serve as the background when WebGL is unavailable (a still poster under reduced motion) and as shareable brand assets.
 
 **Plates:** `python3 -I scripts/build-plates.py <hero_src> <ground_src> public/plates` rebuilds the sizes and depth maps.
