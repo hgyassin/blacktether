@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080" font-family="'Helvetica Now Var', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="trSkySandBarV6" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E2C3A" />
+      <stop offset="33%" stop-color="#3C2315" />
+      <stop offset="67%" stop-color="#1A1410" />
+      <stop offset="100%" stop-color="#613A20" />
+    </linearGradient>
+    <linearGradient id="trPanelV6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A1410" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#0D0B0A" stop-opacity="0.98" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1080" fill="#0D0B0A" />
+
+  <!-- Header -->
+  <text x="48" y="54" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="30" fill="#F5E6D8">Wayfarers — 3D Cinematic Transitions &amp; Responsive Matrix Storyboard (v6)</text>
+  <text x="48" y="82" font-family="monospace" font-size="12" fill="#A68C76">THREE.JS JSDELIVR CDN (three@0.170.0) · CONTINUOUS SKY -&gt; CANYON -&gt; GROUND LIGHTING · SHORTEST-EDGE DEVICE DETECTION (minSide &lt; 600 vs &gt;= 600)</text>
+
+  <!-- Continuous Unified Scenery Gradient Bar -->
+  <rect x="48" y="106" width="1504" height="28" rx="14" fill="url(#trSkySandBarV6)" stroke="#F5E6D8" stroke-opacity="0.24" />
+  <text x="68" y="124" font-family="monospace" font-size="11" font-weight="700" fill="#FBF6F1">0% SKY &amp; RED-SANDSTONE CANYON</text>
+  <text x="455" y="124" font-family="monospace" font-size="11" font-weight="700" fill="#F5E6D8">33% NARROW SHADOW CORRIDOR</text>
+  <text x="875" y="124" font-family="monospace" font-size="11" font-weight="700" fill="#F09454">67% MCTS GRAPH ON CUBE SURFACE</text>
+  <text x="1285" y="124" font-family="monospace" font-size="11" font-weight="700" fill="#FBF6F1">100% SANDY GROUND SHATTER</text>
+
+  <!-- STAGE 01: HERO -->
+  <g transform="translate(48, 160)">
+    <rect width="356" height="860" rx="22" fill="url(#trPanelV6)" stroke="#F5E6D8" stroke-opacity="0.2" />
+    <rect x="20" y="20" width="316" height="210" rx="16" fill="#1E2C3A" stroke="#F5E6D8" stroke-opacity="0.22" />
+    <rect x="124" y="70" width="108" height="108" rx="18" fill="#F5E6D8" fill-opacity="0.22" stroke="#F5E6D8" stroke-width="1.5" />
+    <polygon points="178,94 204,122 195,160 161,160 152,122" fill="#0D0B0A" stroke="#D97736" stroke-width="1.5" />
+
+    <text x="20" y="268" font-family="monospace" font-size="12" font-weight="700" fill="#F09454">KEYFRAME 01 · HERO</text>
+    <text x="20" y="302" font-size="22" font-weight="700" fill="#FBF6F1">AI Red Team, for AI</text>
+    <text x="20" y="330" font-size="22" font-weight="700" fill="#FBF6F1">Founders.</text>
+
+    <line x1="20" y1="352" x2="336" y2="352" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="20" y="382" font-size="13.5" font-weight="700" fill="#F5E6D8">3D Cube &amp; Lighting:</text>
+    <text x="20" y="406" font-size="13" fill="#CBB29C">• Translucent cube pulsates at</text>
+    <text x="20" y="426" font-size="13" fill="#CBB29C">  ~24% opacity; illuminates to</text>
+    <text x="20" y="446" font-size="13" fill="#CBB29C">  ~70% visibility on hover.</text>
+    <text x="20" y="472" font-size="13" fill="#CBB29C">• Upper canyon sky glow frames</text>
+    <text x="20" y="492" font-size="13" fill="#CBB29C">  left-aligned 60vw text block.</text>
+
+    <line x1="20" y1="520" x2="336" y2="520" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="20" y="550" font-size="13.5" font-weight="700" fill="#F5E6D8">Layout &amp; Navigation:</text>
+    <text x="20" y="574" font-size="13" fill="#CBB29C">• Playfair Display "Wayfarers"</text>
+    <text x="20" y="594" font-size="13" fill="#CBB29C">  wordmark only (no emblem).</text>
+    <text x="20" y="618" font-size="13" fill="#CBB29C">• Dynamic ResizeObserver header</text>
+    <text x="20" y="638" font-size="13" fill="#CBB29C">  prevents clipping on tilt.</text>
+  </g>
+
+  <!-- STAGE 02: THE AGITATION -->
+  <g transform="translate(430, 160)">
+    <rect width="356" height="860" rx="22" fill="url(#trPanelV6)" stroke="#F5E6D8" stroke-opacity="0.2" />
+    <rect x="20" y="20" width="316" height="210" rx="16" fill="#3C2315" stroke="#F5E6D8" stroke-opacity="0.22" />
+    <ellipse cx="178" cy="126" rx="134" ry="42" fill="none" stroke="#F5E6D8" stroke-opacity="0.32" stroke-dasharray="5 5" />
+    <rect x="136" y="84" width="84" height="84" rx="14" fill="#F5E6D8" fill-opacity="0.42" stroke="#F5E6D8" stroke-width="1.5" />
+    <polygon points="178,100 198,120 190,152 166,152 158,120" fill="#0D0B0A" stroke="#D97736" stroke-width="1.5" />
+
+    <text x="20" y="268" font-family="monospace" font-size="12" font-weight="700" fill="#F09454">KEYFRAME 02 · AGITATION</text>
+    <text x="20" y="302" font-size="22" font-weight="700" fill="#FBF6F1">3D Ring Orbit &amp; Mobile</text>
+    <text x="20" y="330" font-size="22" font-weight="700" fill="#FBF6F1">Vertical Morph Pills</text>
+
+    <line x1="20" y1="352" x2="336" y2="352" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="20" y="382" font-size="13.5" font-weight="700" fill="#F5E6D8">iPad, Laptop &amp; Desktop (&gt;=600):</text>
+    <text x="20" y="406" font-size="13" fill="#CBB29C">• 70% translucent cube tumbles</text>
+    <text x="20" y="426" font-size="13" fill="#CBB29C">  through narrow canyon walls.</text>
+    <text x="20" y="446" font-size="13" fill="#CBB29C">• 4 unlinked glass cards orbit in</text>
+    <text x="20" y="466" font-size="13" fill="#CBB29C">  3D around the centered cube.</text>
+
+    <line x1="20" y1="494" x2="336" y2="494" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="20" y="524" font-size="13.5" font-weight="700" fill="#F09454">All Mobile Screens (minSide &lt; 600):</text>
+    <text x="20" y="548" font-size="13" fill="#CBB29C">• Both portrait AND tilted</text>
+    <text x="20" y="568" font-size="13" fill="#CBB29C">  fullscreen landscape detect as</text>
+    <text x="20" y="588" font-size="13" fill="#CBB29C">  mobile and render vertical</text>
+    <text x="20" y="608" font-size="13" fill="#CBB29C">  morph pill cards.</text>
+  </g>
+
+  <!-- STAGE 03: THE VALUE MAP -->
+  <g transform="translate(812, 160)">
+    <rect width="356" height="860" rx="22" fill="url(#trPanelV6)" stroke="#F5E6D8" stroke-opacity="0.2" />
+    <rect x="20" y="20" width="316" height="210" rx="16" fill="#1A1410" stroke="#F5E6D8" stroke-opacity="0.22" />
+    <rect x="124" y="70" width="108" height="108" rx="18" fill="#F5E6D8" fill-opacity="0.28" stroke="#D97736" stroke-width="1.5" />
+    <polyline points="148,154 178,124 210,110 202,158" fill="none" stroke="#F09454" stroke-width="2.5" />
+    <circle cx="178" cy="124" r="5" fill="#F09454" />
+    <circle cx="210" cy="110" r="4.5" fill="#F09454" />
+
+    <text x="20" y="268" font-family="monospace" font-size="12" font-weight="700" fill="#F09454">KEYFRAME 03 · VALUE MAP</text>
+    <text x="20" y="302" font-size="22" font-weight="700" fill="#FBF6F1">Ship at AI Speed +</text>
+    <text x="20" y="330" font-size="22" font-weight="700" fill="#FBF6F1">All-Screen Auto-Swipe</text>
+
+    <line x1="20" y1="352" x2="336" y2="352" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="20" y="382" font-size="13.5" font-weight="700" fill="#F5E6D8">Cube Surface MCTS Telemetry:</text>
+    <text x="20" y="406" font-size="13" fill="#CBB29C">• Live radial Knowledge Graph &amp;</text>
+    <text x="20" y="426" font-size="13" fill="#CBB29C">  glowing amber MCTS exploit</text>
+    <text x="20" y="446" font-size="13" fill="#CBB29C">  path rendered on cube face.</text>
+
+    <line x1="20" y1="474" x2="336" y2="474" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="20" y="504" font-size="13.5" font-weight="700" fill="#F09454">rAF-Smoothed Auto-Swipe:</text>
+    <text x="20" y="528" font-size="13" fill="#CBB29C">• Active across ALL screen sizes:</text>
+    <text x="20" y="548" font-size="13" fill="#CBB29C">  86vw mobile, 76vw landscape,</text>
+    <text x="20" y="568" font-size="13" fill="#CBB29C">  74vw iPad, 70vw desktop.</text>
+    <text x="20" y="592" font-size="13" fill="#CBB29C">• Scroll down -&gt; swipe left;</text>
+    <text x="20" y="612" font-size="13" fill="#CBB29C">  scroll up -&gt; swipe right.</text>
+  </g>
+
+  <!-- STAGE 04: ORIGIN CLIMAX -->
+  <g transform="translate(1194, 160)">
+    <rect width="356" height="860" rx="22" fill="url(#trPanelV6)" stroke="#F5E6D8" stroke-opacity="0.2" />
+    <rect x="20" y="20" width="316" height="210" rx="16" fill="#613A20" stroke="#F5E6D8" stroke-opacity="0.22" />
+    <polygon points="118,74 140,64 146,86" fill="#F5E6D8" fill-opacity="0.38" stroke="#F09454" />
+    <polygon points="218,78 240,90 228,110" fill="#F5E6D8" fill-opacity="0.38" stroke="#F09454" />
+    <ellipse cx="178" cy="182" rx="92" ry="18" fill="#C88D55" fill-opacity="0.50" />
+    <polygon points="178,120 204,146 194,182 162,182 152,146" fill="#0D0B0A" stroke="#D97736" stroke-width="1.5" />
+
+    <text x="20" y="268" font-family="monospace" font-size="12" font-weight="700" fill="#F09454">KEYFRAME 04 · CLIMAX</text>
+    <text x="20" y="302" font-size="22" font-weight="700" fill="#FBF6F1">Shattered Cube on Sand +</text>
+    <text x="20" y="330" font-size="22" font-weight="700" fill="#FBF6F1">Full-Section Glass Card</text>
+
+    <line x1="20" y1="352" x2="336" y2="352" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="20" y="382" font-size="13.5" font-weight="700" fill="#F5E6D8">Impact &amp; Obsidian Reveal:</text>
+    <text x="20" y="406" font-size="13" fill="#CBB29C">• Outer crystal cube explodes</text>
+    <text x="20" y="426" font-size="13" fill="#CBB29C">  into 24 faceted glass shards.</text>
+    <text x="20" y="446" font-size="13" fill="#CBB29C">• Unbreakable obsidian stone</text>
+    <text x="20" y="466" font-size="13" fill="#CBB29C">  settles onto sandy ground.</text>
+
+    <line x1="20" y1="494" x2="336" y2="494" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="20" y="524" font-size="13.5" font-weight="700" fill="#F09454">Full-Section Glass Surface:</text>
+    <text x="20" y="548" font-size="13" fill="#CBB29C">• Entire section is one smoked-</text>
+    <text x="20" y="568" font-size="13" fill="#CBB29C">  glass card housing Private MVP</text>
+    <text x="20" y="588" font-size="13" fill="#CBB29C">  Cohort copy &amp; HubSpot form.</text>
+  </g>
+</svg>

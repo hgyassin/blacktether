@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');
+
+:root {
+  --obsidian-950: #0d0b0a;
+  --obsidian-900: #1a1410;
+  --beige-50: #fbf6f1;
+  --beige-100: #f5e6d8;
+  --beige-300: #cbb29c;
+  --beige-400: #a68c76;
+  --ember-500: #d97736;
+  --ember-400: #f09454;
+  --gutter: clamp(20px, 4.44vw, 64px);
+  --sticky-top: 64px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, #161d24 0%, #2a1a12 36%, #140e0b 70%, #382214 100%);
+  color: var(--beige-50);
+  font-family: 'Helvetica Now Var', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  overflow-x: clip;
+}
+
+.wayfarers-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px var(--gutter);
+  background: rgba(13, 11, 10, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(245, 230, 216, 0.14);
+}
+
+.wayfarers-wordmark {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--beige-100);
+}
+
+.wayfarers-pill-cta {
+  background: var(--beige-100);
+  color: var(--obsidian-950);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 9999px;
+}
+
+.wayfarers-table {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  padding-inline: var(--gutter);
+}
+
+.wf-section {
+  grid-column: 1 / -1;
+  padding-block: 48px;
+  scroll-margin-top: calc(var(--sticky-top) + 12px);
+  position: relative;
+}
+
+.wf-col-cap-60 {
+  width: 100%;
+  text-align: left;
+  @media (min-width: 1180px) {
+    max-width: 60vw;
+  }
+}
+
+.wf-swipe-runway {
+  grid-column: 1 / -1;
+  height: 245vh;
+  position: relative;
+}
+
+.wf-swipe-sticky {
+  position: sticky;
+  top: var(--sticky-top);
+  height: calc(100dvh - var(--sticky-top));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 14px;
+  overflow: hidden;
+}
+
+.wf-swipe-track {
+  display: flex;
+  gap: 24px;
+  will-change: transform;
+}

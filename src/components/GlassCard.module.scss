@@ -1,0 +1,196 @@
+@use '../styles/tokens' as *;
+@use '../styles/glass' as *;
+
+// ---------------------------------------------------------------- swipe (Section 3)
+.swipe {
+  @include smoked-glass(0.64, 26px, 0.18, 26px);
+  flex: 0 0 var(--card-w);
+  width: var(--card-w);
+  height: var(--card-h);
+  padding: clamp(22px, 3vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: $beige-50;
+  overflow: hidden;
+  transition:
+    border-color 0.5s $ease,
+    box-shadow 0.5s $ease,
+    opacity 0.6s $ease,
+    transform 0.6s $ease;
+  opacity: 0.72;
+  transform: scale(0.97);
+
+  // soft top-left light leak, like light caught in thick glass
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(120% 80% at 0% 0%, rgba($rgb-beige-100, 0.09), transparent 55%);
+    pointer-events: none;
+  }
+
+  &.active {
+    @include ember-glow;
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $ember-400;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  margin: 0 0 clamp(10px, 1.4vw, 18px);
+  font-size: clamp(24px, 3.4vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  color: $beige-50;
+  text-wrap: balance;
+}
+
+.body {
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(15px, 1.35vw, 20px);
+  line-height: 1.55;
+  color: $beige-300;
+  text-wrap: pretty;
+}
+
+// ---------------------------------------------------------------- section (Section 4)
+.section {
+  @include smoked-glass(0.55, 28px, 0.2, 32px);
+  width: 100%;
+
+  // Clearer pane over the resting obsidian stone: the blur fades out toward the right edge
+  // (masked backdrop layer) so the stone and shards on the sand stay legible through the glass.
+  @media (min-aspect-ratio: 21/20) {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, rgba($rgb-obsidian-900, 0.72) 0%, rgba($rgb-obsidian-900, 0.6) 52%, rgba($rgb-obsidian-900, 0.08) 82%, rgba($rgb-obsidian-900, 0.02) 100%);
+      backdrop-filter: blur(28px) saturate(1.2);
+      -webkit-backdrop-filter: blur(28px) saturate(1.2);
+      mask-image: linear-gradient(90deg, #000 0%, #000 50%, rgba(0, 0, 0, 0.15) 78%, transparent 92%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 50%, rgba(0, 0, 0, 0.15) 78%, transparent 92%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- morph pill (all mobile, Section 2)
+.pill {
+  @include smoked-glass(0.62, 18px, 0.2, 9999px);
+  width: 100%;
+  overflow: hidden;
+  padding: 10px 14px;
+  transition:
+    border-radius 0.45s $ease,
+    padding 0.45s $ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &.open {
+    @include ember-glow;
+    border-radius: 22px;
+    padding: 16px 18px;
+  }
+
+  &.landscape {
+    padding: 7px 12px;
+    &.open {
+      padding: 11px 16px;
+      border-radius: 16px;
+    }
+  }
+}
+
+.pillHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: $beige-50;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: rgba($rgb-ember-500, 0.2);
+  border: 1px solid rgba($rgb-ember-400, 0.55);
+  color: $ember-400;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pillLabel {
+  font-size: 15px;
+  font-weight: 600;
+  color: $beige-50;
+}
+
+.chev {
+  margin-left: auto;
+  color: $beige-400;
+  transition: transform 0.4s $ease;
+  .open & {
+    transform: rotate(180deg);
+    color: $ember-400;
+  }
+}
+
+.drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.45s $ease,
+    opacity 0.35s ease,
+    margin 0.45s $ease;
+
+  .open & {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 10px;
+  }
+}
+
+.drawerInner {
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.55;
+  color: $beige-300;
+  padding-left: 42px;
+}

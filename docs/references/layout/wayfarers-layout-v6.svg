@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 3600" width="1440" height="3600" font-family="'Helvetica Now Var', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="skyToSandV6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17202A" />
+      <stop offset="28%" stop-color="#2B1A12" />
+      <stop offset="65%" stop-color="#140E0B" />
+      <stop offset="100%" stop-color="#3E2414" />
+    </linearGradient>
+    <linearGradient id="smokedCardV6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A1410" stop-opacity="0.80" />
+      <stop offset="100%" stop-color="#0D0B0A" stop-opacity="0.90" />
+    </linearGradient>
+    <radialGradient id="emberHaloV6" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D97736" stop-opacity="0.40" />
+      <stop offset="100%" stop-color="#0D0B0A" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Unified Continuous Sky -> Canyon -> Sand Backdrop -->
+  <rect width="1440" height="3600" fill="url(#skyToSandV6)" />
+
+  <!-- Transparent 12-Column Table Grid Overlay -->
+  <g stroke="#F5E6D8" stroke-opacity="0.07" stroke-dasharray="5 5">
+    <line x1="64" y1="0" x2="64" y2="3600" />
+    <line x1="173" y1="0" x2="173" y2="3600" />
+    <line x1="282" y1="0" x2="282" y2="3600" />
+    <line x1="391" y1="0" x2="391" y2="3600" />
+    <line x1="500" y1="0" x2="500" y2="3600" />
+    <line x1="609" y1="0" x2="609" y2="3600" />
+    <line x1="720" y1="0" x2="720" y2="3600" />
+    <line x1="830" y1="0" x2="830" y2="3600" />
+    <line x1="939" y1="0" x2="939" y2="3600" />
+    <line x1="1048" y1="0" x2="1048" y2="3600" />
+    <line x1="1157" y1="0" x2="1157" y2="3600" />
+    <line x1="1266" y1="0" x2="1266" y2="3600" />
+    <line x1="1376" y1="0" x2="1376" y2="3600" />
+  </g>
+
+  <!-- Left Alignment Guide (x = 64px across all 4 sections) -->
+  <line x1="64" y1="76" x2="64" y2="3540" stroke="#D97736" stroke-opacity="0.55" stroke-width="1.5" />
+  <text x="74" y="102" font-family="monospace" font-size="11" fill="#F09454">UNIFIED LEFT ALIGNMENT AXIS (x = 64px) · DESKTOP TEXT CAP = 60vw (864px)</text>
+
+  <!-- Sticky Navigation Bar (Wordmark ONLY in Playfair Display) -->
+  <rect x="0" y="0" width="1440" height="76" fill="#0D0B0A" fill-opacity="0.88" />
+  <line x1="0" y1="76" x2="1440" y2="76" stroke="#F5E6D8" stroke-opacity="0.16" />
+  <text x="64" y="47" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="28" fill="#F5E6D8">Wayfarers</text>
+  <text x="218" y="44" font-family="monospace" font-size="11" fill="#A68C76">[WORDMARK ONLY · NO EMBLEM]</text>
+  <rect x="1152" y="18" width="224" height="40" rx="20" fill="#F5E6D8" />
+  <text x="1264" y="43" text-anchor="middle" font-size="13" font-weight="600" fill="#0D0B0A">Join the Founders Waitlist</text>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: HERO (y: 120 .. 840)                                       -->
+  <!-- ===================================================================== -->
+  <g transform="translate(0, 130)">
+    <rect x="64" y="0" width="864" height="560" rx="16" fill="none" stroke="#D97736" stroke-opacity="0.28" stroke-dasharray="6 4" />
+    <text x="80" y="26" font-family="monospace" font-size="11" fill="#A68C76">[SECTION 1: HERO · 12-COL TRANSPARENT TABLE · 60VW DESKTOP TEXT CAP · THREE.JS JSDELIVR CDN]</text>
+
+    <text x="64" y="78" font-size="12" letter-spacing="1.8" fill="#A68C76">PRIVATE MVP COHORT NOW OPEN — Accepting AI-Native Startup Founders</text>
+    <text x="64" y="148" font-size="56" font-weight="700" letter-spacing="-0.02em" fill="#FBF6F1">AI Red Team, for AI Founders.</text>
+    <text x="64" y="206" font-size="20" fill="#CBB29C">Close your next deal with confidence. Your AI Agents won’t go rogue.</text>
+
+    <rect x="64" y="252" width="268" height="54" rx="14" fill="#F5E6D8" />
+    <text x="198" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#0D0B0A">Join the Founders Waitlist</text>
+
+    <text x="64" y="348" font-size="13" fill="#A68C76">No Code Changes  •  In-Memory PII Masking  •  Pay Only for Verified Vulnerabilities</text>
+
+    <!-- Centered / Right Translucent Crystal Cube & Faceted Obsidian Stone -->
+    <g transform="translate(940, 80)">
+      <circle cx="200" cy="200" r="200" fill="url(#emberHaloV6)" />
+      <rect x="40" y="40" width="320" height="320" rx="28" fill="#F5E6D8" fill-opacity="0.16" stroke="#F5E6D8" stroke-opacity="0.50" stroke-width="1.5" />
+      <polygon points="200,95 270,175 245,295 155,295 130,175" fill="#0D0B0A" stroke="#D97736" stroke-width="2" />
+      <polygon points="200,95 200,295 155,295 130,175" fill="#1A1410" fill-opacity="0.8" />
+      <text x="200" y="395" text-anchor="middle" font-family="monospace" font-size="11" fill="#A68C76">[CUBE: 24% DEFAULT -&gt; 70% ON HOVER]</text>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: THE AGITATION — 3D ORBIT & MOBILE MORPH PILLS (y: 860)     -->
+  <!-- ===================================================================== -->
+  <g transform="translate(0, 860)">
+    <line x1="32" y1="0" x2="1408" y2="0" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="64" y="36" font-family="monospace" font-size="11" fill="#A68C76">[SECTION 2 · IPAD/LAPTOP/DESKTOP (minSide &gt;= 600): 3D ORBIT RING · ALL MOBILE (minSide &lt; 600): VERTICAL MORPH PILLS]</text>
+
+    <text x="64" y="84" font-size="12" letter-spacing="1.8" fill="#A68C76">THE REALITY OF DELIVERY AT AI SPEED</text>
+    <text x="64" y="134" font-size="40" font-weight="700" fill="#FBF6F1">One AI Agent is compromised. Your entire business is exposed.</text>
+    <text x="64" y="172" font-size="18" fill="#CBB29C">Confidence without adversarial proof is a liability.</text>
+
+    <!-- 3D Cylindrical Orbit Ring Around Centered 70% Crystal Cube -->
+    <ellipse cx="720" cy="400" rx="480" ry="118" fill="none" stroke="#F5E6D8" stroke-opacity="0.22" stroke-dasharray="6 6" />
+    <circle cx="720" cy="400" r="190" fill="url(#emberHaloV6)" />
+    <rect x="595" y="275" width="250" height="250" rx="24" fill="#F5E6D8" fill-opacity="0.28" stroke="#F5E6D8" stroke-opacity="0.6" stroke-width="1.5" />
+    <polygon points="720,325 772,385 752,472 688,472 668,385" fill="#0D0B0A" stroke="#D97736" stroke-width="2" />
+
+    <!-- Rear Orbit Cards (Dimmed Depth-of-Field) -->
+    <rect x="410" y="235" width="260" height="115" rx="16" fill="url(#smokedCardV6)" stroke="#F5E6D8" stroke-opacity="0.15" opacity="0.55" />
+    <text x="430" y="272" font-size="15" font-weight="700" fill="#FBF6F1">Shadow AI Endpoints</text>
+    <text x="430" y="296" font-size="12" fill="#CBB29C">Unmonitored inference endpoints exposed</text>
+
+    <rect x="770" y="235" width="260" height="115" rx="16" fill="url(#smokedCardV6)" stroke="#F5E6D8" stroke-opacity="0.15" opacity="0.55" />
+    <text x="790" y="272" font-size="15" font-weight="700" fill="#FBF6F1">Autonomous Sandbox Escaping</text>
+    <text x="790" y="296" font-size="12" fill="#CBB29C">Agent pivots across multi-tenant records</text>
+
+    <!-- Front Orbit Cards (Unlinked to Cube, No "Vector X" Text) -->
+    <rect x="130" y="340" width="320" height="145" rx="18" fill="url(#smokedCardV6)" stroke="#D97736" stroke-opacity="0.7" />
+    <text x="154" y="378" font-size="17" font-weight="700" fill="#FBF6F1">Leaked Non-Human Tokens</text>
+    <text x="154" y="406" font-size="13" fill="#CBB29C">One forgotten OAuth key or API secret in a</text>
+    <text x="154" y="426" font-size="13" fill="#CBB29C">client bundle gives attackers an instant doorway.</text>
+
+    <rect x="990" y="340" width="320" height="145" rx="18" fill="url(#smokedCardV6)" stroke="#F5E6D8" stroke-opacity="0.28" />
+    <text x="1014" y="378" font-size="17" font-weight="700" fill="#FBF6F1">Agentic &amp; MCP Hijacking</text>
+    <text x="1014" y="406" font-size="13" fill="#CBB29C">One hidden prompt injection turns your helpful</text>
+    <text x="1014" y="426" font-size="13" fill="#CBB29C">agent into an insider threat abusing tools.</text>
+
+    <!-- Mobile Vertical Morph Pill Card Blueprint Box (Strictly in Section 2) -->
+    <rect x="64" y="575" width="760" height="130" rx="22" fill="url(#smokedCardV6)" stroke="#D97736" stroke-opacity="0.65" />
+    <circle cx="98" cy="609" r="16" fill="#D97736" fill-opacity="0.22" stroke="#F09454" />
+    <text x="98" y="613" text-anchor="middle" font-size="11" font-weight="700" fill="#F09454">01</text>
+    <text x="128" y="614" font-size="15" font-weight="700" fill="#FBF6F1">Mobile Portrait &amp; Tilted Landscape (minSide &lt; 600): Vertical Morph Pill Card</text>
+    <line x1="84" y1="636" x2="804" y2="636" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="84" y="664" font-size="13" fill="#CBB29C">Single surface morphs smoothly from compact pill (border-radius: 9999px) into expanded vertical card on tap/hover.</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: VALUE MAP — MCTS CUBE BG + ALL-SCREEN AUTO-SWIPE (y: 1650) -->
+  <!-- ===================================================================== -->
+  <g transform="translate(0, 1650)">
+    <line x1="32" y1="0" x2="1408" y2="0" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="64" y="36" font-family="monospace" font-size="11" fill="#A68C76">[SECTION 3 · ALL-SCREEN rAF SCROLL AUTO-SWIPE (86vw MOBILE / 76vw LANDSCAPE / 74vw IPAD / 70vw DESKTOP) · MCTS CUBE BG]</text>
+
+    <text x="64" y="84" font-size="12" letter-spacing="1.8" fill="#A68C76">WE HELP YOUR BUSINESS SHIP AT AI SPEED</text>
+    <text x="64" y="134" font-size="38" font-weight="700" fill="#FBF6F1">Prove every way in is secured, before walking into your next deal.</text>
+    <text x="64" y="172" font-size="17" fill="#CBB29C">Enterprise-grade attack chains without upfront security retainers—powered by autonomous outside-in adversaries.</text>
+
+    <!-- Background Translucent Cube with Live Radial Knowledge Graph & Amber MCTS Path -->
+    <g transform="translate(540, 220)">
+      <rect x="0" y="0" width="360" height="360" rx="28" fill="#F5E6D8" fill-opacity="0.14" stroke="#F5E6D8" stroke-opacity="0.38" stroke-width="1.5" />
+      <circle cx="180" cy="180" r="120" fill="none" stroke="#F5E6D8" stroke-opacity="0.18" stroke-dasharray="4 4" />
+      <circle cx="180" cy="180" r="72" fill="none" stroke="#F5E6D8" stroke-opacity="0.14" />
+      <polyline points="92,258 180,180 274,160 252,268" fill="none" stroke="#D97736" stroke-width="3" />
+      <circle cx="92" cy="258" r="7" fill="#F09454" />
+      <circle cx="180" cy="180" r="10" fill="#D97736" />
+      <circle cx="274" cy="160" r="8" fill="#F09454" />
+      <circle cx="252" cy="268" r="8" fill="#F09454" />
+    </g>
+
+    <!-- Horizontal Auto-Swipe Track (Card 01 Active 70vw + Card 02 Peeking) -->
+    <rect x="64" y="280" width="960" height="360" rx="26" fill="url(#smokedCardV6)" stroke="#D97736" stroke-opacity="0.72" stroke-width="1.5" />
+    <text x="104" y="330" font-family="monospace" font-size="13" font-weight="700" fill="#F09454">01 / 04</text>
+    <circle cx="984" cy="325" r="5" fill="#D97736" />
+    <text x="104" y="420" font-size="34" font-weight="700" fill="#FBF6F1">Probe Continuously</text>
+    <text x="104" y="464" font-size="18" fill="#CBB29C">Launch autonomous adversaries against your live AI agents, MCP and</text>
+    <text x="104" y="492" font-size="18" fill="#CBB29C">infrastructure, from the outside—the way a human attacker would.</text>
+    <text x="104" y="596" font-family="monospace" font-size="12" fill="#A68C76">SCROLL DOWN -&gt; SWIPE LEFT (NEXT CARD) · SCROLL UP -&gt; SWIPE RIGHT (PREVIOUS CARD)</text>
+
+    <rect x="1052" y="280" width="388" height="360" rx="26" fill="url(#smokedCardV6)" stroke="#F5E6D8" stroke-opacity="0.2" />
+    <text x="1088" y="330" font-family="monospace" font-size="13" font-weight="700" fill="#F09454">02 / 04</text>
+    <text x="1088" y="420" font-size="30" font-weight="700" fill="#FBF6F1">Mask PII in Real-Time</text>
+    <text x="1088" y="464" font-size="16" fill="#CBB29C">Protect your sensitive data,</text>
+    <text x="1088" y="490" font-size="16" fill="#CBB29C">even from our own adversaries.</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: ORIGIN CLIMAX & WAITLIST IN FULL-SECTION GLASS (y: 2420)   -->
+  <!-- ===================================================================== -->
+  <g transform="translate(0, 2420)">
+    <line x1="32" y1="0" x2="1408" y2="0" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="64" y="36" font-family="monospace" font-size="11" fill="#A68C76">[SECTION 4 · FULL-SECTION SMOKED GLASS CONTAINER OVER SHATTERED CRYSTAL CUBE &amp; OBSIDIAN STONE ON SAND]</text>
+
+    <!-- Full-Section Smoked Glass Card -->
+    <rect x="64" y="64" width="1312" height="980" rx="32" fill="url(#smokedCardV6)" stroke="#F5E6D8" stroke-opacity="0.26" stroke-width="1.5" />
+
+    <!-- Background Shattered Crystal Shards + Obsidian Stone Resting on Sand -->
+    <g transform="translate(960, 340)">
+      <circle cx="160" cy="180" r="210" fill="url(#emberHaloV6)" />
+      <polygon points="40,40 92,18 106,68" fill="#F5E6D8" fill-opacity="0.28" stroke="#F09454" stroke-width="1.2" />
+      <polygon points="240,24 295,52 268,94" fill="#F5E6D8" fill-opacity="0.28" stroke="#F09454" stroke-width="1.2" />
+      <polygon points="10,200 64,184 52,238" fill="#F5E6D8" fill-opacity="0.24" stroke="#F09454" stroke-width="1.2" />
+      <polygon points="272,186 326,204 296,246" fill="#F5E6D8" fill-opacity="0.24" stroke="#F09454" stroke-width="1.2" />
+      <ellipse cx="160" cy="316" rx="175" ry="34" fill="#C88D55" fill-opacity="0.42" />
+      <polygon points="160,175 224,235 202,318 118,318 96,235" fill="#0D0B0A" stroke="#D97736" stroke-width="2" />
+      <polygon points="160,175 160,318 118,318 96,235" fill="#1A1410" fill-opacity="0.85" />
+    </g>
+
+    <!-- Left-Aligned 60vw Editorial Copy & Waitlist Form -->
+    <text x="112" y="146" font-size="13" font-weight="700" letter-spacing="2" fill="#F09454">PRIVATE MVP COHORT</text>
+    <text x="112" y="210" font-size="44" font-weight="700" letter-spacing="-0.02em" fill="#FBF6F1">Protect AI Agents, and everything they touch.</text>
+
+    <text x="112" y="274" font-size="18" fill="#CBB29C">At The Wayfarers, our autonomous offensive agents walk into your perimeter—</text>
+    <text x="112" y="304" font-size="18" fill="#CBB29C">exposing every hidden path today so you can launch with confidence, while</text>
+    <text x="112" y="334" font-size="18" fill="#CBB29C">forging the intelligence for tomorrow’s defensive operations to protect agents,</text>
+    <text x="112" y="364" font-size="18" fill="#CBB29C">and everything they touch.</text>
+
+    <text x="112" y="424" font-size="18" fill="#CBB29C">We are onboarding a select group of AI-native startup founders and security</text>
+    <text x="112" y="454" font-size="18" fill="#CBB29C">leaders into our private MVP program. Apply now for priority outside-in</text>
+    <text x="112" y="484" font-size="18" fill="#CBB29C">offensive pentesting, direct architectural input and locked-in results-based pricing.</text>
+
+    <text x="112" y="556" font-size="21" font-weight="700" fill="#FBF6F1">Protect the world from Agents, and Agents from the world.</text>
+
+    <!-- Waitlist Form -->
+    <rect x="112" y="612" width="360" height="56" rx="14" fill="#0D0B0A" stroke="#F5E6D8" stroke-opacity="0.4" stroke-width="1.2" />
+    <text x="136" y="646" font-size="15" fill="#A68C76">founder@company.com</text>
+
+    <rect x="488" y="612" width="268" height="56" rx="14" fill="#F5E6D8" />
+    <text x="622" y="646" text-anchor="middle" font-size="15" font-weight="700" fill="#0D0B0A">Join the Founders Waitlist</text>
+
+    <line x1="112" y1="956" x2="1328" y2="956" stroke="#F5E6D8" stroke-opacity="0.14" />
+    <text x="112" y="1002" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="22" fill="#F5E6D8">Wayfarers</text>
+    <text x="1328" y="1000" text-anchor="end" font-size="13" fill="#A68C76">© 2026 The Wayfarers · Autonomous Outside-In AI Red Teaming</text>
+  </g>
+</svg>
