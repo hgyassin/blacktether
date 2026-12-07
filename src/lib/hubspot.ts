@@ -1,0 +1,120 @@
+import { HUBSPOT } from '../config';
+
+/**
+ * HubSpot Forms Submission API v3 (unauthenticated, free tier).
+ * POST https://api.hsforms.com/submissions/v3/integration/submit/{portalId}/{formGuid}
+ *
+ * Two forms by design (see docs/HUBSPOT_SETUP.md):
+ *   "Waitlist – Step 1": email + website            → owns the Simple Follow-Up Email (15-min call invite)
+ *   "Waitlist – Step 2": email + 3 discovery answers → no follow-up email (enriches the same contact)
+ * HubSpot de-duplicates contacts by email, so Step 2 enriches the record Step 1 created and the
+ * prospect receives exactly one email even if they complete both steps.
+ */
+export interface HsField {
+  name: string;
+  value: string;
+}
+
+export const CONSENT_TEXT =
+  'I agree to Wayfarers Security Ltd storing and processing these details to respond to my request, as described in the Privacy Policy.';
+
+export class HubSpotError extends Error {
+  constructor(message: string, public code: string) {
+    super(message);
+  }
+}
+
+const FREE_EMAIL_DOMAINS = new Set([
+  'gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.co.uk', 'ymail.com', 'outlook.com', 'hotmail.com', 'hotmail.co.uk',
+  'live.com', 'msn.com', 'icloud.com', 'me.com', 'mac.com', 'aol.com', 'proton.me', 'protonmail.com', 'pm.me',
+  'gmx.com', 'gmx.de', 'gmx.net', 'web.de', 'yandex.com', 'yandex.ru', 'mail.ru', 'zoho.com', 'zohomail.com',
+  'tutanota.com', 'tuta.io', 'fastmail.com', 'hey.com', 'qq.com', '163.com', '126.com', 'naver.com',
+]);
+
+export function isFreeEmail(email: string) {
+  const domain = email.split('@')[1]?.toLowerCase().trim();
+  return !!domain && FREE_EMAIL_DOMAINS.has(domain);
+}
+
+/** accept "company.ai", "www.company.ai" or a full URL; always send a full https URL */
+export function normalizeWebsite(input: string) {
+  const raw = input.trim();
+  if (!raw) return '';
+  const withProto = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  try {
+    const u = new URL(withProto);
+    if (!u.hostname.includes('.')) return '';
+    return `${u.protocol}//${u.hostname}${u.pathname === '/' ? '' : u.pathname}`;
+  } catch {
+    return '';
+  }
+}
+
+export function domainOf(website: string) {
+  try {
+    return new URL(normalizeWebsite(website)).hostname.replace(/^www\./, '');
+  } catch {
+    return website;
+  }
+}
+
+function readHutk() {
+  return document.cookie
+    .split('; ')
+    .find((row) => row.startsWith('hubspotutk='))
+    ?.split('=')[1];
+}
+
+const ERROR_COPY: Record<string, string> = {
+  BLOCKED_EMAIL: 'Please use your work email — personal email providers aren’t accepted for the founding cohort.',
+  INVALID_EMAIL: 'That email address doesn’t look right. Please check it and try again.',
+  REQUIRED_FIELD: 'Please complete every required field.',
+  VALUE_NOT_IN_FIELD_DEFINITION: 'One of the selected options isn’t recognised yet. Please try again in a moment.',
+  FIELD_NOT_IN_FORM_DEFINITION: 'The waitlist form is being updated. Please try again in a moment.',
+  MISSING_PROCESSING_CONSENT: 'Please confirm you agree to us processing your details.',
+  FORM_HAS_RECAPTCHA_ENABLED: 'The waitlist is temporarily unavailable. Please try again shortly.',
+  ERROR_429: 'Too many attempts — please wait a few seconds and retry.',
+};
+
+export async function submitHubSpotForm(formGuid: string, fields: HsField[], opts: { consent?: boolean } = {}) {
+  if (!formGuid) {
+    // Not wired yet. Never pretend a real visitor signed up: only local dev or an explicit `?demo`
+    // preview walks through the steps without HubSpot.
+    const demo = import.meta.env.DEV || new URLSearchParams(location.search).has('demo');
+    if (!demo) throw new HubSpotError('The waitlist opens in a moment — please try again shortly.', 'NOT_CONFIGURED');
+    console.warn('[wayfarers] HubSpot form GUID not configured — submission simulated', fields);
+    await new Promise((r) => setTimeout(r, 650));
+    return { simulated: true };
+  }
+  const endpoint = `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT.portalId}/${formGuid}`;
+  const hutk = readHutk();
+  const payload: Record<string, unknown> = {
+    fields,
+    context: {
+      ...(hutk ? { hutk } : {}),
+      pageUri: window.location.href,
+      pageName: document.title,
+    },
+  };
+  if (opts.consent) {
+    payload.legalConsentOptions = { consent: { consentToProcess: true, text: CONSENT_TEXT } };
+  }
+  let res: Response;
+  try {
+    res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  } catch {
+    throw new HubSpotError('Network error — please check your connection and retry.', 'NETWORK');
+  }
+  if (res.ok) return { simulated: false };
+  let code = `HTTP_${res.status}`;
+  try {
+    const body = (await res.json()) as { errors?: { errorType?: string; message?: string }[] };
+    code = body.errors?.[0]?.errorType ?? code;
+    // HubSpot reports "free email provider" blocks as INVALID_EMAIL / BLOCKED_EMAIL with a message
+    if (/free email/i.test(body.errors?.[0]?.message ?? '')) code = 'BLOCKED_EMAIL';
+  } catch {
+    /* non-JSON error */
+  }
+  if (res.status === 429) code = 'ERROR_429';
+  throw new HubSpotError(ERROR_COPY[code] ?? 'Submission failed. Please check your work email and try again.', code);
+}

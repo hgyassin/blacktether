@@ -1,0 +1,25 @@
+@use './tokens' as *;
+
+// Smoked glass surface (refs: docs/references/images/smoked-glass-card.jpg, glass-form-pill-options.jpg)
+@mixin smoked-glass($alpha: 0.62, $blur: 22px, $border: 0.16, $radius: 20px) {
+  position: relative;
+  border-radius: $radius;
+  background:
+    linear-gradient(160deg, rgba($rgb-beige-100, 0.07) 0%, rgba($rgb-beige-100, 0.015) 38%, rgba($rgb-obsidian-950, 0.12) 100%),
+    rgba($rgb-obsidian-900, $alpha);
+  backdrop-filter: blur($blur) saturate(1.25);
+  -webkit-backdrop-filter: blur($blur) saturate(1.25);
+  border: 1px solid rgba($rgb-beige-100, $border);
+  box-shadow:
+    0 30px 70px -20px rgba($rgb-obsidian-950, 0.85),
+    inset 0 1px 0 0 rgba($rgb-beige-100, 0.18),
+    inset 0 -1px 0 0 rgba($rgb-obsidian-950, 0.5);
+}
+
+@mixin ember-glow {
+  border-color: rgba($rgb-ember-500, 0.6);
+  box-shadow:
+    0 30px 70px -20px rgba($rgb-obsidian-950, 0.9),
+    0 0 36px -6px rgba($rgb-ember-500, 0.35),
+    inset 0 1px 0 0 rgba($rgb-ember-400, 0.35);
+}

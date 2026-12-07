@@ -1,0 +1,16 @@
+/**
+ * Legal entity details used by the Privacy Policy and Terms of Use.
+ * ⚠️ Bracketed values are placeholders: confirm them before launch (see README → "Before launch").
+ */
+export const ENTITY = {
+  name: 'Wayfarers Security Ltd',
+  short: 'Wayfarers',
+  jurisdiction: 'England and Wales',
+  companyNumber: '[company number]',
+  registeredOffice: '[registered office address]',
+  icoReference: '[ICO registration reference]',
+  legalEmail: '[legal contact email]',
+  securityEmail: '[security contact email]',
+  privacyUpdated: '7 December 2026',
+  termsUpdated: '7 December 2026',
+};
