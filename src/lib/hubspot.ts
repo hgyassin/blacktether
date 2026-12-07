@@ -78,7 +78,10 @@ const ERROR_COPY: Record<string, string> = {
 
 export async function submitHubSpotForm(formGuid: string, fields: HsField[], opts: { consent?: boolean } = {}) {
   if (!formGuid) {
-    // Not wired yet (preview before the HubSpot forms exist): behave optimistically so the flow can be reviewed.
+    // Not wired yet. Never pretend a real visitor signed up: only local dev or an explicit `?demo`
+    // preview walks through the steps without HubSpot.
+    const demo = import.meta.env.DEV || new URLSearchParams(location.search).has('demo');
+    if (!demo) throw new HubSpotError('The waitlist opens in a moment — please try again shortly.', 'NOT_CONFIGURED');
     console.warn('[wayfarers] HubSpot form GUID not configured — submission simulated', fields);
     await new Promise((r) => setTimeout(r, 650));
     return { simulated: true };

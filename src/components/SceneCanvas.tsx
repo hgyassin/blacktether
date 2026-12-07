@@ -67,6 +67,10 @@ export function SceneCanvas({ deviceKind }: { deviceKind: 'mobile' | 'tablet' | 
     // the engine is rebuilt only when the device class changes (e.g. phone → tablet on resize)
   }, [deviceKind]);
 
+  const portrait = typeof window !== 'undefined' && window.innerHeight > window.innerWidth;
+  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ratio = portrait ? '9x16' : '16x9';
+
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 h-lvh w-full">
       <div
@@ -76,6 +80,21 @@ export function SceneCanvas({ deviceKind }: { deviceKind: 'mobile' | 'tablet' | 
           opacity: ready && !failed ? 0 : 1,
         }}
       />
+      {failed && !reduced && (
+        // no WebGL: the same film, pre-rendered from the live scene (public/video)
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={`/video/wayfarers-loop-${ratio}.jpg`}
+        >
+          <source src={`/video/wayfarers-loop-${ratio}.webm`} type="video/webm" />
+          <source src={`/video/wayfarers-loop-${ratio}.mp4`} type="video/mp4" />
+        </video>
+      )}
       <canvas ref={ref} className="absolute inset-0 h-full w-full transition-opacity duration-1000" style={{ opacity: ready && !failed ? 1 : 0 }} />
     </div>
   );

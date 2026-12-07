@@ -168,6 +168,9 @@ const fragment = /* glsl */ `
     col += g * 0.028;
 
     col *= uReady;
+    // the photograph stays below the bloom threshold: only true HDR emitters (MCTS paths, sparks,
+    // ember edges) glow; a bright sky must never flood the frame on bloom-enabled tiers
+    col = min(col, vec3(0.94)) + max(col - 0.94, 0.0) * 0.15;
     gl_FragColor = vec4(max(col, 0.0), 1.0);
     #include <colorspace_fragment>
   }
