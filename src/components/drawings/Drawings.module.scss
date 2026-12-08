@@ -1,0 +1,446 @@
+// Motion for the line drawings. Pure CSS (compositor-friendly transforms, opacity, dash offsets);
+// everything stops under prefers-reduced-motion and the drawings stay as clean still frames.
+@use '../../styles/tokens' as *;
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 6px 8px;
+  border: 1px solid currentColor;
+  background: var(--label-bg, #{$paper});
+  pointer-events: none;
+}
+.labelSolid {
+  background: $ink;
+  color: $paper;
+  border-color: $ink;
+}
+
+// ---------------------------------------------------------------- hero terrain
+.contour {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0 7;
+  opacity: 0.3;
+}
+.route {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+  animation: march 1.6s linear infinite;
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.walker {
+  offset-rotate: 0deg;
+  animation: walk 5.2s cubic-bezier(0.45, 0, 0.3, 1) infinite both;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes walk {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+.ring {
+  fill: none;
+  stroke: $ember-500;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: ring 1.3s cubic-bezier(0.22, 1, 0.36, 1) 5.2s infinite;
+}
+@keyframes ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.blink {
+  animation: blink 1.3s steps(2, jump-none) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+// ---------------------------------------------------------------- exposure graph
+.edge {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-dasharray: 2 5;
+  opacity: 0.35;
+}
+.spread {
+  fill: none;
+  stroke: $ember-500;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: spread 6.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes spread {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  14%,
+  78% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  90%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+.node {
+  fill: $ink;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  animation: infect 6.5s steps(1, end) infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes infect {
+  0% {
+    fill: $ink;
+    stroke: currentColor;
+  }
+  14% {
+    fill: $ember-500;
+    stroke: $ember-500;
+  }
+  88% {
+    fill: $ink;
+    stroke: currentColor;
+  }
+}
+.core {
+  animation: core 6.5s steps(1, end) infinite;
+}
+@keyframes core {
+  0% {
+    fill: $ink-2;
+  }
+  4% {
+    fill: $ember-500;
+  }
+  90% {
+    fill: $ink-2;
+  }
+}
+
+// ---------------------------------------------------------------- small icons
+.icon {
+  width: 56px;
+  height: 56px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.accent {
+  fill: $ember-500;
+  stroke: none;
+}
+.accentStroke {
+  stroke: $ember-500;
+}
+.dashed {
+  stroke-dasharray: 3 4;
+}
+
+// leaked token: dots escape the key's bow
+.leak {
+  animation: leak 2.4s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes leak {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, -12px), var(--dy, -14px));
+    opacity: 0;
+  }
+}
+// shadow endpoint: broadcast arcs
+.wave {
+  animation: wave 2.4s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+@keyframes wave {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+.spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 6s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+// hijacked agent: puppet sway + eye takeover
+.puppet {
+  transform-origin: 32px 8px;
+  animation: sway 3.2s ease-in-out infinite;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+.eye {
+  fill: currentColor;
+  stroke: none;
+  animation: eye 3.2s steps(1, end) infinite;
+}
+@keyframes eye {
+  0% {
+    fill: currentColor;
+  }
+  45% {
+    fill: $ember-500;
+  }
+  90% {
+    fill: currentColor;
+  }
+}
+// sandbox escape: the ember block slips through the gap in the wall
+.escape {
+  animation: escape 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes escape {
+  0%,
+  10% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(12px, -8px);
+  }
+  70% {
+    transform: translate(34px, -16px);
+    opacity: 1;
+  }
+  85%,
+  100% {
+    transform: translate(40px, -18px);
+    opacity: 0;
+  }
+}
+// probe: radar sweep + blips
+.sweep {
+  transform-origin: 32px 32px;
+  animation: spin 3.2s linear infinite;
+}
+.blip {
+  animation: blip 3.2s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+@keyframes blip {
+  0% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+// mask PII: redaction bars wipe across the text lines
+.redact {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: redact 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes redact {
+  0%,
+  8% {
+    transform: scaleX(0);
+  }
+  32%,
+  80% {
+    transform: scaleX(1);
+  }
+  96%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+// adapt: two candidate paths draw alternately through the tree
+.path {
+  stroke: $ember-500;
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pathA 5s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes pathA {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  25%,
+  42% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  50%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+// verified: the stamp lands and the check draws
+.stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: stamp 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes stamp {
+  0%,
+  12% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  24%,
+  86% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+.check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: check 3.6s ease-out infinite;
+}
+@keyframes check {
+  0%,
+  24% {
+    stroke-dashoffset: 1;
+  }
+  38%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+// ---------------------------------------------------------------- climax: shatter and reassemble
+.piece {
+  transform-box: view-box;
+  animation: shatter 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes shatter {
+  0%,
+  22%,
+  86%,
+  100% {
+    transform: none;
+  }
+  44%,
+  66% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+  }
+}
+.stone {
+  animation: float 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art *,
+  .icon * {
+    animation: none !important;
+  }
+  .walker,
+  .ring,
+  .wave,
+  .blip,
+  .leak {
+    display: none;
+  }
+  .spread,
+  .path,
+  .check {
+    stroke-dashoffset: 0;
+  }
+  .redact,
+  .stamp {
+    transform: none;
+    opacity: 1;
+  }
+}

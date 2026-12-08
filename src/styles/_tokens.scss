@@ -1,17 +1,10 @@
 // SCSS bridge to the Tailwind v4 @theme tokens (single source of truth = tailwind.css)
-$obsidian-950: var(--color-obsidian-950);
-$obsidian-900: var(--color-obsidian-900);
-$beige-50: var(--color-beige-50);
-$beige-100: var(--color-beige-100);
-$beige-300: var(--color-beige-300);
-$beige-400: var(--color-beige-400);
-$ember-400: var(--color-ember-400);
+$paper: var(--color-paper);
+$paper-2: var(--color-paper-2);
+$paper-3: var(--color-paper-3);
+$ink: var(--color-ink);
+$ink-2: var(--color-ink-2);
+$ink-3: var(--color-ink-3);
 $ember-500: var(--color-ember-500);
+$ember-400: var(--color-ember-400);
 $ease: cubic-bezier(0.22, 1, 0.36, 1);
-
-// literal Sass colours (same values as the @theme tokens) for rgba() alpha math
-$rgb-obsidian-950: #0d0b0a;
-$rgb-obsidian-900: #1a1410;
-$rgb-beige-100: #f5e6d8;
-$rgb-ember-500: #d97736;
-$rgb-ember-400: #f09454;

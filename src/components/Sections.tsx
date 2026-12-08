@@ -1,288 +1,191 @@
-import { useEffect, useRef, useState } from 'react';
 import { AGITATION, CLIMAX, HERO, NAV, ORBIT_CARDS, VALUE, VALUE_CARDS } from '../content/copy';
-import type { DeviceProfile } from '../hooks/useDeviceProfile';
-import { onStoryFrame } from '../hooks/useStoryScroll';
 import { WAITLIST_PATH } from '../config';
-import { clamp, smooth } from '../scene/math';
-import { emit, onStory, story } from '../scene/story';
+import { ExposureGraph, Halftone, HeroTerrain, ShatterCube, ThreatIcon, ValueIcon } from './drawings/Drawings';
 import { Footer } from './Footer';
-import { MorphPill, SectionGlass, SwipeCard } from './GlassCard';
-import { Reveal } from './Reveal';
+import { Reveal, Words } from './Reveal';
 
-const sectionPad = 'pt-[calc(var(--nav-h)+clamp(28px,6vh,72px))]';
-const h2 = 'text-[clamp(32px,4.6vw,72px)] leading-[1.02] font-semibold tracking-[-0.03em] text-beige-50 text-balance';
-const sub = 'mt-5 max-w-[48ch] text-[clamp(18px,1.6vw,24px)] leading-[1.45] font-medium text-beige-100 text-pretty';
+/**
+ * Duo-tone page: paper and ink sections alternate (hero · paper, S2 · ink, S3 · paper, S4 · ink),
+ * joined by halftone seams. All type is flat: no shadows, no glows, no 3D.
+ */
 
-// ------------------------------------------------------------------------------------------------
-// Section 1 — Hero
-// ------------------------------------------------------------------------------------------------
+const h2 = 'text-[clamp(34px,4.6vw,68px)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance';
+const sub = 'mt-5 max-w-[46ch] text-[clamp(18px,1.55vw,22px)] leading-[1.45] font-medium text-pretty';
+
+function Arrow() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="transition-transform duration-300 ease-out-expo group-hover:translate-x-1">
+      <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" />
+    </svg>
+  );
+}
+
+export function CtaButton({ tone = 'ink', label = HERO.cta, className = '' }: { tone?: 'ink' | 'paper'; label?: string; className?: string }) {
+  const toneCls = tone === 'ink' ? 'bg-ink text-paper hover:bg-ink-3' : 'bg-paper text-ink hover:bg-white';
+  return (
+    <a
+      href={WAITLIST_PATH}
+      className={`group inline-flex items-center gap-3 rounded-full px-7 py-4 text-[16px] font-semibold tracking-[-0.01em] no-underline transition-colors duration-300 mobile:px-6 mobile:py-3.5 mobile:text-[15px] ${toneCls} ${className}`}
+    >
+      {label}
+      <Arrow />
+    </a>
+  );
+}
+
 export function Hero() {
   return (
-    <section data-story="hero" className="wf-grid relative min-h-svh items-center mobile:items-start mobile-land:items-center" aria-labelledby="hero-title">
-      <div className={`col-span-12 wf-cap ${sectionPad} pb-16 mobile:pt-[calc(var(--nav-h)+7svh)] mobile-land:pt-[calc(var(--nav-h)+12px)] mobile-land:pb-6 tablet-up:col-span-8 desktop:col-span-12`}>
-        <Reveal as="p" className="wf-eyebrow mb-5 max-w-[46ch] leading-relaxed mobile:mb-4 mobile:text-[11px]">
-          {HERO.eyebrow}
-        </Reveal>
-        <Reveal as="h1" delay={90} className="text-[clamp(44px,7.4vw,124px)] leading-[0.95] font-semibold tracking-[-0.045em] text-beige-50 text-balance mobile-land:text-[44px]">
-          <span id="hero-title">{HERO.headline}</span>
-        </Reveal>
-        <Reveal as="p" delay={180} className="mt-6 max-w-[27ch] text-[clamp(19px,1.8vw,27px)] leading-[1.4] font-medium text-beige-100 text-pretty mobile-land:mt-3 mobile-land:text-[17px]">
-          {HERO.sub}
-        </Reveal>
-        <Reveal delay={270} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 mobile-land:mt-5">
-          <a
-            href={WAITLIST_PATH}
-            className="group inline-flex items-center gap-2 rounded-full bg-beige-100 px-7 py-4 text-[15px] font-semibold text-obsidian-950 no-underline shadow-[0_18px_50px_-14px_rgba(217,119,54,0.65)] transition duration-300 ease-out-expo hover:bg-beige-50 hover:shadow-[0_20px_56px_-10px_rgba(217,119,54,0.8)] mobile-land:py-3"
-          >
-            {HERO.cta}
-            <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
-          </a>
-        </Reveal>
-        <Reveal as="ul" delay={360} className="mt-8 flex max-w-[34rem] flex-wrap gap-x-3 gap-y-2 text-[15px] font-medium text-beige-100 mobile:text-[14px] mobile-land:mt-4 mobile-land:text-[13px]">
-          {HERO.trust.map((t, i) => (
-            <li key={t} className="flex items-center gap-3">
-              {i > 0 && <span aria-hidden="true" className="text-ember-500">•</span>}
-              {t}
-            </li>
-          ))}
-        </Reveal>
-      </div>
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] tracking-[0.3em] text-beige-400 uppercase tablet-up:flex">
-        <span>Scroll</span>
-        <span className="block h-10 w-px animate-pulse bg-gradient-to-b from-beige-400 to-transparent" />
-      </div>
-    </section>
-  );
-}
-
-// ------------------------------------------------------------------------------------------------
-// Section 2 — The Agitation (3D ring orbit on ≥600 minSide, morph pills on all mobile)
-// ------------------------------------------------------------------------------------------------
-export function Agitation({ device }: { device: DeviceProfile }) {
-  const [focused, setFocused] = useState(0);
-  const pagerRef = useRef<HTMLDivElement | null>(null);
-
-  // the pager belongs to the orbit: fade it out as the cards scatter (t 1.9 → 2.1)
-  useEffect(
-    () =>
-      onStoryFrame((t) => {
-        if (pagerRef.current) pagerRef.current.style.opacity = String(1 - clamp((t - 1.9) / 0.2) - (1 - clamp((t - 0.7) / 0.3)));
-      }),
-    []
-  );
-  // pills toggle independently: auto-closing the open one made the tapped pill jump upward mid-animation
-  const [openPills, setOpenPills] = useState<Set<number>>(() => new Set([0]));
-  const togglePill = (i: number) =>
-    setOpenPills((prev) => {
-      const next = new Set(prev);
-      if (next.has(i)) next.delete(i);
-      else next.add(i);
-      return next;
-    });
-
-  useEffect(() => onStory((e) => e.type === 'focus-card' && setFocused(e.index)), []);
-
-  const focusCard = (i: number) => {
-    story.focusedCard = i;
-    story.lastCardInteraction = performance.now();
-    emit({ type: 'focus-card', index: i });
-    setFocused(i);
-  };
-
-  if (device.isMobile) {
-    return (
-      <section data-story="agitation" className={`wf-grid relative min-h-svh ${sectionPad} pb-[38svh] mobile-land:pb-16`} aria-labelledby="agitation-title">
-        <div className="col-span-12">
-          <Reveal as="p" className="wf-eyebrow mb-4">
-            {AGITATION.eyebrow}
+    <section id="top" className="relative overflow-hidden pt-[calc(var(--nav-h)+clamp(28px,7vh,96px))] pb-[clamp(112px,14vh,160px)] mobile-land:pt-[calc(var(--nav-h)+20px)] mobile-land:pb-[104px]">
+      <div aria-hidden="true" className="wf-dots absolute inset-0 [mask-image:radial-gradient(ellipse_70%_70%_at_75%_45%,#000_20%,transparent_80%)]" />
+      <div className="wf-grid relative items-center gap-y-12">
+        <div className="col-span-12 desktop:col-span-7 mobile-land:col-span-7">
+          <Reveal>
+            <p className="wf-eyebrow border border-ink/15 bg-paper px-3 py-2 text-ink-muted mobile:text-[11px] mobile:leading-[1.5]">{HERO.eyebrow}</p>
           </Reveal>
-          <Reveal as="h2" delay={80} className={h2}>
-            <span id="agitation-title">{AGITATION.headline}</span>
+          <Words
+            as="h1"
+            text={HERO.headline}
+            mark="AI Founders."
+            delay={120}
+            className="mt-7 text-[clamp(48px,7.2vw,112px)] leading-[0.95] font-semibold tracking-[-0.045em] text-ink mobile-land:mt-4 mobile-land:text-[46px]"
+          />
+          <Reveal delay={420}>
+            <p className="mt-7 max-w-[30ch] text-[clamp(20px,1.8vw,26px)] leading-[1.4] font-medium text-ink-muted text-pretty mobile-land:mt-4 mobile-land:text-[18px]">{HERO.sub}</p>
           </Reveal>
-          <Reveal as="p" delay={160} className={sub}>
-            {AGITATION.sub}
+          <Reveal delay={540} className="mt-9 mobile-land:mt-5">
+            <CtaButton />
           </Reveal>
-          <div className={`mt-7 flex flex-col ${device.isLandscapeMobile ? 'gap-2' : 'gap-3'}`}>
-            {ORBIT_CARDS.map((c, i) => (
-              <Reveal key={c.id} delay={220 + i * 70}>
-                <MorphPill
-                  id={c.id}
-                  badge={c.badge}
-                  title={c.title}
-                  body={c.body}
-                  open={openPills.has(i)}
-                  landscape={device.isLandscapeMobile}
-                  onToggle={() => togglePill(i)}
-                />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section data-story="agitation" className="relative h-[230svh]" aria-labelledby="agitation-title">
-      <div className="sticky top-0 flex h-svh flex-col">
-        <div className={`wf-grid ${sectionPad}`}>
-          <div className="col-span-12 wf-cap">
-            <Reveal as="p" className="wf-eyebrow mb-4">
-              {AGITATION.eyebrow}
-            </Reveal>
-            <Reveal as="h2" delay={80} className={h2}>
-              <span id="agitation-title">{AGITATION.headline}</span>
-            </Reveal>
-            <Reveal as="p" delay={160} className={sub}>
-              {AGITATION.sub}
-            </Reveal>
-          </div>
-        </div>
-        {/* The four cards are real 3D glass in the WebGL scene; this list is their accessible twin
-            and doubles as a pager (click a dot or tab to it to bring that card to the front). */}
-        <div ref={pagerRef} className="mt-auto mb-[max(24px,4svh)] flex justify-center">
-          <ul className="flex items-center gap-2 rounded-full border border-beige-100/10 bg-obsidian-950/35 px-3 py-2 backdrop-blur-md" aria-label="Threat vectors">
-            {ORBIT_CARDS.map((c, i) => (
-              <li key={c.id}>
-                <button
-                  type="button"
-                  onClick={() => focusCard(i)}
-                  onFocus={() => focusCard(i)}
-                  aria-pressed={focused === i}
-                  aria-label={`${c.title}: ${c.body}`}
-                  className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.14em] transition duration-300 ease-out-expo ${
-                    focused === i ? 'bg-ember-500/20 text-ember-400' : 'text-beige-400 hover:text-beige-100'
-                  }`}
-                >
-                  <span className={`size-1.5 rounded-full ${focused === i ? 'bg-ember-400 shadow-[0_0_10px_#F09454]' : 'bg-beige-400/60'}`} />
-                  {c.badge}
-                  <span className={`overflow-hidden whitespace-nowrap transition-all duration-500 ease-out-expo ${focused === i ? 'max-w-[220px] opacity-100' : 'max-w-0 opacity-0'}`}>{c.title}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ------------------------------------------------------------------------------------------------
-// Section 3 — The Value Map: pinned runway, rAF scroll-to-swipe on every screen size
-// ------------------------------------------------------------------------------------------------
-export function ValueMap({ device }: { device: DeviceProfile }) {
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const barRef = useRef<HTMLDivElement | null>(null);
-  const [active, setActive] = useState(0);
-  const cardW = device.isMobile ? (device.isLandscapeMobile ? 76 : 86) : device.isTablet ? 74 : 70;
-  const compact = device.isLandscapeMobile;
-
-  useEffect(() => {
-    let current = 0;
-    let last = -1;
-    let lastActive = 0;
-    return onStoryFrame((t) => {
-      const n = VALUE_CARDS.length - 1;
-      const raw = clamp(t - 3) * n; // 0..3 across the pinned runway
-      // magnetic dwell: each card rests in place for part of its scroll span
-      const i = Math.min(n - 1, Math.floor(raw));
-      const f = raw - i;
-      const target = raw >= n ? n : i + smooth(clamp((f - 0.2) / 0.6));
-      current += (target - current) * 0.14;
-      if (Math.abs(target - current) < 0.0005) current = target;
-      if (Math.abs(current - last) > 0.0001 && trackRef.current) {
-        const card = trackRef.current.firstElementChild as HTMLElement | null;
-        const gap = parseFloat(getComputedStyle(trackRef.current).columnGap) || 8;
-        const step = (card?.offsetWidth ?? window.innerWidth * (cardW / 100)) + gap;
-        trackRef.current.style.transform = `translate3d(${-current * step}px,0,0)`;
-        if (barRef.current) barRef.current.style.transform = `scaleX(${(current + 1) / (n + 1)})`;
-        last = current;
-      }
-      const a = Math.round(current);
-      if (a !== lastActive) {
-        lastActive = a;
-        setActive(a);
-      }
-    });
-  }, [cardW]);
-
-  return (
-    <section data-story="value" className="relative h-[420svh]" aria-labelledby="value-title">
-      <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
-        <div className={`wf-grid shrink-0 ${sectionPad} basis-[40%] mobile:basis-auto mobile-land:pt-[calc(var(--nav-h)+10px)]`}>
-          <div className="col-span-12 wf-cap">
-            <Reveal as="p" className="wf-eyebrow mb-4 mobile-land:mb-2">
-              {VALUE.eyebrow}
-            </Reveal>
-            <Reveal as="h2" delay={80} className="text-[clamp(28px,3.7vw,58px)] leading-[1.04] font-semibold tracking-[-0.03em] text-beige-50 text-balance mobile-land:text-[24px]">
-              <span id="value-title">{VALUE.headline}</span>
-            </Reveal>
-            <Reveal as="p" delay={160} className={`${sub} mobile-land:hidden`}>
-              {VALUE.sub}
-            </Reveal>
-          </div>
-        </div>
-        <div className="flex min-h-0 flex-1 flex-col justify-end pt-6 pb-[max(20px,3.5svh)] mobile-land:pt-2 mobile-land:pb-3">
-          <div
-            ref={trackRef}
-            className={`flex min-h-0 gap-2 px-(--gutter) will-change-transform ${compact ? 'items-stretch' : 'flex-1'}`}
-            style={{ ['--card-w' as string]: `${cardW}vw`, ['--card-h' as string]: compact ? 'auto' : '100%', maxHeight: compact ? undefined : 560 }}
-          >
-            {VALUE_CARDS.map((c, i) => (
-              <SwipeCard key={c.id} eyebrow={c.eyebrow} title={c.title} body={c.body} active={active === i} compact={compact} />
-            ))}
-          </div>
-          <div className="mt-5 px-(--gutter) mobile-land:mt-3">
-            <div className="h-px w-full max-w-[70vw] bg-beige-100/12" aria-hidden="true">
-              <div ref={barRef} className="h-px origin-left bg-gradient-to-r from-ember-500 to-beige-100" style={{ transform: 'scaleX(0.25)' }} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ------------------------------------------------------------------------------------------------
-// Section 4 — Origin Climax & Waitlist: the whole section is one smoked-glass card
-// ------------------------------------------------------------------------------------------------
-export function Climax({ device }: { device: DeviceProfile }) {
-  const portrait = !device.landscape;
-  return (
-    <section id="waitlist" data-story="climax" className={`wf-grid relative scroll-mt-(--nav-h) pt-[calc(var(--nav-h)+20px)] pb-6`} aria-labelledby="climax-title">
-      {/* clear window onto the obsidian stone resting on the sand (portrait screens) */}
-      {portrait && <div aria-hidden="true" className="col-span-12 h-[52svh]" />}
-      <div className="col-span-12">
-        <SectionGlass className="flex min-h-[calc(100svh-var(--nav-h)-44px)] flex-col p-[clamp(24px,4vw,56px)]">
-          <div className="grid flex-1 grid-cols-12 gap-x-6">
-            <div className="col-span-12 desktop:col-span-7 tablet-up:col-span-8 mobile-land:col-span-12">
-              <Reveal as="p" className="wf-eyebrow mb-4">
-                {CLIMAX.eyebrow}
-              </Reveal>
-              <Reveal as="h2" delay={80} className={`${h2} max-w-[18ch]`}>
-                <span id="climax-title">{CLIMAX.headline}</span>
-              </Reveal>
-              {CLIMAX.body.map((p, i) => (
-                <Reveal as="p" key={i} delay={140 + i * 60} className="mt-6 max-w-[60ch] text-[clamp(15px,1.2vw,18px)] leading-relaxed text-beige-300 text-pretty">
-                  {p}
-                </Reveal>
+          <Reveal delay={640}>
+            <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-[15px] font-medium text-ink mobile-land:mt-5 mobile-land:text-[14px]" aria-label="How it works">
+              {HERO.trust.map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
+                    <rect width="16" height="16" fill="#d97736" />
+                    <path d="M4 8.3l2.6 2.6L12 5.4" fill="none" stroke="#fbf8f4" strokeWidth="1.8" />
+                  </svg>
+                  {t}
+                </li>
               ))}
-              <Reveal as="p" delay={280} className="mt-7 text-[clamp(17px,1.5vw,22px)] font-semibold text-beige-50">
-                {CLIMAX.manifesto}
-              </Reveal>
-              <Reveal delay={340} className="mt-9">
-                <a
-                  href={WAITLIST_PATH}
-                  className="group inline-flex items-center gap-2 rounded-full bg-beige-100 px-7 py-4 text-[15px] font-semibold text-obsidian-950 no-underline shadow-[0_18px_50px_-14px_rgba(217,119,54,0.65)] transition duration-300 ease-out-expo hover:bg-beige-50"
-                >
-                  {NAV.cta}
-                  <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
-                </a>
-              </Reveal>
+            </ul>
+          </Reveal>
+        </div>
+        <Reveal delay={300} className="col-span-12 mx-auto w-full max-w-[560px] desktop:col-span-5 desktop:max-w-none mobile-land:col-span-5">
+          <HeroTerrain />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function Agitation() {
+  return (
+    <section id="reality" className="relative bg-ink text-paper">
+      <Halftone className="absolute inset-x-0 bottom-full" />
+      <div className="wf-grid items-center gap-y-12 pt-[clamp(72px,11vh,140px)] pb-[clamp(40px,6vh,72px)]">
+        <div className="col-span-12 desktop:col-span-6 mobile-land:col-span-7">
+          <Reveal>
+            <p className="wf-eyebrow text-paper-muted">{AGITATION.eyebrow}</p>
+          </Reveal>
+          <Words text={AGITATION.headline} className={`mt-6 ${h2}`} />
+          <Reveal delay={300}>
+            <p className={`${sub} text-paper-muted`}>{AGITATION.sub}</p>
+          </Reveal>
+        </div>
+        <Reveal delay={200} className="col-span-12 mx-auto w-full max-w-[560px] desktop:col-span-6 desktop:max-w-none mobile-land:col-span-5">
+          <ExposureGraph />
+        </Reveal>
+      </div>
+      <ul className="grid grid-cols-1 gap-2 px-(--gutter) pb-[clamp(96px,12vh,150px)] tablet-up:grid-cols-2 desktop:grid-cols-4 mobile-land:grid-cols-2">
+        {ORBIT_CARDS.map((c, i) => (
+          <Reveal as="li" key={c.id} delay={i * 90} className="group flex flex-col border border-paper/12 bg-ink-2 p-[clamp(22px,2.2vw,32px)] transition-colors duration-300 hover:border-paper/35">
+            <div className="flex items-start justify-between">
+              <ThreatIcon id={c.id} />
+              <span className="font-mono text-[12px] tracking-[0.08em] text-paper-muted">{c.badge}</span>
             </div>
+            <h3 className="mt-8 text-[clamp(20px,1.7vw,24px)] leading-[1.15] font-semibold tracking-[-0.02em] text-paper mobile-land:mt-5">{c.title}</h3>
+            <p className="mt-3 text-[15.5px] leading-[1.55] text-paper-muted">{c.body}</p>
+          </Reveal>
+        ))}
+      </ul>
+      <Halftone flip className="absolute inset-x-0 top-full" />
+    </section>
+  );
+}
+
+export function ValueMap() {
+  return (
+    <section id="value" className="relative pt-[clamp(120px,16vh,190px)] pb-[clamp(120px,14vh,170px)]">
+      <div className="wf-grid">
+        <div className="wf-cap col-span-12">
+          <Reveal>
+            <p className="wf-eyebrow text-ink-muted">{VALUE.eyebrow}</p>
+          </Reveal>
+          <Words text={VALUE.headline} className={`mt-6 ${h2} text-ink`} />
+          <Reveal delay={300}>
+            <p className={`${sub} max-w-[52ch] text-ink-muted`}>{VALUE.sub}</p>
+          </Reveal>
+        </div>
+      </div>
+      {/* Continuous strip: sharp edges, 8px seams. Phones swipe it (scroll-snap); larger screens see it whole. */}
+      <ul
+        className="mt-[clamp(40px,7vh,80px)] grid grid-cols-1 gap-2 px-(--gutter) tablet-up:grid-cols-2 desktop:grid-cols-4 mobile:flex mobile:snap-x mobile:snap-mandatory mobile:overflow-x-auto mobile:scroll-px-(--gutter) mobile:[scrollbar-width:none] mobile-land:grid mobile-land:grid-cols-2 mobile-land:overflow-visible"
+        aria-label="What you get"
+      >
+        {VALUE_CARDS.map((c, i) => (
+          <Reveal
+            as="li"
+            key={c.id}
+            delay={i * 90}
+            className="flex flex-col bg-paper-2 p-[clamp(22px,2.2vw,32px)] mobile:w-[84%] mobile:shrink-0 mobile:snap-start mobile-land:w-auto"
+          >
+            <div className="flex items-start justify-between text-ink">
+              <ValueIcon id={c.id} />
+              <span className="font-mono text-[12px] tracking-[0.08em] text-ink-muted">{c.eyebrow}</span>
+            </div>
+            <h3 className="mt-8 text-[clamp(21px,1.8vw,26px)] leading-[1.12] font-semibold tracking-[-0.025em] text-ink mobile-land:mt-5">{c.title}</h3>
+            <p className="mt-3 text-[15.5px] leading-[1.55] text-ink-muted">{c.body}</p>
+          </Reveal>
+        ))}
+      </ul>
+      <p className="mt-4 hidden px-(--gutter) font-mono text-[11px] tracking-[0.08em] text-ink-muted mobile:block mobile-land:hidden" aria-hidden="true">
+        SWIPE →
+      </p>
+    </section>
+  );
+}
+
+export function Climax() {
+  return (
+    <section id="cohort" className="relative bg-ink text-paper">
+      <Halftone className="absolute inset-x-0 bottom-full" />
+      <div className="wf-grid items-center gap-y-10 pt-[clamp(80px,12vh,150px)] pb-[clamp(56px,9vh,110px)]">
+        <div className="col-span-12 desktop:col-span-7 mobile-land:col-span-8">
+          <Reveal>
+            <p className="wf-eyebrow text-paper-muted">{CLIMAX.eyebrow}</p>
+          </Reveal>
+          <Words text={CLIMAX.headline} className={`mt-6 ${h2}`} />
+          <div className="mt-8 max-w-[60ch] space-y-5 text-[17px] leading-[1.65] text-paper-muted">
+            {CLIMAX.body.map((p, i) => (
+              <Reveal as="p" key={i} delay={200 + i * 100}>
+                {p}
+              </Reveal>
+            ))}
           </div>
-          <Footer />
-        </SectionGlass>
+          <Reveal delay={400}>
+            <blockquote className="mt-10 border-l-2 border-ember-500 pl-6 text-[clamp(22px,2.2vw,32px)] leading-[1.25] font-medium tracking-[-0.02em] text-paper text-balance">
+              {CLIMAX.manifesto}
+            </blockquote>
+          </Reveal>
+          <Reveal delay={480} className="mt-10">
+            <CtaButton tone="paper" label={NAV.cta} />
+          </Reveal>
+        </div>
+        <Reveal delay={200} className="col-span-12 mx-auto w-full max-w-[300px] tablet-up:max-w-[420px] desktop:col-span-5 desktop:max-w-[480px] mobile-land:col-span-4">
+          <ShatterCube />
+        </Reveal>
+      </div>
+      <div className="px-(--gutter) pb-8">
+        <Footer tone="ink" className="mt-0" />
       </div>
     </section>
   );

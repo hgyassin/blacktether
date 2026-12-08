@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
-import { story } from '../scene/story';
 
 /**
  * Shortest-edge device detection (CLAUDE.md §4):
  *   minSide < 600  → mobile (portrait AND tilted fullscreen landscape, e.g. 932×430)
  *   minSide ≥ 600  → tablet (< 1180 wide) or desktop
- * Mirrors the result onto <html data-device data-orient> for the Tailwind custom variants and
- * onto the shared story state for the WebGL engine.
+ * Mirrors the result onto <html data-device data-orient> for the Tailwind custom variants.
  */
 export interface DeviceProfile {
   width: number;
@@ -38,9 +36,6 @@ function apply(p: DeviceProfile) {
   const root = document.documentElement;
   root.dataset.device = p.kind;
   root.dataset.orient = p.landscape ? 'landscape' : 'portrait';
-  story.device = p.kind;
-  story.landscape = p.landscape;
-  story.orbitInDom = p.isMobile;
 }
 
 export function useDeviceProfile(): DeviceProfile {

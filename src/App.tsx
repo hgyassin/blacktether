@@ -1,21 +1,17 @@
 import { Navbar } from './components/Navbar';
-import { SceneCanvas } from './components/SceneCanvas';
 import { Agitation, Climax, Hero, ValueMap } from './components/Sections';
 import { useDeviceProfile } from './hooks/useDeviceProfile';
-import { useStoryScroll } from './hooks/useStoryScroll';
 
 export default function App() {
-  const device = useDeviceProfile();
-  useStoryScroll();
+  useDeviceProfile(); // sets html[data-device][data-orient] for the mobile / tablet-up / desktop variants
   return (
     <>
-      <SceneCanvas deviceKind={device.kind} />
       <Navbar />
-      <main className="relative z-10">
+      <main>
         <Hero />
-        <Agitation device={device} />
-        <ValueMap device={device} />
-        <Climax device={device} />
+        <Agitation />
+        <ValueMap />
+        <Climax />
       </main>
     </>
   );
