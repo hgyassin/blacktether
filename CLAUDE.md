@@ -205,6 +205,7 @@ Dev and `?demo` simulate submissions; nothing reaches HubSpot.
   client-side `isFreeEmail` check is the real gate. Keep it.
 - The tracking script auto-collects any HTML `<form>` on submit ("non-HubSpot forms"), even one our validation rejected.
   Every form must carry `data-hs-do-not-collect="true"` and the hidden `amex` input (`<NoCollect />`).
+- Write `backdrop-filter` unprefixed only: with both spellings, the Lightning CSS minifier keeps only the `-webkit-` one and Chrome loses the blur.
 
 **Consent & legal:**
 
@@ -217,8 +218,9 @@ Dev and `?demo` simulate submissions; nothing reaches HubSpot.
 
 - Vercel project **wayfarers**, imported from GitHub `hgyassin/wayfarers`. Framework preset: Vite; output `dist`.
 - `main` deploys to production; every other branch gets a preview URL.
-- After the first production deploy, update HubSpot's website URL, tracking domains and cookie banner domain to the
-  Vercel URL, and swap `https://YOUR-SITE.vercel.app` in the follow-up email (`docs/HUBSPOT_SETUP.md` §6).
+- Live URL: https://wayfarers-preview.vercel.app. HubSpot's website URL, tracking domains and cookie banner domain must
+  point at it (`docs/HUBSPOT_SETUP.md` §5–6); the follow-up email already links to it.
+- Nothing is merged to `main` without the owner's explicit approval of that specific change.
 
 ## 9. QA
 
