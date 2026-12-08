@@ -66,7 +66,7 @@ function readHutk() {
 }
 
 const ERROR_COPY: Record<string, string> = {
-  BLOCKED_EMAIL: 'Please use your work email — personal email providers aren’t accepted for the founding cohort.',
+  BLOCKED_EMAIL: 'Please use your work email — personal email providers aren’t accepted for the Founders Cohort.',
   INVALID_EMAIL: 'That email address doesn’t look right. Please check it and try again.',
   REQUIRED_FIELD: 'Please complete every required field.',
   VALUE_NOT_IN_FIELD_DEFINITION: 'One of the selected options isn’t recognised yet. Please try again in a moment.',
@@ -77,15 +77,15 @@ const ERROR_COPY: Record<string, string> = {
 };
 
 export async function submitHubSpotForm(formGuid: string, fields: HsField[], opts: { consent?: boolean } = {}) {
-  if (!formGuid) {
-    // Not wired yet. Never pretend a real visitor signed up: only local dev or an explicit `?demo`
-    // preview walks through the steps without HubSpot.
-    const demo = import.meta.env.DEV || new URLSearchParams(location.search).has('demo');
-    if (!demo) throw new HubSpotError('The waitlist opens in a moment — please try again shortly.', 'NOT_CONFIGURED');
-    console.warn('[wayfarers] HubSpot form GUID not configured — submission simulated', fields);
+  // `?demo` (and local dev) walk through every step without touching HubSpot, so reviews and
+  // screenshots never create real contacts. Production never pretends a visitor signed up.
+  const demo = import.meta.env.DEV || new URLSearchParams(location.search).has('demo');
+  if (demo) {
+    console.warn('[wayfarers] demo mode — submission simulated', fields);
     await new Promise((r) => setTimeout(r, 650));
     return { simulated: true };
   }
+  if (!formGuid) throw new HubSpotError('The waitlist opens in a moment — please try again shortly.', 'NOT_CONFIGURED');
   const endpoint = `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT.portalId}/${formGuid}`;
   const hutk = readHutk();
   const payload: Record<string, unknown> = {

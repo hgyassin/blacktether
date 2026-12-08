@@ -1,4 +1,5 @@
 import { FOOTER, NAV } from '../content/copy';
+import { CookieSettingsButton } from './CookieSettings';
 
 export function Footer({ className = '' }: { className?: string }) {
   return (
@@ -13,17 +14,7 @@ export function Footer({ className = '' }: { className?: string }) {
         <a href="/terms" className="text-beige-300 no-underline transition hover:text-beige-50">
           Terms of Use
         </a>
-        <button
-          type="button"
-          onClick={() => {
-            // re-open HubSpot's cookie banner (Privacy & Consent)
-            const w = window as unknown as { _hsp?: unknown[] };
-            (w._hsp = w._hsp || []).push(['showBanner']);
-          }}
-          className="cursor-pointer border-0 bg-transparent p-0 text-[12px] text-beige-300 transition hover:text-beige-50"
-        >
-          Cookie Settings
-        </button>
+        <CookieSettingsButton className="cursor-pointer border-0 bg-transparent p-0 text-[12px] text-beige-300 transition hover:text-beige-50" />
         <span>{FOOTER.legal}</span>
       </nav>
     </footer>

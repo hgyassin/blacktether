@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { NAV } from '../content/copy';
-import { scrollToTarget } from '../hooks/useStoryScroll';
+import { WAITLIST_PATH } from '../config';
 
 /**
  * Sticky navbar — Playfair "Wayfarers" wordmark only (no emblem) + waitlist pill.
@@ -9,7 +9,7 @@ import { scrollToTarget } from '../hooks/useStoryScroll';
  * Its height is measured live (ResizeObserver → --nav-h) so headings never clip under it when a
  * phone rotates or an iPad tilts.
  */
-export function Navbar({ home = true }: { home?: boolean }) {
+export function Navbar({ home = true, cta = true }: { home?: boolean; cta?: boolean }) {
   const ref = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -39,17 +39,14 @@ export function Navbar({ home = true }: { home?: boolean }) {
       <a href="/" className="font-display text-[26px] leading-none font-bold tracking-[-0.01em] text-beige-100 no-underline mobile:text-[22px]" aria-label="Wayfarers — home">
         {NAV.wordmark}
       </a>
+      {cta && (
       <a
-        href={home ? '#waitlist' : '/#waitlist'}
-        onClick={(e) => {
-          if (!home) return;
-          e.preventDefault();
-          scrollToTarget('#waitlist');
-        }}
+        href={WAITLIST_PATH}
         className="rounded-full bg-beige-100 px-5 py-2.5 text-[13px] font-semibold text-obsidian-950 no-underline shadow-[0_8px_30px_-8px_rgba(217,119,54,0.45)] transition duration-300 ease-out-expo hover:bg-beige-50 hover:shadow-[0_10px_36px_-6px_rgba(217,119,54,0.6)] mobile:px-4 mobile:py-2 mobile:text-[12px]"
       >
         {NAV.cta}
       </a>
+      )}
     </header>
   );
 }

@@ -4,7 +4,7 @@ import { HERO } from '../content/copy';
 import { CONSENT_TEXT, HubSpotError, domainOf, isFreeEmail, normalizeWebsite, submitHubSpotForm } from '../lib/hubspot';
 
 /**
- * 2-step progressive Founding Cohort waitlist + customer discovery
+ * 2-step progressive Founders Cohort waitlist + customer discovery
  * (spec: docs/references/briefs/wayfarers-waitlist-form-v2.md · setup: docs/HUBSPOT_SETUP.md).
  *
  *  Step 1 — zero-friction capture (work email + company website) → HubSpot form "Waitlist – Step 1".
@@ -77,7 +77,7 @@ export function FoundersWaitlistForm() {
     const email = form.email.trim();
     const website = normalizeWebsite(form.website);
     if (isFreeEmail(email)) {
-      setError('Please use your work email — personal email providers aren’t accepted for the founding cohort.');
+      setError('Please use your work email — personal email providers aren’t accepted for the Founders Cohort.');
       return;
     }
     if (!website) {
@@ -165,7 +165,7 @@ export function FoundersWaitlistForm() {
               {step}/2
             </span>
           </div>
-          <span className="shrink-0 text-[11px] font-semibold tracking-[0.16em] text-beige-400 uppercase">{step === 1 ? 'Reserve Founding Spot' : '3 Quick Questions'}</span>
+          <span className="shrink-0 text-[11px] font-semibold tracking-[0.16em] text-beige-400 uppercase">{step === 1 ? 'Reserve Your Founders Spot' : '3 Quick Questions'}</span>
         </div>
       )}
 
@@ -178,7 +178,8 @@ export function FoundersWaitlistForm() {
       </div>
 
       {step === 1 && (
-        <form onSubmit={handleStep1} className="relative space-y-4" noValidate>
+        <form onSubmit={handleStep1} className="relative space-y-4" noValidate data-hs-do-not-collect="true">
+          <NoCollect />
           <div>
             <label htmlFor={`${uid}-email`} className="mb-1.5 block text-[13px] font-semibold text-beige-100">
               Work Email <span className="text-ember-500">*</span>
@@ -230,7 +231,8 @@ export function FoundersWaitlistForm() {
       )}
 
       {step === 2 && (
-        <form onSubmit={handleStep2} className="relative space-y-6" noValidate>
+        <form onSubmit={handleStep2} className="relative space-y-6" noValidate data-hs-do-not-collect="true">
+          <NoCollect />
           <h3 ref={headingRef} tabIndex={-1} className="sr-only">
             Three quick questions
           </h3>
@@ -250,7 +252,7 @@ export function FoundersWaitlistForm() {
               <path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#F09454" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
-          <p className="wf-eyebrow mb-2">Founding Cohort Confirmed</p>
+          <p className="wf-eyebrow mb-2">Founders Cohort Confirmed</p>
           <h3 ref={headingRef} tabIndex={-1} className="mb-3 text-[26px] leading-tight font-semibold tracking-tight text-beige-50 outline-none">
             You’re on the Founders Waitlist.
           </h3>
@@ -258,11 +260,29 @@ export function FoundersWaitlistForm() {
             We’ve logged your stack profile for <span className="font-semibold text-beige-100">{domainOf(form.website)}</span>. Want priority outside-in testing and direct architectural input on our MVP?
           </p>
           <a href={bookHref} className={`${primaryBtn} no-underline`}>
-            Reserve Your 15-Min Founder Architecture Call <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+            Reserve Your 15-Min Discovery Call <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
           </a>
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * HubSpot's tracking script auto-collects any HTML <form> on the page ("non-HubSpot forms") on submit,
+ * even when our validation rejects it. That is how a personal Gmail address once reached HubSpot as
+ * a form called ".relative, .space-y-4". Submissions go only through the Forms API (lib/hubspot.ts), so
+ * opt every form out: the `data-hs-do-not-collect` attribute plus HubSpot's documented hidden
+ * "amex" field, which its collector always skips.
+ */
+function NoCollect() {
+  return (
+    <>
+      <label htmlFor="amex" style={{ display: 'none' }}>
+        AMEX
+      </label>
+      <input type="hidden" name="amex" id="amex" defaultValue="" />
+    </>
   );
 }
 

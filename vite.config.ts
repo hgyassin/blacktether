@@ -24,6 +24,7 @@ export default defineConfig({
         privacy: resolve(__dirname, 'privacy/index.html'),
         terms: resolve(__dirname, 'terms/index.html'),
         book: resolve(__dirname, 'book/index.html'),
+        waitlist: resolve(__dirname, 'waitlist/index.html'),
       },
     },
   },
