@@ -1,0 +1,177 @@
+{
+  "formType": "hubspot",
+  "name": "Wayfarers Founders Waitlist – Step 2 (Discovery answers)",
+  "fieldGroups": [
+    {
+      "groupType": "default_group",
+      "richTextType": "text",
+      "fields": [
+        {
+          "objectTypeId": "0-1",
+          "name": "email",
+          "label": "Work Email",
+          "required": true,
+          "hidden": false,
+          "fieldType": "email",
+          "validation": {
+            "blockedEmailDomains": [],
+            "useDefaultBlockList": false
+          }
+        }
+      ]
+    },
+    {
+      "groupType": "default_group",
+      "richTextType": "text",
+      "fields": [
+        {
+          "objectTypeId": "0-1",
+          "name": "founder_stage_profile",
+          "label": "Role & Company Stage",
+          "required": true,
+          "hidden": false,
+          "fieldType": "radio",
+          "options": [
+            {
+              "label": "Founder / CEO / CTO — Seed / Beta (< 50 emp)",
+              "value": "founder_seed_beta",
+              "displayOrder": 0,
+              "description": ""
+            },
+            {
+              "label": "CTO / VP Eng — Series A/B Scaling (50–250 emp)",
+              "value": "cto_series_ab",
+              "displayOrder": 1,
+              "description": ""
+            },
+            {
+              "label": "CISO / Head of Security — Growth or Enterprise",
+              "value": "ciso_growth_enterprise",
+              "displayOrder": 2,
+              "description": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groupType": "default_group",
+      "richTextType": "text",
+      "fields": [
+        {
+          "objectTypeId": "0-1",
+          "name": "current_security_tool",
+          "label": "Current Security Validation Approach",
+          "required": true,
+          "hidden": false,
+          "fieldType": "radio",
+          "options": [
+            {
+              "label": "Nothing yet / DIY internal checks",
+              "value": "nothing_diy",
+              "displayOrder": 0,
+              "description": ""
+            },
+            {
+              "label": "Static scanners / CSPM (Wiz, Snyk, Tenable)",
+              "value": "static_scanners_cspm",
+              "displayOrder": 1,
+              "description": ""
+            },
+            {
+              "label": "Manual pentest firms / external consultants",
+              "value": "manual_pentest_firms",
+              "displayOrder": 2,
+              "description": ""
+            },
+            {
+              "label": "Other automated pentest / red-team tool",
+              "value": "other_automated_pentest",
+              "displayOrder": 3,
+              "description": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groupType": "default_group",
+      "richTextType": "text",
+      "fields": [
+        {
+          "objectTypeId": "0-1",
+          "name": "primary_security_trigger",
+          "label": "Primary Blocker Right Now",
+          "required": true,
+          "hidden": false,
+          "fieldType": "radio",
+          "options": [
+            {
+              "label": "Lack of Compliance Reporting for Enterprise Deals",
+              "value": "compliance_reporting",
+              "displayOrder": 0,
+              "description": ""
+            },
+            {
+              "label": "Experienced AI Agent or API Security Incident",
+              "value": "ai_agent_api_incident",
+              "displayOrder": 1,
+              "description": ""
+            },
+            {
+              "label": "Low Engineering Capacity or Budget",
+              "value": "low_capacity_budget",
+              "displayOrder": 2,
+              "description": ""
+            },
+            {
+              "label": "Risk of PII Leakage according to GDPR / EU AI Act",
+              "value": "pii_leakage_gdpr_ai_act",
+              "displayOrder": 3,
+              "description": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "configuration": {
+    "language": "en",
+    "cloneable": true,
+    "editable": true,
+    "archivable": true,
+    "recaptchaEnabled": false,
+    "notifyContactOwner": false,
+    "notifyRecipients": [],
+    "createNewContactForNewEmail": false,
+    "prePopulateKnownValues": true,
+    "allowLinkToResetKnownValues": false,
+    "lifecycleStages": [],
+    "postSubmitAction": {
+      "type": "thank_you",
+      "value": "You’re on the Founders Waitlist."
+    }
+  },
+  "displayOptions": {
+    "renderRawHtml": false,
+    "theme": "default_style",
+    "submitButtonText": "Join the Founders Waitlist",
+    "style": {
+      "fontFamily": "helvetica",
+      "backgroundWidth": "100%",
+      "labelTextColor": "#2E241C",
+      "labelTextSize": "13px",
+      "helpTextColor": "#7C98B6",
+      "helpTextSize": "11px",
+      "legalConsentTextColor": "#33475b",
+      "legalConsentTextSize": "14px",
+      "submitColor": "#D97736",
+      "submitAlignment": "left",
+      "submitFontColor": "#ffffff",
+      "submitSize": "12px"
+    }
+  },
+  "legalConsentOptions": {
+    "type": "none"
+  }
+}

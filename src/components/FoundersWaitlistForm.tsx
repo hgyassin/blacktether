@@ -245,7 +245,7 @@ export function FoundersWaitlistForm() {
         <div className="relative py-2 text-center">
           <div className="mx-auto mb-5 grid size-14 place-items-center bg-ember-500">
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fbf8f4" strokeWidth="2.2" strokeLinecap="square" />
+              <path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fbf6f1" strokeWidth="2.2" strokeLinecap="square" />
             </svg>
           </div>
           <p className="wf-eyebrow mb-3 text-ink-muted">Founders Cohort Confirmed</p>

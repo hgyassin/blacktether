@@ -7,6 +7,9 @@ import '../styles/tailwind.css';
 import { Footer } from '../components/Footer';
 import { PageShell } from '../components/LegalLayout';
 import { HUBSPOT } from '../config';
+import { identifyFromUrl } from '../lib/hubspot';
+
+identifyFromUrl();
 
 /**
  * Branded booking page for the 15-Min Discovery Call.

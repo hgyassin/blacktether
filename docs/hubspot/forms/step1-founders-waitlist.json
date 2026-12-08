@@ -1,0 +1,77 @@
+{
+  "formType": "hubspot",
+  "name": "Wayfarers Founders Waitlist",
+  "fieldGroups": [
+    {
+      "groupType": "default_group",
+      "richTextType": "text",
+      "fields": [
+        {
+          "objectTypeId": "0-1",
+          "name": "email",
+          "label": "Work Email",
+          "required": true,
+          "hidden": false,
+          "fieldType": "email",
+          "validation": {
+            "blockedEmailDomains": [],
+            "useDefaultBlockList": true
+          }
+        }
+      ]
+    },
+    {
+      "groupType": "default_group",
+      "richTextType": "text",
+      "fields": [
+        {
+          "objectTypeId": "0-1",
+          "name": "website",
+          "label": "Company Website / Domain",
+          "required": true,
+          "hidden": false,
+          "fieldType": "single_line_text"
+        }
+      ]
+    }
+  ],
+  "configuration": {
+    "language": "en",
+    "cloneable": true,
+    "editable": true,
+    "archivable": true,
+    "recaptchaEnabled": false,
+    "notifyContactOwner": false,
+    "notifyRecipients": [],
+    "createNewContactForNewEmail": false,
+    "prePopulateKnownValues": true,
+    "allowLinkToResetKnownValues": false,
+    "lifecycleStages": [],
+    "postSubmitAction": {
+      "type": "thank_you",
+      "value": "You’re on the Founders Waitlist."
+    }
+  },
+  "displayOptions": {
+    "renderRawHtml": false,
+    "theme": "default_style",
+    "submitButtonText": "Continue",
+    "style": {
+      "fontFamily": "helvetica",
+      "backgroundWidth": "100%",
+      "labelTextColor": "#2E241C",
+      "labelTextSize": "13px",
+      "helpTextColor": "#7C98B6",
+      "helpTextSize": "11px",
+      "legalConsentTextColor": "#33475b",
+      "legalConsentTextSize": "14px",
+      "submitColor": "#D97736",
+      "submitAlignment": "left",
+      "submitFontColor": "#ffffff",
+      "submitSize": "12px"
+    }
+  },
+  "legalConsentOptions": {
+    "type": "none"
+  }
+}

@@ -43,7 +43,7 @@ export function Navbar({ home = true, cta = true }: { home?: boolean; cta?: bool
       ref={ref}
       className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-(--gutter) py-3 mobile-land:py-2"
       style={{
-        background: 'rgb(251 248 244 / calc(var(--nav-bg, 0) * 0.9))',
+        background: 'rgb(251 246 241 / calc(var(--nav-bg, 0) * 0.9))',
         backdropFilter: 'blur(calc(var(--nav-bg, 0) * 14px))',
         borderBottom: '1px solid rgb(13 11 10 / calc(var(--nav-bg, 0) * 0.1))',
         paddingTop: 'max(12px, env(safe-area-inset-top))',

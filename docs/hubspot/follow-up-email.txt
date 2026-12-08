@@ -1,0 +1,27 @@
+Rich-text version of follow-up-email.html, for HubSpot plans whose editor has no "Source code" option.
+Paste the text below into the simple follow-up email editor, then select the button line and use
+Insert link with the URL shown under it. Keep the {{ contact.email }} token exactly as written:
+it is HubSpot's personalisation token for the contact's email.
+
+Subject: Your Founders Cohort spot is reserved — 15 minutes to compare notes?
+Preview text: Welcome to the Wayfarers Security Founders Cohort
+
+------------------------------------------------------------------------
+
+Welcome to the Wayfarers Security private MVP waitlist.
+
+We are working side-by-side with a select group of AI-native founders and technical leaders to shape our first outside-in offensive release—uncovering leaked non-human tokens, shadow AI endpoints, and cross-service attack chains before your next enterprise buyer asks, with in-memory PII masking and zero data stored.
+
+Because we onboard Founders Cohort design partners in small batches to guarantee zero-retention precision, I’d love to invite you to a sharp 15-minute founder-to-founder architecture call this week to review your stack priorities and lock in Founders Cohort results-based pricing.
+
+→ Reserve Your 15-Min Discovery Call
+  link: https://wayfarers-preview.vercel.app/book?email={{ contact.email }}&utm_source=hubspot&utm_medium=email&utm_campaign=founders_waitlist&utm_content=book_call_button
+
+Mon–Fri · 15 minutes · Google Meet
+
+Prefer async? Just hit reply with one sentence: What is the #1 security or compliance question stalling your AI deals right now?
+
+Hesham Yassin — Founder, Wayfarers Security.
+Agentic security for agentic AI. Every way in, walked first.
+
+You’re receiving this because you joined the Wayfarers Security Founders Waitlist. Privacy Policy: https://wayfarers-preview.vercel.app/privacy

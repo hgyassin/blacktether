@@ -7,10 +7,32 @@ export const NAV = {
 
 export const HERO = {
   eyebrow: 'PRIVATE MVP COHORT NOW OPEN — Accepting AI-Native Startup Founders',
-  headline: 'AI Red Team, for AI Founders.',
+  headline: 'AI Red Team, for AI Startups.',
   sub: 'Close your next deal with confidence. Your AI Agents won’t go rogue.',
   cta: 'Join the Founders Waitlist',
   trust: ['No Code Changes', 'In-Memory PII Masking', 'Pay Only for Verified Vulnerabilities'],
+};
+
+/** Labels inside the hero's animated agent-workflow diagram. */
+export const HERO_WORKFLOW = {
+  window: 'support-copilot / agent workflow',
+  running: 'Running',
+  testing: 'Red-team run',
+  agent: { label: 'AI Agent', sub: 'Support copilot', healthy: 'Healthy', hijacked: 'Hijacked' },
+  adversary: { label: 'Wayfarers', sub: 'outside-in adversary' },
+  nodes: {
+    model: { label: 'Model', sub: 'LLM reasoning' },
+    memory: { label: 'Memory', sub: 'vector store' },
+    search: { label: 'Web Search', sub: 'browse tool' },
+    voice: { label: 'Voice', sub: 'realtime audio' },
+    sandbox: { label: 'Sandbox', sub: 'code runner' },
+    api: { label: 'APIs', sub: 'Stripe · CRM' },
+    mcp: { label: 'MCP Tools', sub: '12 tools' },
+    ghost: { label: '/v1/infer', sub: 'unmonitored' },
+  },
+  verified: 'Verified',
+  report: 'Attack-chain report ready',
+  reportSub: '4 verified ways in',
 };
 
 export const AGITATION = {
@@ -93,16 +115,55 @@ export const VALUE_CARDS: ValueCard[] = [
   },
 ];
 
+/** Strings inside the animated Section 3 scenes (one per value card). */
+export const VALUE_SCENES = {
+  probe: {
+    title: 'Targets',
+    targets: ['api.acme.ai/v1/chat', 'mcp://support-tools', 'inference.acme.ai', 'sandbox-runner'],
+    queued: 'queued',
+    probing: 'probing',
+    tested: 'tested',
+    footer: 'Continuous · from the outside',
+  },
+  pii: {
+    lines: [
+      { key: 'user', raw: 'Jane Cooper', masked: 'J••• C•••••' },
+      { key: 'email', raw: 'jane@acme.ai', masked: 'j•••@acme.ai' },
+      { key: 'card', raw: '4242 4242 4242 4242', masked: '•••• •••• •••• 4242' },
+      { key: 'query', raw: 'refund order #8812', masked: 'refund order #8812' },
+    ],
+    chip: '3 PII fields masked in memory',
+  },
+  graph: {
+    entry: 'Entry',
+    jewel: 'Customer data',
+    blocked: 'Blocked',
+  },
+  report: {
+    title: 'Attack chain WF-0142',
+    severity: 'Critical',
+    steps: ['Leaked NHI token in client bundle', 'MCP tool abused to read tickets', 'Cross-tenant records exposed'],
+    stamp: 'Verified PoC',
+    footer: 'You pay for this finding only',
+  },
+};
+
 export const CLIMAX = {
   eyebrow: 'PRIVATE MVP COHORT',
   headline: 'Protect AI Agents, and everything they touch.',
   body: [
-    'At Wayfarers Security, our autonomous offensive agents walk into your perimeter—exposing every hidden path today so you can launch with confidence, while forging the intelligence for tomorrow’s defensive operations to protect agents, and everything they touch.',
     'We are onboarding a select group of AI-native startup founders and security leaders into our private MVP program. Apply now for priority outside-in offensive pentesting, direct architectural input and locked-in results-based pricing.',
   ],
-  manifesto: 'Protect the world from Agents, and Agents from the world.',
+};
+
+export const BRAND = {
+  tagline: 'Agentic security for agentic AI.',
+  slogan: 'Every way in, walked first.',
 };
 
 export const FOOTER = {
-  legal: '© 2026 Wayfarers Security · Autonomous Outside-In AI Red Teaming',
+  missionLabel: 'Our mission',
+  mission:
+    'At Wayfarers Security, our autonomous outside-in adversaries exposing vulnerabilities today, while forging the intelligence for defensive operations to protect agents, and everything they touch.',
+  legal: '© 2026 Wayfarers Security, Agentic security for agentic AI.',
 };

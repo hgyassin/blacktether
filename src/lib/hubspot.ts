@@ -118,3 +118,21 @@ export async function submitHubSpotForm(formGuid: string, fields: HsField[], opt
   if (res.status === 429) code = 'ERROR_429';
   throw new HubSpotError(ERROR_COPY[code] ?? 'Submission failed. Please check your work email and try again.', code);
 }
+
+/**
+ * Links this browser's HubSpot tracking cookie to a known contact when a page is opened from one of our
+ * own emails (`?email=` on /book). Queued on `_hsq` before the tracking script loads, so the page view it
+ * records on load is attributed to that contact; HubSpot still applies the visitor's cookie consent.
+ * UTM parameters on the same link are read by the tracking script itself (source attribution).
+ */
+export function identifyFromUrl() {
+  const email = new URLSearchParams(location.search).get('email')?.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+  const w = window as unknown as { _hsq?: { push: (cmd: unknown[]) => void } };
+  // before the tracking script runs, _hsq is a plain array it replays on load (and its own page view
+  // carries the identity); once loaded it is HubSpot's queue object, so send a page view ourselves
+  const loaded = !!w._hsq && !Array.isArray(w._hsq);
+  const q = (w._hsq = w._hsq || ([] as unknown[][]));
+  q.push(['identify', { email }]);
+  if (loaded) q.push(['trackPageView']);
+}

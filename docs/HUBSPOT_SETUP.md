@@ -1,21 +1,43 @@
-# HubSpot setup — waitlist, follow-up email, meetings, cookie banner
+# HubSpot setup and migration runbook
 
-Portal **149939075** (EU data centre, `app-eu1.hubspot.com`). Live site: **https://wayfarers-preview.vercel.app**.
+This file records **every step taken in HubSpot**, with the exact values, so the whole setup can be rebuilt in a new
+account in one sitting. Follow the sections in order; §11 lists everything in this repository that changes when the
+account changes.
 
-**Status**
+## 0. Accounts
+
+| | Demo account (today) | Production account (after the custom domain) |
+|---|---|---|
+| Owner login | the founder's personal email | a business mailbox on the custom domain, e.g. `founders@<domain>` |
+| Portal ID | **149939075** | new: read it from Settings → Account Defaults |
+| Data centre | **EU** (`app-eu1.hubspot.com`, scripts on `js-eu1.hs-scripts.com`) | choose **EU** again at sign-up: it cannot be changed later |
+| Site | https://wayfarers-preview.vercel.app | `https://<domain>` |
+| Calendar | wayfarerssecurity@gmail.com (Google) | the business Google Workspace calendar |
+
+The demo account stays live for a few early contacts. Nothing is copied between accounts automatically, so export the
+demo contacts (Contacts → Export, all properties) just before the switch and import them into the new account after §1.
+
+### Preconditions for the production account (your side)
+
+1. Buy the custom domain and add it to the Vercel project (Domains → Add); wait until Vercel shows it as valid.
+2. Create the business mailbox on that domain (Google Workspace or similar) and its calendar.
+3. Sign up for HubSpot with that mailbox and pick the **EU** data centre.
+4. Connect the domain as an **email sending domain** (Settings → Marketing → Email → Sending domains; add the SPF/DKIM DNS
+   records it shows in Vercel DNS or your registrar). Without it, follow-up emails go out from a `hubspot` address and are more likely to land in spam.
+5. Connect the new calendar (Settings → General → Calendar), then continue with §1.
+
+### Status in the demo account
 
 | Step | State |
 |---|---|
-| §1 Contact properties, §2 data privacy | done (by you in the UI) |
-| §3 The two forms | **created via the API**, IDs wired into the site. The follow-up email still has to be added in the UI |
+| §1 Contact properties, §2 data privacy | done (in the UI) |
+| §3 The two forms | done (created via the API); IDs wired into the site |
+| §3 Follow-up email | to do in the UI (free plan: rich-text version, see §3) |
 | §3a Clean-up of the auto-captured form | to do in the UI |
-| §4 Meetings page | to do in the UI (the API token lacks the meetings scope) |
+| §4 Meetings page | done: https://meetings-eu1.hubspot.com/hesham-yassin |
 | §5 Cookie banner | to do in the UI. Until then the footer's *Cookie Settings* opens the site's own consent dialog |
 | §6 Website URL / tracking domains | to do in the UI |
-
-The site ships the HubSpot tracking script (`js-eu1.hs-scripts.com/149939075.js`) on every page.
-It sets the `hubspotutk` cookie, which the form sends with each submission so the page views a
-visitor made before signing up are attached to their contact record.
+| §7 Tracking code on every page | done in code |
 
 ---
 
@@ -77,13 +99,28 @@ The website renders its own form on **/waitlist** and posts to HubSpot's Forms A
 
 The IDs are defaults in `src/config.ts`, so no Vercel env vars are needed.
 
+Their full definitions (fields, labels, options, validation, button text) are saved in
+`docs/hubspot/forms/step1-founders-waitlist.json` and `docs/hubspot/forms/step2-discovery-answers.json`.
+In a new account, recreate each with one API call (private-app token with the `forms` scope, §10):
+
+```bash
+curl -X POST https://api.hubapi.com/marketing/v3/forms/ \
+  -H "Authorization: Bearer $HUBSPOT_TOKEN" -H "Content-Type: application/json" \
+  --data @docs/hubspot/forms/step1-founders-waitlist.json
+```
+
+The response's `id` is the new form GUID (§11). Create the three contact properties (§1) first, or the Step 2 call fails.
+
 **Add the follow-up email (UI only: the API cannot attach one):**
 
 1. Marketing → **Forms** → *Wayfarers Founders Waitlist* → **Edit** → **Automation** tab (called *Follow-up* in some layouts) → **Simple follow-up email** → *Create email*.
 2. Send delay: **2 minutes**.
 3. Subject: `Your Founders Cohort spot is reserved — 15 minutes to compare notes?`
-4. Body: in the editor use **Advanced → Source code** (`</>`) and paste the whole of `docs/hubspot/follow-up-email.html`.
-   Its links already point to `https://wayfarers-preview.vercel.app`; the button opens `/book` with the email filled in.
+4. Body:
+   - **Free plan** (no HTML/source-code editing, no template upload): paste the text from `docs/hubspot/follow-up-email.txt`
+     into the rich-text editor and link the button line with the URL given there.
+   - **Paid Marketing plan**: use **Advanced → Source code** (`</>`) and paste the whole of `docs/hubspot/follow-up-email.html`.
+   - Either way the button opens `/book` with the email filled in and UTM parameters for attribution (§8).
 5. **Save** and **Update** the form.
 
 **Free email addresses.** The form has *Block free email providers* turned on, but HubSpot applies that list only to
@@ -110,6 +147,9 @@ The site's forms now carry `data-hs-do-not-collect="true"` and HubSpot's hidden 
 them even if step 3 is left on.
 
 ## 4. Meetings scheduling page (15-min founder call)
+
+**Done in the demo account:** https://meetings-eu1.hubspot.com/hesham-yassin (set as the default `meetingsUrl` in
+`src/config.ts`). The settings below are what to reproduce in the new account.
 
 Your Google Calendar **wayfarerssecurity@gmail.com** is already connected, which gives you:
 
@@ -145,7 +185,7 @@ Steps:
    - Primary colour **#D97736** (ember), secondary **#0D0B0A** (obsidian).
    - The Meetings page uses these for its buttons and selected slots.
    - On the website, the scheduler sits inside the branded `/book` page, so the surrounding experience matches the form.
-7. **Save**, then copy the page link, e.g. `https://meetings-eu1.hubspot.com/wayfarers/founder-call`, and send it back (§7).
+7. **Save**, then copy the page link and put it in `src/config.ts` (§11).
 
 ## 5. Cookie consent banner
 
@@ -175,21 +215,102 @@ The live URL is **https://wayfarers-preview.vercel.app** (switch to the custom d
    - remove `wayfarers.com`.
 3. Settings → **Privacy & Consent → Cookies**: make sure the banner applies to that domain (§5).
 
-## 7. Send this value back
+## 7. Tracking code on every page
 
-| What | Where you find it | Goes into |
+Every HTML entry point (`index.html`, `waitlist/`, `book/`, `privacy/`, `terms/index.html`) carries HubSpot's embed
+code exactly as HubSpot gives it (Settings → Tracking & Analytics → Tracking code):
+
+```html
+<!-- Start of HubSpot Embed Code -->
+<script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149939075.js"></script>
+<!-- End of HubSpot Embed Code -->
+```
+
+It records page views and sessions per visitor, sets the `hubspotutk` cookie (sent with each form submission so earlier
+visits are attached to the new contact), reads UTM parameters for source attribution, and powers the cookie banner.
+It respects the visitor's consent choice (§5). In a new account, replace `149939075` (and `eu1` if the data centre
+differs) in all five files.
+
+The site's own forms opt out of HubSpot's "non-HubSpot forms" collector (`data-hs-do-not-collect` + the hidden `amex`
+field) because they post to the Forms API themselves (§3a).
+
+## 8. Email tracking (opens and clicks)
+
+**What HubSpot does for its own emails.** Emails HubSpot sends (including the form's follow-up email) carry its open
+pixel and rewritten, click-tracked links. Opens and clicks should appear on the contact's timeline and in the email's
+performance view; confirm this on your plan with test step 4 in §12.
+
+**What the site adds.**
+
+- The email's button links to `/book?email=…&utm_source=hubspot&utm_medium=email&utm_campaign=founders_waitlist&utm_content=book_call_button`.
+- `/book` pushes `_hsq.push(['identify', { email }])` (`identifyFromUrl` in `src/lib/hubspot.ts`), so the visit and page
+  view are attached to that contact even on a new device, and the UTMs credit the visit to the email.
+- A booked meeting is recorded by HubSpot Meetings on the same contact.
+
+**If emails are later sent from the site instead of HubSpot** (free plan limits, or for full HTML control):
+
+1. A Vercel function sends the email after Step 1 succeeds, built with React Email and sent through a provider such as
+   Resend or Postmark from the custom domain (needs the domain's SPF/DKIM records).
+2. Links keep the same UTMs and `?email=`, so the `/book` identify and attribution above still work.
+3. The provider's open/click webhooks call a second Vercel function, which writes them to the contact through the
+   HubSpot CRM API, e.g. into two contact properties `wf_followup_opened_at` and `wf_followup_clicked_at` (date-time,
+   created like §1).
+4. That function uses a private-app token stored as a **server-only** Vercel env var (`HUBSPOT_PRIVATE_APP_TOKEN`,
+   never `VITE_`), with the contact read/write scopes (§10).
+5. Turn the HubSpot form's follow-up email off at the same time, so nobody receives two.
+
+## 9. Recreate the forms' surroundings
+
+After the forms exist in the new account (§3):
+
+1. Settings → Marketing → Forms → **Non-HubSpot forms**: turn **Collect data from website forms** OFF.
+2. Settings → Privacy & Consent → Data Privacy: ON, with the consent text from §2.
+3. On each form, check *Block free email providers* (cosmetic for API posts; the site's own check is the gate).
+
+## 10. Private-app token (for API work)
+
+Settings → Integrations → **Private Apps** → Create. Name it `wayfarers-site-admin`. Scopes (names as shown in the picker):
+
+| Scope | Used for |
+|---|---|
+| `forms` | creating/updating the two forms (§3) |
+| `crm.objects.contacts.read`, `crm.objects.contacts.write` | contact clean-up; email-tracking webhooks (§8) |
+| `crm.schemas.contacts.read`, `crm.schemas.contacts.write` | creating the contact properties (§1, §8) |
+| `scheduler.meetings.meeting-link.read` (optional) | reading the meetings link by API (the demo token lacked it) |
+
+The token is a secret: keep it in a password manager or a server-only env var, never in the repository and never in a
+`VITE_` variable (those are bundled into the public site).
+
+## 11. What changes in this repository when the account changes
+
+| Value | Where | Demo value |
 |---|---|---|
-| Meetings link | Meetings → (page) → Copy link | `HUBSPOT.meetingsUrl` default in `src/config.ts` (or Vercel env `VITE_HUBSPOT_MEETINGS_URL`) |
+| Portal ID | `src/config.ts` default (`VITE_HUBSPOT_PORTAL_ID`) and the embed code in all five HTML entry points | `149939075` |
+| Region | `src/config.ts` default (`VITE_HUBSPOT_REGION`) and `js-eu1` in the embed code | `eu1` |
+| Step 1 form GUID | `src/config.ts` (`VITE_HUBSPOT_FORM_STEP1_GUID`) | `e3231e21-3609-4ed7-afa5-29ab8ecc9723` |
+| Step 2 form GUID | `src/config.ts` (`VITE_HUBSPOT_FORM_STEP2_GUID`) | `585e0eeb-3bf7-48b0-bb09-4c97d50f1ac9` |
+| Meetings link | `src/config.ts` (`VITE_HUBSPOT_MEETINGS_URL`) | `https://meetings-eu1.hubspot.com/hesham-yassin` |
+| Site host in the email | `docs/hubspot/follow-up-email.html` and `.txt` | `wayfarers-preview.vercel.app` |
+| Site URLs in meta / OG tags | the five `index.html` files | `wayfarers-preview.vercel.app` |
+| Consent wording (entity name) | `CONSENT_TEXT` in `src/lib/hubspot.ts`, §2 | `Wayfarers Security Ltd` |
 
-Until it is set, `/book` shows a short "being connected" panel. To click through all three form steps without
-sending anything to HubSpot, append `?demo` to the waitlist URL.
+All of these are public values; Vercel env vars override the defaults without a code change.
 
-## 8. Test checklist
+### Migration order (checklist)
+
+1. Preconditions (§0).
+2. §1 properties → §2 data privacy → §3 forms (API) + follow-up email → §9 surroundings.
+3. §4 meetings page → §5 cookie banner → §6 website URL and tracking domains.
+4. Update the values in §11, deploy a preview, run §12 against it, then ask for approval to merge to `main`.
+5. Import the exported demo contacts; keep the demo account read-only until the new one has its first real sign-up.
+
+## 12. Test checklist
 
 1. Submit Step 1 with a company email. In Contacts, a new contact appears with *Website URL* set, and the follow-up email arrives about 2 minutes later.
 2. Complete Step 2. On the same contact, the three answers show their labels, and no second email arrives.
 3. Submit Step 1 with `@gmail.com`. The site refuses it, and **no** contact and **no** form submission appear in HubSpot.
-4. Click the email button. `/book` opens with the email prefilled.
+4. Open the follow-up email and click its button. `/book` opens with the email prefilled, and the contact's timeline
+   shows the email open, the click and a page view of `/book` (allow a few minutes).
 5. Book a slot:
    - the confirmation email and Google invite arrive;
    - the event appears in wayfarerssecurity@gmail.com;

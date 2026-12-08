@@ -3,28 +3,34 @@
 /* Device variants driven by useDeviceProfile (shortest-edge detection) — set on <html data-device> */
 @custom-variant mobile (&:where([data-device="mobile"], [data-device="mobile"] *));
 @custom-variant mobile-land (&:where([data-device="mobile"][data-orient="landscape"], [data-device="mobile"][data-orient="landscape"] *));
+@custom-variant tablet (&:where([data-device="tablet"], [data-device="tablet"] *));
 @custom-variant tablet-up (&:where([data-device="tablet"], [data-device="tablet"] *, [data-device="desktop"], [data-device="desktop"] *));
 @custom-variant desktop (&:where([data-device="desktop"], [data-device="desktop"] *));
 
-@theme {
-  /* Duo-tone: warm paper + obsidian ink, one ember accent. */
-  --color-paper: #fbf8f4;
-  --color-paper-2: #f3eee7;
-  --color-paper-3: #e7e0d6;
-  --color-ink: #0d0b0a;
-  --color-ink-2: #171412;
-  --color-ink-3: #26211d;
-  --color-ink-muted: #5b534c; /* body copy on paper (7.4:1) */
-  --color-paper-muted: #bdb4aa; /* body copy on ink (9.6:1) */
-  --color-ember-100: #f8dcc6; /* highlighter behind headline words */
-  --color-ember-500: #d97736; /* dots, strokes, focus */
-  --color-ember-600: #b4541e; /* small accent text on paper (4.9:1) */
-  --color-ember-400: #f09454; /* small accent text on ink */
-
-  /* legacy names still used by the HubSpot email and the cookie dialog */
+@theme static {
+  /* The Wayfarers palette, used as a duo-tone: warm beige "paper" and obsidian "ink", ember as the one accent. */
   --color-obsidian-950: #0d0b0a;
+  --color-obsidian-900: #1a1410;
+  --color-obsidian-800: #2e241c;
   --color-beige-50: #fbf6f1;
   --color-beige-100: #f5e6d8;
+  --color-beige-200: #eadbcb;
+  --color-beige-300: #cbb29c;
+  --color-beige-400: #a68c76;
+  --color-ember-100: #f8dcc6; /* highlighter behind headline words */
+  --color-ember-400: #f09454; /* small accent text on ink */
+  --color-ember-500: #d97736; /* dots, strokes, focus */
+  --color-ember-600: #b4541e; /* small accent text on paper (4.6:1) */
+
+  /* semantic aliases */
+  --color-paper: var(--color-beige-50);
+  --color-paper-2: var(--color-beige-100);
+  --color-paper-3: var(--color-beige-200);
+  --color-paper-muted: var(--color-beige-300); /* body copy on ink (9.9:1) */
+  --color-ink: var(--color-obsidian-950);
+  --color-ink-2: var(--color-obsidian-900);
+  --color-ink-3: var(--color-obsidian-800);
+  --color-ink-muted: #5e4e42; /* body copy on paper (7.6:1) */
 
   --font-sans: "Inter Tight Variable", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
