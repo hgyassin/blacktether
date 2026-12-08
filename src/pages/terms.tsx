@@ -32,8 +32,8 @@ function Terms() {
 
       <h2>2. Founders Waitlist and Private MVP Programme</h2>
       <p>
-        Joining the Founders Waitlist does not guarantee access to the Platform. We onboard founding design partners in small batches and may accept, defer or decline applications at
-        our discretion. Founding, results-based pricing and the scope of any engagement are confirmed only in a written order, quote or Design Partner Agreement.
+        Joining the Founders Waitlist does not guarantee access to the Platform. We onboard Founders Cohort design partners in small batches and may accept, defer or decline applications at
+        our discretion. Founders Cohort results-based pricing and the scope of any engagement are confirmed only in a written order, quote or Design Partner Agreement.
       </p>
 
       <h2>3. Account and Access</h2>

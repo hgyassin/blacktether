@@ -31,7 +31,7 @@ Voice: confident, short, concrete, founder-to-founder. No fear-mongering stock i
 
 | | |
 |---|---|
-| Build | **Vite 8** multi-page (`index.html`, `privacy/`, `terms/`, `book/`), **React 19**, **TypeScript** strict |
+| Build | **Vite 8** multi-page (`index.html`, `waitlist/`, `book/`, `privacy/`, `terms/`), **React 19**, **TypeScript** strict |
 | Styling | **Tailwind CSS v4** (`@tailwindcss/vite`, tokens in `@theme`) + **SCSS modules** (`sass-embedded`) for glass recipes |
 | 3D | **three.js from npm** (lazy chunk), postprocessing from `three/addons` |
 | Scroll | **Lenis** smooth scroll (off under `prefers-reduced-motion`) |
@@ -56,7 +56,7 @@ Useful URL flags:
 ## 3. Repository map
 
 ```
-index.html, privacy/, terms/, book/   HTML entry points (meta, OG, HubSpot tracking script)
+index.html, waitlist/, book/, privacy/, terms/   HTML entry points (meta, OG, HubSpot tracking script)
 src/
   main.tsx, App.tsx                   home page shell: SceneCanvas + Navbar + 4 sections
   content/copy.ts                     ALL marketing copy (exact strings, see §5); legal-entity.ts for legal placeholders
@@ -77,7 +77,7 @@ src/
   components/
     SceneCanvas.tsx  fixed canvas + poster fallback; dynamic-imports the engine
     Navbar.tsx, Sections.tsx (Hero, Agitation, ValueMap, Climax), GlassCard.tsx/.module.scss, Reveal.tsx
-    FoundersWaitlistForm.tsx  2-step form + confirmation → /book
+    FoundersWaitlistForm.tsx  2-step form + confirmation → /book (lives only on /waitlist)
     Footer.tsx, LegalLayout.tsx
   lib/hubspot.ts     submit helper, consent text, free-email blocklist, website normaliser
   pages/privacy.tsx, terms.tsx, book.tsx
@@ -170,7 +170,7 @@ Never paraphrase. Section copy:
   - eyebrow `PRIVATE MVP COHORT`;
   - H2 `Protect AI Agents, and everything they touch.`;
   - manifesto `Protect the world from Agents, and Agents from the world.`;
-  - the waitlist form;
+  - the CTA `Join the Founders Waitlist` → `/waitlist` (the form lives only there);
   - the footer.
 - **Waitlist option labels** must match the HubSpot property labels exactly (see §7).
 
@@ -231,11 +231,11 @@ The FPS governor first lowers resolution, then drops bloom.
 
 1. **Step 1:**
    - Fields: work email + company website, plus a consent checkbox.
-   - Free email providers are blocked client-side, and by HubSpot on the form.
-   - Posts to the **"Waitlist – Step 1"** form. That form owns the **only** follow-up email: a 15-min call invite sent after 2 min.
+   - Free email providers are blocked client-side (HubSpot's own block list does not apply to API submissions).
+   - Posts to the **"Wayfarers Founders Waitlist"** form (`e3231e21-3609-4ed7-afa5-29ab8ecc9723`). That form owns the **only** follow-up email: a 15-min call invite sent after 2 min.
 2. **Step 2:**
    - Fields: three single-tap pill groups.
-   - Posts the same email to **"Waitlist – Step 2"**, which has **no** email.
+   - Posts the same email to **"Wayfarers Founders Waitlist – Step 2 (Discovery answers)"** (`585e0eeb-3bf7-48b0-bb09-4c97d50f1ac9`), which has **no** email.
    - HubSpot de-duplicates by email, so the contact is enriched, not duplicated.
 3. **Step 3:** confirmation, then the button to `/book?email=…`. That is the branded page wrapping the HubSpot Meetings scheduler
    (one-on-one, 15 min, Mon–Fri 12:00–15:00, 15-min buffer, synced with wayfarerssecurity@gmail.com).
@@ -248,7 +248,7 @@ Contact properties (radio select; **values are what the site submits**):
 
 The labels live in `FoundersWaitlistForm.tsx` and in `docs/HUBSPOT_SETUP.md` §1. Change both together.
 
-Env vars (public by design, set in Vercel):
+Env vars (public by design; optional, because `config.ts` carries the form IDs as defaults):
 
 - `VITE_HUBSPOT_PORTAL_ID=149939075`
 - `VITE_HUBSPOT_REGION=eu1`
@@ -256,7 +256,15 @@ Env vars (public by design, set in Vercel):
 - `VITE_HUBSPOT_FORM_STEP2_GUID`
 - `VITE_HUBSPOT_MEETINGS_URL`
 
-Without the GUIDs, production refuses submissions politely. It never fakes success. Dev and `?demo` simulate.
+Dev and `?demo` simulate submissions; nothing reaches HubSpot.
+
+**HubSpot gotchas:**
+
+- HubSpot's free-email block list applies only to HubSpot-rendered forms. Submissions API calls are **not** filtered, so the
+  client-side `isFreeEmail` check is the real gate. Keep it.
+- The tracking script auto-collects any HTML `<form>` on submit ("non-HubSpot forms"), even one our validation rejected.
+  Every form must carry `data-hs-do-not-collect="true"` and the hidden `amex` input (`<NoCollect />`).
+- Write `backdrop-filter` unprefixed only: with both spellings, the Lightning CSS minifier keeps only the `-webkit-` one and Chrome loses the blur.
 
 **Consent & legal:**
 
@@ -269,8 +277,9 @@ Without the GUIDs, production refuses submissions politely. It never fakes succe
 
 - Vercel project **wayfarers**, imported from GitHub `hgyassin/wayfarers`. Framework preset: Vite; output `dist`.
 - `main` deploys to production; every other branch gets a preview URL.
-- After the first production deploy, update HubSpot's website URL, tracking domains and cookie banner domain to the
-  Vercel URL, and swap `https://YOUR-SITE.vercel.app` in the follow-up email (`docs/HUBSPOT_SETUP.md` §6).
+- Live URL: https://wayfarers-preview.vercel.app. HubSpot's website URL, tracking domains and cookie banner domain must
+  point at it (`docs/HUBSPOT_SETUP.md` §5–6); the follow-up email already links to it.
+- Nothing is merged to `main` without the owner's explicit approval of that specific change.
 
 ## 9. QA & assets
 

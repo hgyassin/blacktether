@@ -1,9 +1,19 @@
 # HubSpot setup — waitlist, follow-up email, meetings, cookie banner
 
-Portal **149939075** (EU data centre, `app-eu1.hubspot.com`). Everything below is done in the HubSpot UI
-on the free tier. When you finish, send back the four values listed in [§7](#7-send-these-values-back).
+Portal **149939075** (EU data centre, `app-eu1.hubspot.com`). Live site: **https://wayfarers-preview.vercel.app**.
 
-The site already ships the HubSpot tracking script (`js-eu1.hs-scripts.com/149939075.js`) on every page.
+**Status**
+
+| Step | State |
+|---|---|
+| §1 Contact properties, §2 data privacy | done (by you in the UI) |
+| §3 The two forms | **created via the API**, IDs wired into the site. The follow-up email still has to be added in the UI |
+| §3a Clean-up of the auto-captured form | to do in the UI |
+| §4 Meetings page | to do in the UI (the API token lacks the meetings scope) |
+| §5 Cookie banner | to do in the UI. Until then the footer's *Cookie Settings* opens the site's own consent dialog |
+| §6 Website URL / tracking domains | to do in the UI |
+
+The site ships the HubSpot tracking script (`js-eu1.hs-scripts.com/149939075.js`) on every page.
 It sets the `hubspotutk` cookie, which the form sends with each submission so the page views a
 visitor made before signing up are attached to their contact record.
 
@@ -56,42 +66,48 @@ The website's Step 1 checkbox sends a "consent to process" record with this exac
 No marketing subscription is ticked on the visitor's behalf. Only the 1:1 follow-up email and the
 meeting invite go out, which fall under "responding to the request".
 
-## 3. The two forms
+## 3. The two forms (created)
 
-The website renders its own glass-styled form and posts to HubSpot's Forms API. The HubSpot forms
-only need the right fields; their look in HubSpot does not matter.
+The website renders its own form on **/waitlist** and posts to HubSpot's Forms API. Both forms exist:
 
-Marketing → **Forms** → **Create form** → *Embedded form* → *Blank template*.
+| Form | ID | Fields | Follow-up email |
+|---|---|---|---|
+| **Wayfarers Founders Waitlist** | `e3231e21-3609-4ed7-afa5-29ab8ecc9723` | Email, Website URL | **yes**, add it now (below) |
+| **Wayfarers Founders Waitlist – Step 2 (Discovery answers)** | `585e0eeb-3bf7-48b0-bb09-4c97d50f1ac9` | Email, `founder_stage_profile`, `current_security_tool`, `primary_security_trigger` | **none**, so nobody gets two emails |
 
-### Form A — **Waitlist – Step 1**
+The IDs are defaults in `src/config.ts`, so no Vercel env vars are needed.
 
-1. Fields:
-   - **Email** (required). Click the field → *Validation* → turn on **Block free email providers**.
-     The site already blocks the common providers client-side; this is the server-side backstop.
-   - **Website URL** (`website`, required).
-2. **Options** tab → *What should happen after a visitor submits*: leave it on *Display a thank-you message*. It is never shown.
-3. **Automation** tab (called *Follow-up* in some layouts) → **Simple follow-up email** → *Create email*:
-   - Send delay: **2 minutes**.
-   - Subject: `Your founding spot is reserved — 15 minutes to compare notes?`
-   - Body: paste `docs/hubspot/follow-up-email.html`. In the editor use the toolbar's
-     **Advanced → Source code** (`</>`) button and paste the whole file.
-   - Before saving, replace `https://YOUR-SITE.vercel.app` in that file with the live site URL (see §6).
-     The button opens the branded booking page `/book`. That page embeds your HubSpot Meetings scheduler with the email already filled in.
-4. **Publish**. Then open **Share / Embed** and copy the `formId`, which looks like `1a2b3c4d-…`.
+**Add the follow-up email (UI only: the API cannot attach one):**
 
-### Form B — **Waitlist – Step 2**
+1. Marketing → **Forms** → *Wayfarers Founders Waitlist* → **Edit** → **Automation** tab (called *Follow-up* in some layouts) → **Simple follow-up email** → *Create email*.
+2. Send delay: **2 minutes**.
+3. Subject: `Your Founders Cohort spot is reserved — 15 minutes to compare notes?`
+4. Body: in the editor use **Advanced → Source code** (`</>`) and paste the whole of `docs/hubspot/follow-up-email.html`.
+   Its links already point to `https://wayfarers-preview.vercel.app`; the button opens `/book` with the email filled in.
+5. **Save** and **Update** the form.
 
-1. Fields:
-   - **Email** (required). Do **not** block free providers here: it is the same address Step 1 already accepted.
-   - `founder_stage_profile`, `current_security_tool` and `primary_security_trigger` (all required).
-2. **Automation** tab: **no follow-up email**. This is what guarantees nobody gets two emails.
-3. **Publish**, then copy its `formId`.
+**Free email addresses.** The form has *Block free email providers* turned on, but HubSpot applies that list only to
+forms it renders itself. Submissions sent through the API (which is how the site posts) are **not** filtered. The site
+blocks free providers itself before anything is sent, and that check is the real gate.
 
 **How the pair behaves.** HubSpot de-duplicates contacts by email:
 
 - Step 1 creates the contact (email + website) and triggers the one follow-up email.
 - Step 2 enriches that same contact with the three answers.
 - If a visitor leaves after Step 1, you still have them, and they still get the call invitation.
+
+### 3a. Clean up the auto-captured form
+
+The `.relative, .space-y-4` form was not created by the site's code. HubSpot's tracking script captured the page's HTML
+form on submit ("non-HubSpot forms"), even when the site had refused the Gmail address. Captured forms are read-only to
+the API, so:
+
+1. Marketing → **Forms** → *.relative, .space-y-4* → **Archive** (or delete it with its test submission).
+2. Contacts: delete the test contact it created with your personal Gmail address.
+3. Settings → **Marketing → Forms → Non-HubSpot forms**: turn **Collect data from website forms** OFF.
+
+The site's forms now carry `data-hs-do-not-collect="true"` and HubSpot's hidden `amex` field, so the collector skips
+them even if step 3 is left on.
 
 ## 4. Meetings scheduling page (15-min founder call)
 
@@ -104,10 +120,10 @@ Steps:
 
 1. Library (or Sales) → **Meetings Scheduler** → **Create scheduling page** → **One-on-one**.
 2. **Overview**:
-   - Internal name: *Wayfarers — Founder Architecture Call*.
-   - Meeting title: `Wayfarers · 15-min Founder Architecture Call`.
+   - Internal name: *Wayfarers Security — 15-Min Discovery Call*.
+   - Meeting title: `Wayfarers Security · 15-Min Discovery Call`.
    - Location: *Google Meet*. That adds a Meet link to every event.
-   - Description: *A sharp founder-to-founder session to review your stack priorities and lock in founding results-based pricing.*
+   - Description: *A sharp founder-to-founder session to review your stack priorities and lock in Founders Cohort results-based pricing.*
    - Page URL slug: e.g. `wayfarers/founder-call`.
 3. **Scheduling**:
    - Duration: **15 minutes** only.
@@ -128,8 +144,8 @@ Steps:
    - Logo: `public/favicon.svg` or a dark Wayfarers wordmark.
    - Primary colour **#D97736** (ember), secondary **#0D0B0A** (obsidian).
    - The Meetings page uses these for its buttons and selected slots.
-   - On the website, the scheduler sits inside the Wayfarers glass frame at `/book`, so the surrounding experience matches the form exactly.
-7. **Save**, then copy the page link, e.g. `https://meetings-eu1.hubspot.com/wayfarers/founder-call`.
+   - On the website, the scheduler sits inside the branded `/book` page, so the surrounding experience matches the form.
+7. **Save**, then copy the page link, e.g. `https://meetings-eu1.hubspot.com/wayfarers/founder-call`, and send it back (§7).
 
 ## 5. Cookie consent banner
 
@@ -144,38 +160,35 @@ Settings → **Privacy & Consent → Cookies** → *Consent banners* → edit th
   - Accept button **#F5E6D8** with text **#0D0B0A**.
   - Decline button outline **#F5E6D8**.
 - Include **Decline** and **Cookie settings** buttons.
-- Domain: add the live domain (see §6).
+- Domain: **wayfarers-preview.vercel.app** (today the banner exists only for the dummy `.wayfarers.com`, which is why the link seemed dead).
 
-The footer's **Cookie Settings** link re-opens this banner.
+The footer's **Cookie Settings** link re-opens this banner. If no banner is configured for the domain, it opens the
+site's own small consent dialog instead (Allow analytics / Decline), which drives HubSpot's tracking opt-in and opt-out.
 
 ## 6. Website URL (replace the dummy `wayfarers.com`)
 
-Once the site is live on Vercel (`https://<project>.vercel.app`, or your custom domain later):
+The live URL is **https://wayfarers-preview.vercel.app** (switch to the custom domain later).
 
 1. Settings → **Account Defaults** (*Account setup → General*) → **Company website / domain**: set it to the live URL.
 2. Settings → **Tracking & Analytics → Tracking code → Advanced tracking** → *Site domains*:
-   - add the live domain;
+   - add `wayfarers-preview.vercel.app`;
    - remove `wayfarers.com`.
-3. Settings → **Privacy & Consent → Cookies**: make sure the banner applies to that domain.
-4. In the Step 1 follow-up email, replace `https://YOUR-SITE.vercel.app` (§3) with it.
+3. Settings → **Privacy & Consent → Cookies**: make sure the banner applies to that domain (§5).
 
-## 7. Send these values back
+## 7. Send this value back
 
-| What | Where you find it | Goes into (Vercel env var) |
+| What | Where you find it | Goes into |
 |---|---|---|
-| Step 1 form ID | Forms → Waitlist – Step 1 → Share/Embed → `formId` | `VITE_HUBSPOT_FORM_STEP1_GUID` |
-| Step 2 form ID | Forms → Waitlist – Step 2 → Share/Embed → `formId` | `VITE_HUBSPOT_FORM_STEP2_GUID` |
-| Meetings link | Meetings → (page) → Copy link | `VITE_HUBSPOT_MEETINGS_URL` |
-| Live site URL | Vercel project → Domains | used in §3 and §6 |
+| Meetings link | Meetings → (page) → Copy link | `HUBSPOT.meetingsUrl` default in `src/config.ts` (or Vercel env `VITE_HUBSPOT_MEETINGS_URL`) |
 
-Until the form IDs are set, the live form answers *"The waitlist opens in a moment"* instead of
-pretending to sign anyone up. To click through all three steps without HubSpot, append `?demo` to the URL.
+Until it is set, `/book` shows a short "being connected" panel. To click through all three form steps without
+sending anything to HubSpot, append `?demo` to the waitlist URL.
 
 ## 8. Test checklist
 
 1. Submit Step 1 with a company email. In Contacts, a new contact appears with *Website URL* set, and the follow-up email arrives about 2 minutes later.
 2. Complete Step 2. On the same contact, the three answers show their labels, and no second email arrives.
-3. Submit Step 1 with `@gmail.com`. The site refuses it, and HubSpot would too.
+3. Submit Step 1 with `@gmail.com`. The site refuses it, and **no** contact and **no** form submission appear in HubSpot.
 4. Click the email button. `/book` opens with the email prefilled.
 5. Book a slot:
    - the confirmation email and Google invite arrive;
