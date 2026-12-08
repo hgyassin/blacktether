@@ -97,12 +97,12 @@ export const CLIMAX = {
   eyebrow: 'PRIVATE MVP COHORT',
   headline: 'Protect AI Agents, and everything they touch.',
   body: [
-    'At The Wayfarers, our autonomous offensive agents walk into your perimeter—exposing every hidden path today so you can launch with confidence, while forging the intelligence for tomorrow’s defensive operations to protect agents, and everything they touch.',
+    'At Wayfarers Security, our autonomous offensive agents walk into your perimeter—exposing every hidden path today so you can launch with confidence, while forging the intelligence for tomorrow’s defensive operations to protect agents, and everything they touch.',
     'We are onboarding a select group of AI-native startup founders and security leaders into our private MVP program. Apply now for priority outside-in offensive pentesting, direct architectural input and locked-in results-based pricing.',
   ],
   manifesto: 'Protect the world from Agents, and Agents from the world.',
 };
 
 export const FOOTER = {
-  legal: '© 2026 The Wayfarers · Autonomous Outside-In AI Red Teaming',
+  legal: '© 2026 Wayfarers Security · Autonomous Outside-In AI Red Teaming',
 };

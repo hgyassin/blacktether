@@ -8,7 +8,7 @@ import { PageShell } from '../components/LegalLayout';
 import { HUBSPOT } from '../config';
 
 /**
- * Branded booking page for the 15-Min Founder Architecture Call.
+ * Branded booking page for the 15-Min Discovery Call.
  * Embeds the HubSpot Meetings scheduling page (one-on-one, Mon–Fri 12:00–15:00, 15-min buffer,
  * synced to the connected Google Calendar so booked slots show busy, confirmation email + invite
  * sent by HubSpot). The waitlist follow-up email links here as /book?email={{ contact.email }}
@@ -17,7 +17,7 @@ import { HUBSPOT } from '../config';
 const EXPECT = [
   'A quick map of your AI agents, MCP servers and API surface — what an outside-in attacker sees first.',
   'Your top enterprise-deal security or compliance blocker, and how adversarial proof closes it.',
-  'Your place in the founding design-partner cohort and locked-in results-based pricing.',
+  'Your place in the Founders Cohort of design partners and locked-in results-based pricing.',
 ];
 
 function Book() {
@@ -46,8 +46,8 @@ function Book() {
     <PageShell>
       <div className="col-span-12 grid gap-6 rounded-[28px] border border-beige-100/15 bg-obsidian-900/55 p-[clamp(20px,4vw,48px)] shadow-[0_30px_80px_-30px_rgba(13,11,10,0.9),inset_0_1px_0_rgba(245,230,216,0.14)] backdrop-blur-xl desktop:grid-cols-12">
         <div className="desktop:col-span-5">
-          <p className="wf-eyebrow mb-4">Founding Cohort · 15 minutes</p>
-          <h1 className="text-[clamp(32px,4.2vw,60px)] leading-[1.02] font-semibold tracking-[-0.03em] text-beige-50 text-balance">Reserve your Founder Architecture Call.</h1>
+          <p className="wf-eyebrow mb-4">Founders Cohort · 15 minutes</p>
+          <h1 className="text-[clamp(32px,4.2vw,60px)] leading-[1.02] font-semibold tracking-[-0.03em] text-beige-50 text-balance">Reserve your 15-Min Discovery Call.</h1>
           <p className="mt-5 max-w-[46ch] text-[16px] leading-relaxed text-beige-300">
             A sharp, founder-to-founder conversation to review your stack priorities — no slides, no sales script. Pick any open slot; you’ll get a confirmation email with the calendar
             invite straight away.

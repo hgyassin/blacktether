@@ -33,7 +33,7 @@ export function stageFor(aspect: number, orbitInDom: boolean): Stage {
     // laptops, desktops, tilted phones, landscape tablets
     const hero: Pose = { sx: 0.73, sy: 0.5, z: 0, size: aspect > 1.9 ? 0.36 : 0.32 };
     const s2: Pose = orbitInDom ? { sx: 0.8, sy: 0.55, z: -1, size: 0.26 } : { sx: 0.5, sy: 0.5, z: -0.5, size: 0.2 };
-    const s3: Pose = { sx: 0.84, sy: aspect > 1.9 ? 0.3 : 0.24, z: -1.5, size: 0.19 };
+    const s3: Pose = { sx: 0.86, sy: aspect > 1.9 ? 0.44 : 0.24, z: -1.5, size: aspect > 1.9 ? 0.16 : 0.19 };
     return {
       cube: (t) =>
         k(t, [

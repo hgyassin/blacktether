@@ -4,7 +4,7 @@
  */
 export const ENTITY = {
   name: 'Wayfarers Security Ltd',
-  short: 'Wayfarers',
+  short: 'Wayfarers Security',
   jurisdiction: 'England and Wales',
   companyNumber: '[company number]',
   registeredOffice: '[registered office address]',

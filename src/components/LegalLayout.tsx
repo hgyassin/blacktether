@@ -3,14 +3,14 @@ import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 
 /** Shared shell for the static pages: still canyon plate (no WebGL), smoked-glass document card. */
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({ children, cta = true }: { children: ReactNode; cta?: boolean }) {
   return (
     <>
       <div aria-hidden="true" className="fixed inset-0 -z-10">
         <div className="absolute inset-0 scale-110 bg-cover bg-center blur-md" style={{ backgroundImage: "url('/plates/ground-1024.jpg')" }} />
         <div className="absolute inset-0 bg-gradient-to-b from-obsidian-950/70 via-obsidian-950/80 to-obsidian-950/95" />
       </div>
-      <Navbar home={false} />
+      <Navbar home={false} cta={cta} />
       <main className="wf-grid pt-[calc(var(--nav-h)+clamp(24px,6vh,64px))] pb-10">{children}</main>
     </>
   );

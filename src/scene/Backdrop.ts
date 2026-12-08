@@ -155,9 +155,9 @@ const fragment = /* glsl */ `
     col += vec3(1.0, 0.55, 0.22) * uFlash * exp(-fd * 3.0) * 1.4;
 
     // readability scrim for left-aligned copy (desktop) / top copy (portrait)
-    float scrimL = (1.0 - smoothstep(0.0, 0.62, uv.x)) * (1.0 - uPortrait);
+    float scrimL = (1.0 - smoothstep(0.32, 0.74, uv.x)) * (1.0 - uPortrait);
     float scrimT = smoothstep(0.18, 0.78, uv.y) * uPortrait;
-    col *= 1.0 - uTextShade * mix(0.62, 0.8, uPortrait) * max(scrimL, scrimT);
+    col *= 1.0 - uTextShade * mix(0.74, 0.82, uPortrait) * max(scrimL, scrimT);
 
     // vignette
     vec2 vq = (uv - 0.5) * vec2(uViewAspect > 1.0 ? 1.0 : 1.3, 1.0);

@@ -1,10 +1,24 @@
 import type { CSSProperties, ReactNode } from 'react';
 import styles from './GlassCard.module.scss';
 
-/** Large flat glass card — Section 3 swipe carousel (headline fixed above, no images inside). */
-export function SwipeCard({ eyebrow, title, body, active, style }: { eyebrow: string; title: string; body: string; active: boolean; style?: CSSProperties }) {
+/** Sharp-edged glass panel — Section 3 swipe strip (panels sit 8px apart, nearly continuous). */
+export function SwipeCard({
+  eyebrow,
+  title,
+  body,
+  active,
+  compact = false,
+  style,
+}: {
+  eyebrow: string;
+  title: string;
+  body: string;
+  active: boolean;
+  compact?: boolean;
+  style?: CSSProperties;
+}) {
   return (
-    <article className={`${styles.swipe} ${active ? styles.active : ''}`} style={style} aria-current={active ? 'true' : undefined}>
+    <article className={`${styles.swipe} ${active ? styles.active : ''} ${compact ? styles.compact : ''}`} style={style} aria-current={active ? 'true' : undefined}>
       <div className={styles.eyebrow}>{eyebrow}</div>
       <div>
         <h3 className={styles.title}>{title}</h3>

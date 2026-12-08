@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { AGITATION, CLIMAX, HERO, ORBIT_CARDS, VALUE, VALUE_CARDS } from '../content/copy';
+import { AGITATION, CLIMAX, HERO, NAV, ORBIT_CARDS, VALUE, VALUE_CARDS } from '../content/copy';
 import type { DeviceProfile } from '../hooks/useDeviceProfile';
-import { onStoryFrame, scrollToTarget } from '../hooks/useStoryScroll';
+import { onStoryFrame } from '../hooks/useStoryScroll';
+import { WAITLIST_PATH } from '../config';
 import { clamp, smooth } from '../scene/math';
 import { emit, onStory, story } from '../scene/story';
-import { FoundersWaitlistForm } from './FoundersWaitlistForm';
 import { Footer } from './Footer';
 import { MorphPill, SectionGlass, SwipeCard } from './GlassCard';
 import { Reveal } from './Reveal';
 
 const sectionPad = 'pt-[calc(var(--nav-h)+clamp(28px,6vh,72px))]';
 const h2 = 'text-[clamp(32px,4.6vw,72px)] leading-[1.02] font-semibold tracking-[-0.03em] text-beige-50 text-balance';
-const sub = 'mt-4 max-w-[52ch] text-[clamp(16px,1.45vw,21px)] leading-relaxed text-beige-300 text-pretty';
+const sub = 'mt-5 max-w-[48ch] text-[clamp(18px,1.6vw,24px)] leading-[1.45] font-medium text-beige-100 text-pretty';
 
 // ------------------------------------------------------------------------------------------------
 // Section 1 — Hero
@@ -19,30 +19,26 @@ const sub = 'mt-4 max-w-[52ch] text-[clamp(16px,1.45vw,21px)] leading-relaxed te
 export function Hero() {
   return (
     <section data-story="hero" className="wf-grid relative min-h-svh items-center mobile:items-start mobile-land:items-center" aria-labelledby="hero-title">
-      <div className={`wf-hero-copy col-span-12 wf-cap ${sectionPad} pb-16 mobile:pt-[calc(var(--nav-h)+7svh)] mobile-land:pt-[calc(var(--nav-h)+12px)] mobile-land:pb-6 tablet-up:col-span-8 desktop:col-span-12`}>
+      <div className={`col-span-12 wf-cap ${sectionPad} pb-16 mobile:pt-[calc(var(--nav-h)+7svh)] mobile-land:pt-[calc(var(--nav-h)+12px)] mobile-land:pb-6 tablet-up:col-span-8 desktop:col-span-12`}>
         <Reveal as="p" className="wf-eyebrow mb-5 max-w-[46ch] leading-relaxed mobile:mb-4 mobile:text-[11px]">
           {HERO.eyebrow}
         </Reveal>
         <Reveal as="h1" delay={90} className="text-[clamp(44px,7.4vw,124px)] leading-[0.95] font-semibold tracking-[-0.045em] text-beige-50 text-balance mobile-land:text-[44px]">
           <span id="hero-title">{HERO.headline}</span>
         </Reveal>
-        <Reveal as="p" delay={180} className={`${sub} mt-6 max-w-[40ch] mobile-land:mt-3`}>
+        <Reveal as="p" delay={180} className="mt-6 max-w-[27ch] text-[clamp(19px,1.8vw,27px)] leading-[1.4] font-medium text-beige-100 text-pretty mobile-land:mt-3 mobile-land:text-[17px]">
           {HERO.sub}
         </Reveal>
         <Reveal delay={270} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 mobile-land:mt-5">
           <a
-            href="#waitlist"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToTarget('#waitlist');
-            }}
+            href={WAITLIST_PATH}
             className="group inline-flex items-center gap-2 rounded-full bg-beige-100 px-7 py-4 text-[15px] font-semibold text-obsidian-950 no-underline shadow-[0_18px_50px_-14px_rgba(217,119,54,0.65)] transition duration-300 ease-out-expo hover:bg-beige-50 hover:shadow-[0_20px_56px_-10px_rgba(217,119,54,0.8)] mobile-land:py-3"
           >
             {HERO.cta}
             <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
           </a>
         </Reveal>
-        <Reveal as="ul" delay={360} className="mt-7 flex flex-wrap gap-x-3 gap-y-1.5 text-[13px] text-beige-300/90 mobile:text-[12px] mobile-land:mt-4">
+        <Reveal as="ul" delay={360} className="mt-8 flex max-w-[34rem] flex-wrap gap-x-3 gap-y-2 text-[15px] font-medium text-beige-100 mobile:text-[14px] mobile-land:mt-4 mobile-land:text-[13px]">
           {HERO.trust.map((t, i) => (
             <li key={t} className="flex items-center gap-3">
               {i > 0 && <span aria-hidden="true" className="text-ember-500">•</span>}
@@ -74,7 +70,15 @@ export function Agitation({ device }: { device: DeviceProfile }) {
       }),
     []
   );
-  const [openPill, setOpenPill] = useState<number | null>(0);
+  // pills toggle independently: auto-closing the open one made the tapped pill jump upward mid-animation
+  const [openPills, setOpenPills] = useState<Set<number>>(() => new Set([0]));
+  const togglePill = (i: number) =>
+    setOpenPills((prev) => {
+      const next = new Set(prev);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
+      return next;
+    });
 
   useEffect(() => onStory((e) => e.type === 'focus-card' && setFocused(e.index)), []);
 
@@ -106,9 +110,9 @@ export function Agitation({ device }: { device: DeviceProfile }) {
                   badge={c.badge}
                   title={c.title}
                   body={c.body}
-                  open={openPill === i}
+                  open={openPills.has(i)}
                   landscape={device.isLandscapeMobile}
-                  onToggle={() => setOpenPill((p) => (p === i ? null : i))}
+                  onToggle={() => togglePill(i)}
                 />
               </Reveal>
             ))}
@@ -171,6 +175,7 @@ export function ValueMap({ device }: { device: DeviceProfile }) {
   const barRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(0);
   const cardW = device.isMobile ? (device.isLandscapeMobile ? 76 : 86) : device.isTablet ? 74 : 70;
+  const compact = device.isLandscapeMobile;
 
   useEffect(() => {
     let current = 0;
@@ -187,7 +192,7 @@ export function ValueMap({ device }: { device: DeviceProfile }) {
       if (Math.abs(target - current) < 0.0005) current = target;
       if (Math.abs(current - last) > 0.0001 && trackRef.current) {
         const card = trackRef.current.firstElementChild as HTMLElement | null;
-        const gap = parseFloat(getComputedStyle(trackRef.current).columnGap) || 24;
+        const gap = parseFloat(getComputedStyle(trackRef.current).columnGap) || 8;
         const step = (card?.offsetWidth ?? window.innerWidth * (cardW / 100)) + gap;
         trackRef.current.style.transform = `translate3d(${-current * step}px,0,0)`;
         if (barRef.current) barRef.current.style.transform = `scaleX(${(current + 1) / (n + 1)})`;
@@ -217,14 +222,14 @@ export function ValueMap({ device }: { device: DeviceProfile }) {
             </Reveal>
           </div>
         </div>
-        <div className="flex min-h-0 flex-1 flex-col justify-end pt-6 pb-[max(20px,3.5svh)] mobile-land:pt-3">
+        <div className="flex min-h-0 flex-1 flex-col justify-end pt-6 pb-[max(20px,3.5svh)] mobile-land:pt-2 mobile-land:pb-3">
           <div
             ref={trackRef}
-            className="flex min-h-0 flex-1 gap-6 px-(--gutter) will-change-transform mobile:gap-4"
-            style={{ ['--card-w' as string]: `${cardW}vw`, ['--card-h' as string]: '100%', maxHeight: device.isLandscapeMobile ? 260 : 560 }}
+            className={`flex min-h-0 gap-2 px-(--gutter) will-change-transform ${compact ? 'items-stretch' : 'flex-1'}`}
+            style={{ ['--card-w' as string]: `${cardW}vw`, ['--card-h' as string]: compact ? 'auto' : '100%', maxHeight: compact ? undefined : 560 }}
           >
             {VALUE_CARDS.map((c, i) => (
-              <SwipeCard key={c.id} eyebrow={c.eyebrow} title={c.title} body={c.body} active={active === i} />
+              <SwipeCard key={c.id} eyebrow={c.eyebrow} title={c.title} body={c.body} active={active === i} compact={compact} />
             ))}
           </div>
           <div className="mt-5 px-(--gutter) mobile-land:mt-3">
@@ -265,8 +270,14 @@ export function Climax({ device }: { device: DeviceProfile }) {
               <Reveal as="p" delay={280} className="mt-7 text-[clamp(17px,1.5vw,22px)] font-semibold text-beige-50">
                 {CLIMAX.manifesto}
               </Reveal>
-              <Reveal delay={340} className="mt-8 max-w-xl">
-                <FoundersWaitlistForm />
+              <Reveal delay={340} className="mt-9">
+                <a
+                  href={WAITLIST_PATH}
+                  className="group inline-flex items-center gap-2 rounded-full bg-beige-100 px-7 py-4 text-[15px] font-semibold text-obsidian-950 no-underline shadow-[0_18px_50px_-14px_rgba(217,119,54,0.65)] transition duration-300 ease-out-expo hover:bg-beige-50"
+                >
+                  {NAV.cta}
+                  <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+                </a>
               </Reveal>
             </div>
           </div>
