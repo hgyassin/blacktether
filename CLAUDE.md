@@ -14,7 +14,10 @@ AI-native products before an enterprise buyer or an attacker does:
 
 They do it with **no code changes**, **in-memory PII masking** and **pay only for verified vulnerabilities**.
 
-Tagline **"Agentic security for agentic AI."** · slogan **"Every way in, walked first."** (`BRAND` in `copy.ts`).
+Tagline **"Agentic security for agentic AI"** (no period) · slogan **"Protect agents, and everything they touch."** (`BRAND` in `copy.ts`).
+
+The legal and company name is **"Wayfarers Security Ltd."** everywhere in copy, forms, HubSpot and email. Only the wordmark in the nav and
+footer is plain **"Wayfarers"**.
 
 This repo is the pre-launch landing site. Its single job is to fill the **Founders Waitlist**
 (private MVP cohort) and turn sign-ups into **15-minute founder architecture calls**.
@@ -48,8 +51,7 @@ npm run build      # tsc -b && vite build → dist/
 npm run preview    # serve dist/ on :4173 (use /waitlist/, /book/, /privacy/, /terms/ with a trailing slash locally; Vercel serves them without)
 ```
 
-Useful URL flags: `?demo` walks the waitlist form through all three steps without sending anything to HubSpot;
-`?style=blocks` renders the hero workflow in the "blocks" exploration (square bricks, studs, original 9×9 pixel sprites).
+Useful URL flag: `?demo` walks the waitlist form through all three steps without sending anything to HubSpot.
 
 ## 3. Repository map
 
@@ -61,19 +63,22 @@ src/
   config.ts                           public runtime config (HubSpot ids with in-code defaults, meetings URL, page paths)
   hooks/useDeviceProfile.ts           shortest-edge device classification → html[data-device][data-orient]
   components/
-    Navbar.tsx, Footer.tsx (wordmark + slogan, legal links, mission, legal line), LegalLayout.tsx (PageShell)
-    Sections.tsx + Sections.module.scss   Hero, Agitation (glass ThreatPills), ValueMap (ValueCarousel), Climax
+    Navbar.tsx, Footer.tsx (Footer: wordmark + slogan, legal links, mission, legal line; SiteFooter: the shared ink band)
+    LegalLayout.tsx                   PageShell + PageHead (every page but home uses the landing chrome), LegalLayout
+    Sections.tsx + Sections.module.scss   Hero, Agitation (glass ThreatPills), ValueMap (ValueRunway), Climax
+    PulseDots.tsx, Arrow.tsx          the hero eyebrow's flashing dot cluster; the CTA arrow in the aurora chip
     Reveal.tsx (Reveal fade-in, Words per-word headline), useInView.ts
     DotField.tsx                      canvas halftone: seam-down / seam-up / orb / field
-    drawings/HeroWorkflow.tsx         S1 animated agent workflow with the four attack vectors (+ blocks mode)
-    drawings/ValueScenes.tsx          S3 scenes: probe, PII masking, knowledge graph, attack-chain report
-    drawings/Drawings.tsx             ThreatIcon (big animated icons in the S2 pills)
-    drawings/icons.tsx, useLoop.ts    line + pixel icon sets; viewport-aware animation clock
+    drawings/HeroWorkflow.tsx         S1 dark canvas: agent workflow with the four attack vectors
+    drawings/HowTo.tsx                S3 dark canvas, steps a–d: probe, PII masking, radial OSINT knowledge graph, report
+    drawings/Drawings.tsx             ThreatIcon (big animated voxel scenes in the S2 pills)
+    drawings/voxel.tsx, useLoop.ts    original voxel sprites (<Voxel>, voxels()); viewport-aware animation clock
     FoundersWaitlistForm.tsx          2-step form + confirmation → /book (lives only on /waitlist)
     CookieSettings.tsx                footer "Cookie Settings": HubSpot banner, with a built-in consent dialog fallback
   lib/hubspot.ts     submit helper, consent text, free-email blocklist, website normaliser, identifyFromUrl (/book)
   pages/waitlist.tsx, book.tsx, privacy.tsx, terms.tsx
-  styles/tailwind.css (tokens, variants, utilities), _tokens.scss, _glass.scss (smoked-glass + ember-glow mixins)
+  styles/tailwind.css (tokens, gradients, variants, utilities), _tokens.scss, _glass.scss (smoked-glass + ember-glow mixins),
+         _canvas.scss (dark canvas window, cards, chips, aurora glow, shared keyframes)
 public/
   og-image.jpg, favicon.svg
   plates/, video/    legacy assets from the 3D version (not used by this design)
@@ -88,10 +93,10 @@ docs/
 
 **Paper** (warm beige) and **ink** (obsidian) carry the page, and **ember** is the only accent. Sections alternate
 paper → ink → paper → ink and meet at **halftone seams** (`DotField` canvases whose dots grow continuously until they
-merge into the next colour). No photos, no gradients on text, no 3D.
+merge into the next colour). No photos and no gradients on text. The only "3D" is the voxel icon style (see Drawings).
 
 **Glass rule:** use the `smoked-glass` mixin only where something sits behind it (the S2 pills over the dotted orb). Cards on
-a flat background are opaque (S3 slides, hero workflow window): glass over nothing reads as grey.
+a flat background are opaque (S3 slides, the dark canvases): glass over nothing reads as grey.
 
 **Colour tokens** (`src/styles/tailwind.css` `@theme static`, so every token is emitted even when only SCSS uses it;
 SCSS mirrors them in `_tokens.scss`):
@@ -107,10 +112,15 @@ SCSS mirrors them in `_tokens.scss`):
 | `ink-2` = `obsidian-900` | `#1A1410` | raised surfaces on ink |
 | `ink-3` = `obsidian-800` | `#2E241C` | hover on ink buttons |
 | `ink-muted` | `#5E4E42` | body copy on paper |
-| `ember-100` | `#F8DCC6` | highlighter behind "AI Startups." |
-| `ember-400` | `#F09454` | small accent text on ink |
-| `ember-500` | `#D97736` | dots, accent strokes, focus rings, eyebrow squares |
-| `ember-600` | `#B4541E` | small accent text on paper |
+| `ember-100` | `#F7DCD0` | tints, form alerts |
+| `ember-400` | `#E8957A` | small accent text on ink (8.4:1) |
+| `ember-500` | `#D77757` | the warm orange: dots, accent strokes, focus rings, eyebrow squares, voxel fronts |
+| `ember-600` | `#AD5034` | small accent text on paper (4.9:1) |
+| `peach-300`, `cream-50`, `lilac-300`, `coral-400` | `#F2B394`, `#FBEEE6`, `#D6AAD6`, `#E8826E` | aurora stops (from the S2 orb) |
+
+**Aurora gradient:** the S2 orb's colours, reused across the site. `--grad-aurora` (ember → peach → cream → lilac → coral)
+fills the paper CTA on ink, the arrow chip in every CTA (`wf-cta-chip`), tags, progress bars and probe paths in the canvases.
+`--grad-aurora-soft` is the highlighter behind "AI Startups.". The `wf-aurora` utility applies the full gradient.
 
 **Type:**
 
@@ -122,10 +132,10 @@ SCSS mirrors them in `_tokens.scss`):
 **Shapes:**
 
 - S3 slides have **sharp corners** with **8px seams**; the S2 pills are rounded glass (32px closed → 24px open, both in px so the radius animates).
-- Buttons are pills (ink on paper, paper on ink). Inputs have a small 8px radius.
-- Card composition (S2 pill drawer, S3 slide): header → copy → big 2D illustration.
+- Buttons are pills: ink on paper, aurora on ink, each with the round aurora arrow chip (`wf-cta` + `wf-cta-chip`). Inputs have a small 8px radius.
+- Card composition: S2 pill drawer = header → copy → big voxel scene; S3 slide = small voxel icon → number → title → copy.
 
-**Patterns:** `wf-dots` (18px dot grid, masked to fade) behind the hero and static pages. `DotField` variants:
+**Patterns:** no dot grids anywhere (not behind the hero, the pages or the canvases). `DotField` variants:
 
 - `seam-down` / `seam-up` between paper and ink;
 - `orb`: the slowly rotating ember → lilac ring behind the S2 pills;
@@ -133,8 +143,10 @@ SCSS mirrors them in `_tokens.scss`):
 
 They draw at 30 fps only while on screen, and show one still frame under reduced motion.
 
-**Drawings** are HTML/SVG scenes in a fixed-size stage scaled to fit (`HeroWorkflow`: 960×500 wide, 360×720 tall under
-600px). A 100ms clock (`useLoop`) advances a script only while the scene is on screen; CSS transitions do the easing and
+**Drawings** are HTML/SVG scenes on **dark canvas windows** (traffic lights, dark cards with a hairline frame, glowing wires
+with mono labels, aurora glow), in a fixed-size stage scaled to fit (`HeroWorkflow`: 960×560 wide, 360×760 tall under
+600px; `HowTo`: 440×400, compact tabs under 560px). Icons are original **voxel sprites** (`voxel.tsx`: a 2D sprite extruded
+with an oblique offset, with front/top/side shades per material). Never copy an existing character or game sprite. A 100ms clock (`useLoop`) advances a script only while the scene is on screen; CSS transitions do the easing and
 `offset-path` moves the pulses. They are decorative (`aria-hidden`): the meaning is in the copy next to them. Under
 `prefers-reduced-motion` they show their final frame.
 
@@ -180,19 +192,23 @@ Never paraphrase. Section copy:
   - one body paragraph (`CLIMAX.body`); no manifesto and no drawing;
   - the CTA `Join the Founders Waitlist` → `/waitlist` (the form lives only there);
   - the footer (`FOOTER`): wordmark + slogan; `Privacy Policy • Terms of Use • Cookie Settings`; **Our mission** (bold)
-    and the mission text; legal line `© 2026 Wayfarers Security, Agentic security for agentic AI.`
+    and the mission text; legal line `© 2026 Wayfarers Security Ltd., Agentic security for agentic AI`
 - **Waitlist option labels** must match the HubSpot property labels exactly (see §7).
 
 ## 6. The page, section by section
 
 | Section | Tone | Drawing | Layout notes |
 |---|---|---|---|
-| S1 Hero | paper + dot grid | `HeroWorkflow`: a support-copilot agent wired to Model, Memory, Web Search, Voice, Sandbox, APIs and MCP Tools. The Wayfarers adversary probes each in turn and marks the four attack vectors (Leaked Non-Human Tokens on APIs, Shadow AI Endpoints on an unmonitored `/v1/infer`, Agentic & MCP Hijacking, Autonomous Sandbox Escaping), then shows the attack-chain report | centred: copy at ~75vw, then the workflow window (max 1120px) below |
+| S1 Hero | paper; eyebrow without a border, led by `PulseDots` | `HeroWorkflow` (dark canvas): a support-copilot agent wired to Model, Memory, Inference, APIs, MCP Tools and Sandbox. The Wayfarers adversary probes each in turn and marks the four attack vectors (Leaked Non-Human Tokens on APIs, Shadow AI Endpoints on an unmonitored `/v1/infer`, Agentic & MCP Hijacking, Autonomous Sandbox Escaping), then shows the attack-chain report | centred: copy at ~75vw, then the workflow window (max 1120px) below |
 | S2 Agitation | ink | none besides the `orb` halftone behind the pills | copy left, glass **morph pills** right on desktop and tilted phones; stacked on tablet portrait and phones. Pills open independently; the drawer holds copy + a big `ThreatIcon` |
-| S3 Value Map | paper | `ValueScene`s: probe targets, PII masking, knowledge graph with a blocked reroute, attack-chain report | carousel: scroll-snap track, sharp slides, 8px seams, arrows + **auto swipe** every 4.8s that stops for good once the visitor takes over, with a pause button (WCAG 2.2.2) |
-| S4 Climax | ink | none | centred like the hero: eyebrow, H2, paragraph, paper CTA; then the footer and its dot field |
+| S3 Value Map | paper | `HowTo` (dark canvas, `VALUE_HOWTO`): a) continuous probing, b) PII masking in memory, c) radial OSINT knowledge graph (8 categories × 5 assets, a 4-hop attack path to customer data), d) verified attack-chain report | **pinned scroll-swipe**: the section pins under the nav inside a tall runway; scrolling swipes the sharp cards (8px seams) one by one with a magnetic dwell, and the active card drives the canvas step. Tabs jump to a step. No timer, so nothing moves without the visitor |
+| S4 Climax | ink | none | centred like the hero: eyebrow, H2, paragraph, aurora CTA; then `SiteFooter`'s footer (no separator line) and its dot field |
 
 The waitlist form is **not** on the home page: every CTA links to `/waitlist`, a branded page with only the form.
+
+**Other pages** (`/waitlist`, `/book`, `/privacy`, `/terms`) use exactly the landing chrome through `PageShell`: the same navbar
+(transparent, solid on scroll), paper with no dot grid, a centred `PageHead` in the hero's style (PulseDots eyebrow,
+word-by-word H1, sub), and the same ink `SiteFooter` band (seam, footer, dot field).
 
 **Budgets:** home JS about 11 KB gzip plus React (~73 KB gzip); no lazy 3D chunk. Fonts are subset by `@fontsource`.
 

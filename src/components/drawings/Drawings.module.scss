@@ -1,35 +1,26 @@
-// Motion for the line drawings. Pure CSS (compositor-friendly transforms, opacity, dash offsets);
-// everything stops under prefers-reduced-motion and the drawings stay as clean still frames.
-@use '../../styles/tokens' as *;
-
-
-
-// ---------------------------------------------------------------- small icons
+// S2 voxel threat icons: one moving part each, still under reduced motion.
 .icon {
-  width: 56px;
-  height: 56px;
+  display: block;
+  width: 150px;
+  height: auto;
   overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
-.accent {
-  fill: $ember-500;
-  stroke: none;
+.bob {
+  animation: bob 3s ease-in-out infinite;
 }
-.accentStroke {
-  stroke: $ember-500;
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
 }
-.dashed {
-  stroke-dasharray: 3 4;
-}
-
-// leaked token: dots escape the key's bow
 .leak {
-  animation: leak 2.4s ease-out infinite;
+  animation: leak 2.1s ease-out infinite;
   animation-delay: var(--delay, 0s);
+  opacity: 0;
 }
 @keyframes leak {
   0% {
@@ -40,98 +31,103 @@
     opacity: 1;
   }
   100% {
-    transform: translate(var(--dx, -12px), var(--dy, -14px));
+    transform: translate(var(--dx), var(--dy));
     opacity: 0;
   }
 }
-// shadow endpoint: broadcast arcs
-.wave {
-  animation: wave 2.4s ease-out infinite;
+.fade {
+  animation: fade 3.2s ease-in-out infinite;
+}
+@keyframes fade {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.blink {
+  animation: blink 1.2s steps(2, jump-none) infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.shake {
+  animation: shake 2.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes shake {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  66% {
+    transform: rotate(-4deg);
+  }
+  72% {
+    transform: rotate(4deg);
+  }
+  78% {
+    transform: rotate(-2deg);
+  }
+}
+.flicker {
+  animation: flicker 1.4s steps(1, end) infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes flicker {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  45%,
+  60% {
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0.2;
+  }
+}
+.escape {
+  animation: escape 1.8s cubic-bezier(0.4, 0, 0.3, 1) infinite;
   animation-delay: var(--delay, 0s);
   opacity: 0;
 }
-@keyframes wave {
-  0% {
-    opacity: 0;
-  }
-  25% {
-    opacity: 1;
-  }
-  70%,
-  100% {
-    opacity: 0;
-  }
-}
-.spin {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: spin 6s linear infinite;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-// hijacked agent: puppet sway + eye takeover
-.puppet {
-  transform-origin: 32px 8px;
-  animation: sway 3.2s ease-in-out infinite;
-}
-@keyframes sway {
-  0%,
-  100% {
-    transform: rotate(-7deg);
-  }
-  50% {
-    transform: rotate(7deg);
-  }
-}
-.eye {
-  fill: currentColor;
-  stroke: none;
-  animation: eye 3.2s steps(1, end) infinite;
-}
-@keyframes eye {
-  0% {
-    fill: currentColor;
-  }
-  45% {
-    fill: $ember-500;
-  }
-  90% {
-    fill: currentColor;
-  }
-}
-// sandbox escape: the ember block slips through the gap in the wall
-.escape {
-  animation: escape 3.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
 @keyframes escape {
-  0%,
-  10% {
-    transform: translate(0, 0);
+  0% {
+    transform: translate(0, 20px);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(0, -6px);
     opacity: 1;
   }
-  45% {
-    transform: translate(12px, -8px);
-  }
-  70% {
-    transform: translate(34px, -16px);
-    opacity: 1;
-  }
-  85%,
   100% {
-    transform: translate(40px, -18px);
+    transform: translate(60px, -2px);
     opacity: 0;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .icon * {
-    animation: none !important;
+  .bob,
+  .leak,
+  .fade,
+  .blink,
+  .shake,
+  .flicker,
+  .escape {
+    animation: none;
   }
-  .wave,
-  .leak {
-    display: none;
+  .leak,
+  .escape {
+    opacity: 1;
   }
 }

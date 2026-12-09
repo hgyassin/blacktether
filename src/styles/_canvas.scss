@@ -1,0 +1,123 @@
+@use "tokens" as *;
+
+// Dark product-window chrome shared by the hero workflow and the S3 how-to canvas.
+// Cards follow the double-frame style: a hairline outer frame around a soft inner card.
+
+$win-bg: #100d0c;
+$card-hi: #211a17;
+$card-lo: #151110;
+$hair: rgba(251, 246, 241, 0.1);
+$hair-soft: rgba(251, 246, 241, 0.06);
+$text-hi: #fbf6f1;
+$text-lo: #a68c76;
+
+@mixin window {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: $win-bg;
+  border: 1px solid rgba(251, 246, 241, 0.09);
+  color: $text-hi;
+  text-align: left;
+}
+
+@mixin bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid $hair-soft;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: $text-lo;
+}
+
+@mixin lights {
+  display: inline-flex;
+  gap: 6px;
+  i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(251, 246, 241, 0.16);
+  }
+}
+
+@mixin chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid $hair;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: $text-lo;
+  white-space: nowrap;
+}
+
+// outer frame + inner card
+@mixin frame {
+  padding: 5px;
+  border-radius: 18px;
+  border: 1px solid $hair;
+  background: rgba(251, 246, 241, 0.015);
+}
+@mixin inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 13px;
+  border: 1px solid $hair-soft;
+  background: linear-gradient(180deg, $card-hi, $card-lo);
+}
+
+@mixin aurora-glow($a: 0.16) {
+  background:
+    radial-gradient(closest-side, rgba($rgb-ember-500, $a), transparent 70%) -20% 50% / 70% 100% no-repeat,
+    radial-gradient(closest-side, rgba($rgb-lilac-300, $a * 0.8), transparent 70%) 120% 50% / 70% 100% no-repeat;
+}
+
+@keyframes wf-flow {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes wf-travel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes wf-march {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+@keyframes wf-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes wf-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}

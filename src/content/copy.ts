@@ -21,14 +21,12 @@ export const HERO_WORKFLOW = {
   agent: { label: 'AI Agent', sub: 'Support copilot', healthy: 'Healthy', hijacked: 'Hijacked' },
   adversary: { label: 'Wayfarers', sub: 'outside-in adversary' },
   nodes: {
-    model: { label: 'Model', sub: 'LLM reasoning' },
-    memory: { label: 'Memory', sub: 'vector store' },
-    search: { label: 'Web Search', sub: 'browse tool' },
-    voice: { label: 'Voice', sub: 'realtime audio' },
-    sandbox: { label: 'Sandbox', sub: 'code runner' },
-    api: { label: 'APIs', sub: 'Stripe · CRM' },
-    mcp: { label: 'MCP Tools', sub: '12 tools' },
-    ghost: { label: '/v1/infer', sub: 'unmonitored' },
+    model: { label: 'Model', sub: 'LLM reasoning', wire: 'Chat model' },
+    memory: { label: 'Memory', sub: 'vector store', wire: 'Memory' },
+    mcp: { label: 'MCP Tools', sub: '12 tools', wire: 'Tools' },
+    sandbox: { label: 'Sandbox', sub: 'code runner', wire: 'Code' },
+    api: { label: 'APIs', sub: 'Stripe · CRM', wire: 'API keys' },
+    ghost: { label: '/v1/infer', sub: 'unmonitored', wire: 'Inference' },
   },
   verified: 'Verified',
   report: 'Attack-chain report ready',
@@ -115,29 +113,66 @@ export const VALUE_CARDS: ValueCard[] = [
   },
 ];
 
-/** Strings inside the animated Section 3 scenes (one per value card). */
-export const VALUE_SCENES = {
+/** Strings inside the Section 3 how-to canvas: one step per value card. */
+export const VALUE_HOWTO = {
+  window: 'acme.ai / red-team run',
+  steps: [
+    { key: 'a', label: 'Probe' },
+    { key: 'b', label: 'Mask PII' },
+    { key: 'c', label: 'Map' },
+    { key: 'd', label: 'Report' },
+  ],
   probe: {
-    title: 'Targets',
-    targets: ['api.acme.ai/v1/chat', 'mcp://support-tools', 'inference.acme.ai', 'sandbox-runner'],
+    title: 'Attack surface',
+    sub: 'from the outside',
+    targets: [
+      { name: 'api.acme.ai/v1/chat', icon: 'api' },
+      { name: 'mcp://support-tools', icon: 'mcp' },
+      { name: 'inference.acme.ai', icon: 'ghost' },
+      { name: 'sandbox-runner', icon: 'sandbox' },
+    ],
     queued: 'queued',
     probing: 'probing',
-    tested: 'tested',
-    footer: 'Continuous · from the outside',
+    exposed: 'exposed',
+    secured: 'secured',
+    counter: 'probes',
+    footer: '24/7 · continuous',
   },
   pii: {
+    title: 'Tool response · in memory',
     lines: [
       { key: 'user', raw: 'Jane Cooper', masked: 'J••• C•••••' },
       { key: 'email', raw: 'jane@acme.ai', masked: 'j•••@acme.ai' },
       { key: 'card', raw: '4242 4242 4242 4242', masked: '•••• •••• •••• 4242' },
       { key: 'query', raw: 'refund order #8812', masked: 'refund order #8812' },
     ],
-    chip: '3 PII fields masked in memory',
+    from: 'in memory',
+    to: 'report',
+    chip: '3 PII fields masked · 0 stored',
   },
   graph: {
-    entry: 'Entry',
+    center: 'acme.ai',
+    title: 'OSINT knowledge graph',
+    categories: [
+      { name: 'Domains', assets: ['app.acme.ai', 'api.acme.ai', 'staging', 'docs', 'status'] },
+      { name: 'APIs', assets: ['/v1/chat', '/v1/infer', '/v1/files', '/graphql', '/webhooks'] },
+      { name: 'Agents', assets: ['support-copilot', 'mcp://tools', 'triage-bot', 'rag-index', 'sales-agent'] },
+      { name: 'Repos', assets: ['support-bot', 'web-client', 'infra', 'sdk-js', 'prompts'] },
+      { name: 'Cloud', assets: ['s3://exports', 'k8s-prod', 'gcs://logs', 'redis', 'edge-fn'] },
+      { name: 'People', assets: ['cto', 'devops', 'ml-eng', 'support', 'intern'] },
+      { name: 'Vendors', assets: ['Stripe', 'Zendesk', 'Slack', 'HubSpot', 'LLM API'] },
+      { name: 'Leaks', assets: ['ghp_ token', '.env.staging', 'sourcemap', 'jwt secret', 'paste'] },
+    ],
+    /** the attack path, as [category, asset] pairs, ending in the crown jewel */
+    path: [
+      [7, 0],
+      [3, 0],
+      [2, 1],
+      [4, 0],
+    ] as [number, number][],
     jewel: 'Customer data',
-    blocked: 'Blocked',
+    pathLabel: 'Attack path · 4 hops',
+    stats: ['40 assets', '57 relations'],
   },
   report: {
     title: 'Attack chain WF-0142',
@@ -157,13 +192,13 @@ export const CLIMAX = {
 };
 
 export const BRAND = {
-  tagline: 'Agentic security for agentic AI.',
-  slogan: 'Every way in, walked first.',
+  tagline: 'Agentic security for agentic AI',
+  slogan: 'Protect agents, and everything they touch.',
 };
 
 export const FOOTER = {
   missionLabel: 'Our mission',
   mission:
-    'At Wayfarers Security, our autonomous outside-in adversaries exposing vulnerabilities today, while forging the intelligence for defensive operations to protect agents, and everything they touch.',
-  legal: '© 2026 Wayfarers Security, Agentic security for agentic AI.',
+    'At Wayfarers Security Ltd., our autonomous outside-in adversaries expose vulnerabilities today, while forging the intelligence for defensive operations to protect agents, and everything they touch.',
+  legal: '© 2026 Wayfarers Security Ltd., Agentic security for agentic AI',
 };

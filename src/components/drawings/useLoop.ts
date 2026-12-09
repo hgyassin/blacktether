@@ -2,12 +2,6 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 
 export const prefersReducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** `?style=blocks` switches the drawings to the pixel-block exploration. */
-export function useBlocks() {
-  const [blocks] = useState(() => typeof location !== 'undefined' && new URLSearchParams(location.search).get('style') === 'blocks');
-  return blocks;
-}
-
 /**
  * A looping clock for scripted drawings: returns [msIntoCycle, cycleIndex], ticking every `step` ms
  * only while `ref` is on screen. Under reduced motion it parks at `still` (a representative frame).

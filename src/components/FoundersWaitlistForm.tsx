@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { BOOKING_PATH, HUBSPOT } from '../config';
 import { HERO } from '../content/copy';
+import { Arrow } from './Arrow';
+import { Voxel } from './drawings/voxel';
 import { CONSENT_TEXT, HubSpotError, domainOf, isFreeEmail, normalizeWebsite, submitHubSpotForm } from '../lib/hubspot';
 
 /**
@@ -48,7 +50,7 @@ const inputCls =
   'w-full rounded-lg border border-ink/20 bg-white px-4 py-3.5 text-[16px] text-ink placeholder:text-ink-muted/60 transition-colors duration-200 hover:border-ink/40 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ember-500/30';
 
 const primaryBtn =
-  'group mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[16px] font-semibold text-paper transition-colors duration-300 hover:bg-ink-3 disabled:cursor-wait disabled:opacity-60';
+  'wf-cta group mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[16px] font-semibold text-paper transition-colors duration-300 hover:bg-ink-3 disabled:cursor-wait disabled:opacity-60';
 
 export function FoundersWaitlistForm() {
   const [step, setStep] = useState<Step>(1);
@@ -136,7 +138,7 @@ export function FoundersWaitlistForm() {
   const bookHref = `${BOOKING_PATH}?email=${encodeURIComponent(form.email.trim())}`;
 
   return (
-    <div className="relative border border-ink/12 bg-paper p-6 sm:p-9">
+    <div className="relative bg-paper-2 p-6 text-left sm:p-9">
 
       {step < 3 && (
         <div className="relative mb-6 flex items-center gap-4">
@@ -220,7 +222,11 @@ export function FoundersWaitlistForm() {
           </label>
           <button type="submit" disabled={loading} className={primaryBtn}>
             {loading ? 'Reserving Spot…' : 'Continue'}
-            {!loading && <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>}
+            {!loading && (
+              <span className="wf-cta-chip">
+                <Arrow />
+              </span>
+            )}
           </button>
           <p className="pt-1 text-center font-mono text-[11px] tracking-[0.02em] text-ink-muted">{HERO.trust.join(' • ')}</p>
         </form>
@@ -237,17 +243,18 @@ export function FoundersWaitlistForm() {
           <PillGroup legend="Primary Blocker Right Now" name="primary_security_trigger" options={BLOCKER_OPTIONS} value={form.primary_security_trigger} onChange={set('primary_security_trigger')} />
           <button type="submit" disabled={loading} className={primaryBtn}>
             {loading ? 'Finalizing Spot…' : 'Join the Founders Waitlist'}
+            {!loading && (
+              <span className="wf-cta-chip">
+                <Arrow />
+              </span>
+            )}
           </button>
         </form>
       )}
 
       {step === 3 && (
         <div className="relative py-2 text-center">
-          <div className="mx-auto mb-5 grid size-14 place-items-center bg-ember-500">
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fbf6f1" strokeWidth="2.2" strokeLinecap="square" />
-            </svg>
-          </div>
+          <Voxel name="check" size={64} className="mx-auto mb-5 block" />
           <p className="wf-eyebrow mb-3 text-ink-muted">Founders Cohort Confirmed</p>
           <h3 ref={headingRef} tabIndex={-1} className="mb-3 text-[28px] leading-tight font-semibold tracking-[-0.03em] text-ink outline-none">
             You’re on the Founders Waitlist.
@@ -256,7 +263,10 @@ export function FoundersWaitlistForm() {
             We’ve logged your stack profile for <span className="font-semibold text-ink">{domainOf(form.website)}</span>. Want priority outside-in testing and direct architectural input on our MVP?
           </p>
           <a href={bookHref} className={`${primaryBtn} no-underline`}>
-            Reserve Your 15-Min Discovery Call <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+            Reserve Your 15-Min Discovery Call
+            <span className="wf-cta-chip">
+              <Arrow />
+            </span>
           </a>
         </div>
       )}

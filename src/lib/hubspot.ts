@@ -16,7 +16,7 @@ export interface HsField {
 }
 
 export const CONSENT_TEXT =
-  'I agree to Wayfarers Security Ltd storing and processing these details to respond to my request, as described in the Privacy Policy.';
+  'I agree to Wayfarers Security Ltd. storing and processing these details to respond to my request, as described in the Privacy Policy.';
 
 export class HubSpotError extends Error {
   constructor(message: string, public code: string) {

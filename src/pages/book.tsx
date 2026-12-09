@@ -4,8 +4,8 @@ import '@fontsource-variable/inter-tight';
 import '@fontsource/playfair-display/700.css';
 import '@fontsource-variable/geist-mono';
 import '../styles/tailwind.css';
-import { Footer } from '../components/Footer';
-import { PageShell } from '../components/LegalLayout';
+import { PageHead, PageShell } from '../components/LegalLayout';
+import { Reveal } from '../components/Reveal';
 import { HUBSPOT } from '../config';
 import { identifyFromUrl } from '../lib/hubspot';
 
@@ -48,40 +48,36 @@ function Book() {
 
   return (
     <PageShell>
-      <div className="col-span-12 grid gap-8 border border-ink/12 bg-paper p-[clamp(20px,4vw,48px)] desktop:grid-cols-12">
+      <PageHead
+        eyebrow="Founders Cohort · 15 minutes"
+        title="Reserve your 15-Min Discovery Call."
+        sub="A sharp, founder-to-founder conversation to review your stack priorities — no slides, no sales script. Pick any open slot; you’ll get a confirmation email with the calendar invite straight away."
+      />
+      <Reveal delay={420} className="mx-auto mt-[clamp(40px,7vh,80px)] grid w-full max-w-[1120px] gap-8 desktop:grid-cols-12 desktop:gap-10">
         <div className="desktop:col-span-5">
-          <p className="wf-eyebrow mb-4 text-ink-muted">Founders Cohort · 15 minutes</p>
-          <h1 className="text-[clamp(32px,4.2vw,60px)] leading-[1.02] font-semibold tracking-[-0.04em] text-ink text-balance">Reserve your 15-Min Discovery Call.</h1>
-          <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-ink-muted">
-            A sharp, founder-to-founder conversation to review your stack priorities — no slides, no sales script. Pick any open slot; you’ll get a confirmation email with the calendar
-            invite straight away.
-          </p>
-          <ul className="mt-8 space-y-4">
+          <ul className="space-y-4">
             {EXPECT.map((e, i) => (
               <li key={i} className="flex gap-4 text-[15px] leading-relaxed text-ink">
-                <span className="grid size-7 shrink-0 place-items-center bg-ink font-mono text-[11px] font-medium text-paper">0{i + 1}</span>
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-ink font-mono text-[11px] font-medium text-paper">0{i + 1}</span>
                 {e}
               </li>
             ))}
           </ul>
           <p className="mt-8 font-mono text-[12px] text-ink-muted">Available Monday–Friday, 12:00–15:00. Times are shown in your local time zone.</p>
         </div>
-        <div className="min-h-[640px] overflow-hidden border border-ink/12 bg-white desktop:col-span-7">
+        <div className="min-h-[640px] overflow-hidden bg-white desktop:col-span-7">
           {src ? (
             <div className="meetings-iframe-container h-full" data-src={src} />
           ) : (
-            <div className="wf-dots grid h-full min-h-[640px] place-items-center p-8 text-center">
+            <div className="grid h-full min-h-[640px] place-items-center bg-paper-2 p-8 text-center">
               <div>
                 <p className="wf-eyebrow mb-3 text-ink-muted">Scheduler</p>
-                <p className="max-w-sm bg-paper text-[15px] text-ink-muted">The booking calendar is being connected. Please check back shortly.</p>
+                <p className="max-w-sm text-[15px] text-ink-muted">The booking calendar is being connected. Please check back shortly.</p>
               </div>
             </div>
           )}
         </div>
-        <div className="desktop:col-span-12">
-          <Footer className="mt-4" />
-        </div>
-      </div>
+      </Reveal>
     </PageShell>
   );
 }

@@ -1,15 +1,16 @@
+import type { ReactNode } from 'react';
 import { BRAND, FOOTER, NAV } from '../content/copy';
 import { CookieSettingsButton } from './CookieSettings';
+import { DotField } from './DotField';
 
 /** Wordmark + slogan on the left; legal links, our mission and the legal line on the right. */
 export function Footer({ tone = 'paper', className = '' }: { tone?: 'paper' | 'ink'; className?: string }) {
   const ink = tone === 'ink';
-  const line = ink ? 'border-paper/15' : 'border-ink/12';
   const word = ink ? 'text-paper' : 'text-ink';
   const muted = ink ? 'text-paper-muted' : 'text-ink-muted';
   const link = ink ? 'text-paper-muted hover:text-paper' : 'text-ink-muted hover:text-ink';
   return (
-    <footer className={`mt-14 flex flex-col gap-6 border-t pt-6 text-[13px] sm:flex-row sm:items-start sm:justify-between ${line} ${className}`}>
+    <footer className={`flex flex-col gap-6 text-[13px] sm:flex-row sm:items-start sm:justify-between ${className}`}>
       <div>
         <a href="/" className={`font-display text-[22px] font-bold no-underline ${word}`}>
           {NAV.wordmark}
@@ -31,5 +32,24 @@ export function Footer({ tone = 'paper', className = '' }: { tone?: 'paper' | 'i
         <p className="mt-3 font-mono text-[11.5px] tracking-[0.02em]">{FOOTER.legal}</p>
       </div>
     </footer>
+  );
+}
+
+/**
+ * The ink band that closes every page: a halftone seam down from the paper above, optional content
+ * (the home page's S4), the footer with no separator line, then the dot-field waves in their own band.
+ */
+export function SiteFooter({ children, id }: { children?: ReactNode; id?: string }) {
+  return (
+    <section id={id} className="relative overflow-x-clip bg-ink text-paper">
+      <DotField variant="seam-down" className="absolute inset-x-0 bottom-full h-[120px] w-full mobile:h-[80px]" />
+      {children ?? <div className="h-[clamp(64px,10vh,120px)]" />}
+      <div className="px-(--gutter)">
+        <Footer tone="ink" className="relative" />
+      </div>
+      <div className="relative mt-6 h-[clamp(200px,34vh,380px)] overflow-hidden mobile:h-[180px]" aria-hidden="true">
+        <DotField variant="field" className="absolute inset-0 h-full w-full opacity-70" />
+      </div>
+    </section>
   );
 }

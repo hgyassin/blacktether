@@ -15,12 +15,12 @@ type Variant = 'seam-down' | 'seam-up' | 'orb' | 'field';
 const INK: RGB = [13, 11, 10];
 type RGB = [number, number, number];
 const ORB_STOPS: [number, RGB][] = [
-  [0, [240, 120, 80]],
-  [0.22, [244, 176, 132]],
-  [0.45, [250, 236, 228]],
-  [0.7, [214, 170, 214]],
-  [0.86, [232, 130, 110]],
-  [1, [240, 120, 80]],
+  [0, [215, 119, 87]], // ember (Claw'd orange)
+  [0.22, [242, 179, 148]], // peach
+  [0.45, [251, 238, 230]], // cream
+  [0.7, [214, 170, 214]], // lilac
+  [0.86, [232, 130, 110]], // coral
+  [1, [215, 119, 87]],
 ];
 const FIELD_RGB: RGB = [203, 178, 156]; // beige-300
 

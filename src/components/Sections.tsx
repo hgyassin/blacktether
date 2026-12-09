@@ -4,9 +4,12 @@ import { WAITLIST_PATH } from '../config';
 import { DotField } from './DotField';
 import { ThreatIcon } from './drawings/Drawings';
 import { HeroWorkflow } from './drawings/HeroWorkflow';
-import { ValueScene } from './drawings/ValueScenes';
+import { HowTo } from './drawings/HowTo';
+import { Voxel, type VoxelName } from './drawings/voxel';
 import { prefersReducedMotion } from './drawings/useLoop';
-import { Footer } from './Footer';
+import { SiteFooter } from './Footer';
+import { Arrow } from './Arrow';
+import { PulseDots } from './PulseDots';
 import { Reveal, Words } from './Reveal';
 import s from './Sections.module.scss';
 
@@ -19,23 +22,17 @@ import s from './Sections.module.scss';
 const h2 = 'text-[clamp(34px,4.6vw,68px)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance';
 const sub = 'mt-5 max-w-[46ch] text-[clamp(18px,1.55vw,22px)] leading-[1.45] font-medium text-pretty';
 
-function Arrow({ dir = 'right', className = '' }: { dir?: 'left' | 'right'; className?: string }) {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className={className} style={dir === 'left' ? { transform: 'scaleX(-1)' } : undefined}>
-      <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" />
-    </svg>
-  );
-}
-
 export function CtaButton({ tone = 'ink', label = HERO.cta, className = '' }: { tone?: 'ink' | 'paper'; label?: string; className?: string }) {
-  const toneCls = tone === 'ink' ? 'bg-ink text-paper hover:bg-ink-3' : 'bg-beige-100 text-ink hover:bg-paper';
+  const toneCls = tone === 'ink' ? 'bg-ink text-paper hover:bg-ink-3' : 'wf-cta-aurora text-ink';
   return (
     <a
       href={WAITLIST_PATH}
-      className={`group inline-flex items-center gap-3 rounded-full px-7 py-4 text-[16px] font-semibold tracking-[-0.01em] no-underline transition-colors duration-300 mobile:px-6 mobile:py-3.5 mobile:text-[15px] ${toneCls} ${className}`}
+      className={`wf-cta inline-flex items-center gap-3 rounded-full py-4 pr-7 pl-7 text-[16px] font-semibold tracking-[-0.01em] no-underline transition-colors duration-300 mobile:py-3.5 mobile:pl-6 mobile:text-[15px] ${toneCls} ${className}`}
     >
       {label}
-      <Arrow className="transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />
+      <span className="wf-cta-chip">
+        <Arrow />
+      </span>
     </a>
   );
 }
@@ -51,11 +48,13 @@ function Seam({ to }: { to: 'ink' | 'paper' }) {
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-[calc(var(--nav-h)+clamp(32px,8vh,104px))] pb-[clamp(160px,20vh,220px)] mobile:pb-[120px]">
-      <div aria-hidden="true" className="wf-dots absolute inset-0 [mask-image:radial-gradient(ellipse_75%_55%_at_50%_28%,#000_15%,transparent_75%)]" />
       <div className="relative px-(--gutter) text-center">
         <div className="mx-auto w-full tablet-up:max-w-[75vw]">
           <Reveal>
-            <p className="wf-eyebrow border border-ink/15 bg-paper px-3 py-2 text-ink-muted mobile:text-[11px] mobile:leading-[1.5]">{HERO.eyebrow}</p>
+            <p className="inline-flex items-center gap-3 font-mono text-[12px] font-medium tracking-[0.08em] text-ink-muted uppercase mobile:text-[11px] mobile:leading-[1.5]">
+              <PulseDots size={20} />
+              <span>{HERO.eyebrow}</span>
+            </p>
           </Reveal>
           <Words
             as="h1"
@@ -75,7 +74,7 @@ export function Hero() {
               {HERO.trust.map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0">
-                    <rect width="16" height="16" fill="#d97736" />
+                    <rect width="16" height="16" rx="4" fill="#d77757" />
                     <path d="M4 8.3l2.6 2.6L12 5.4" fill="none" stroke="#fbf6f1" strokeWidth="1.8" />
                   </svg>
                   {t}
@@ -157,114 +156,123 @@ export function Agitation() {
   );
 }
 
-/**
- * Section 3: a Notion-style carousel. It advances on its own every few seconds (auto swipe) and
- * stops for good the moment someone takes over (arrows, swipe, wheel); it also pauses on hover,
- * on keyboard focus, off screen and under reduced motion. The pause button satisfies WCAG 2.2.2.
- */
-function ValueCarousel() {
-  const track = useRef<HTMLUListElement | null>(null);
-  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
-  const [edges, setEdges] = useState({ start: true, end: false, scrollable: true });
-  const hold = useRef(false);
+const CARD_ICONS: VoxelName[] = ['radar', 'mask', 'graph', 'stamp'];
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+const smoothstep = (x: number) => x * x * (3 - 2 * x);
 
-  const measure = () => {
-    const el = track.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    setEdges({ start: el.scrollLeft < 8, end: el.scrollLeft > max - 8, scrollable: max > 8 });
-  };
-  const step = (dir: 1 | -1) => {
-    const el = track.current;
-    if (!el) return;
-    const card = el.querySelector('li');
-    const w = card ? card.getBoundingClientRect().width + 8 : el.clientWidth * 0.8;
-    const max = el.scrollWidth - el.clientWidth;
-    if (dir === 1 && el.scrollLeft > max - 8) el.scrollTo({ left: 0, behavior: 'smooth' });
-    else el.scrollBy({ left: dir * w, behavior: 'smooth' });
-  };
+/**
+ * Section 3 runway: the section pins while you scroll, and vertical scroll swipes the value cards
+ * sideways (each card rests for a moment before the next slides in). The how-to canvas follows the
+ * active card step by step. Clicking a step tab scrolls to it. Reduced motion: no easing, same mapping.
+ */
+function ValueRunway() {
+  const runway = useRef<HTMLDivElement | null>(null);
+  const cardsCol = useRef<HTMLDivElement | null>(null);
+  const canvasCol = useRef<HTMLDivElement | null>(null);
+  const track = useRef<HTMLUListElement | null>(null);
+  const bar = useRef<HTMLElement | null>(null);
+  const [active, setActive] = useState(0);
+  const [avail, setAvail] = useState(400);
+  const n = VALUE_CARDS.length - 1;
+
+  const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 64;
 
   useEffect(() => {
-    const el = track.current;
-    if (!el) return;
+    const reduce = prefersReducedMotion();
+    let cur = 0;
+    let raf = 0;
+    let last = -1;
+    const frame = () => {
+      raf = 0;
+      const el = runway.current;
+      const tr = track.current;
+      if (!el || !tr) return;
+      const nh = navH();
+      const r = el.getBoundingClientRect();
+      const span = Math.max(1, r.height - (innerHeight - nh));
+      const raw = clamp01((nh - r.top) / span) * n;
+      const i = Math.min(n - 1, Math.floor(raw));
+      const target = raw >= n ? n : i + smoothstep(clamp01((raw - i - 0.3) / 0.4));
+      cur = reduce ? target : cur + (target - cur) * 0.16;
+      if (Math.abs(target - cur) < 0.001) cur = target;
+      const card = tr.firstElementChild as HTMLElement | null;
+      const step = (card?.offsetWidth ?? 300) + 8;
+      tr.style.transform = `translate3d(${(-cur * step).toFixed(1)}px,0,0)`;
+      if (bar.current) bar.current.style.transform = `scaleX(${((cur + 1) / (n + 1)).toFixed(3)})`;
+      const a = Math.round(cur);
+      if (a !== last) {
+        last = a;
+        setActive(a);
+      }
+      if (cur !== target) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    const measure = () => {
+      const cc = cardsCol.current;
+      const vc = canvasCol.current;
+      if (!cc || !vc) return;
+      const stacked = cc.offsetTop >= vc.offsetTop + vc.offsetHeight - 4;
+      setAvail(innerHeight - navH() - 44 - 40 - (stacked ? cc.offsetHeight + 20 : 0));
+      kick();
+    };
     measure();
     const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    let visible = false;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 });
-    io.observe(el);
-    const timer = window.setInterval(() => {
-      if (playing && visible && !hold.current && !document.hidden) step(1);
-    }, 4800);
+    if (cardsCol.current) ro.observe(cardsCol.current);
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', measure);
     return () => {
       ro.disconnect();
-      io.disconnect();
-      clearInterval(timer);
+      cancelAnimationFrame(raf);
+      removeEventListener('scroll', kick);
+      removeEventListener('resize', measure);
     };
-  }, [playing]);
+  }, [n]);
 
-  const takeOver = () => setPlaying(false);
+  const goTo = (i: number) => {
+    const el = runway.current;
+    if (!el) return;
+    const nh = navH();
+    const span = el.offsetHeight - (innerHeight - nh);
+    const top = el.getBoundingClientRect().top + scrollY - nh;
+    const t = i >= n ? 1 : (i + 0.15) / n;
+    scrollTo({ top: top + span * t, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  };
 
   return (
-    <div className="mt-[clamp(40px,7vh,80px)]" onMouseEnter={() => (hold.current = true)} onMouseLeave={() => (hold.current = false)} onFocus={() => (hold.current = true)} onBlur={() => (hold.current = false)}>
-      <ul ref={track} className={s.track} aria-label="What you get" onScroll={measure} onPointerDown={takeOver} onWheel={(e) => Math.abs(e.deltaX) > 2 && takeOver()}>
-        {VALUE_CARDS.map((c) => (
-          <li key={c.id} className={s.slide}>
-            <span className="font-mono text-[12px] tracking-[0.08em] text-ink-muted">{c.eyebrow}</span>
-            <h3 className="mt-3 text-[clamp(21px,1.8vw,26px)] leading-[1.12] font-semibold tracking-[-0.025em] text-ink">{c.title}</h3>
-            <p className="mt-3 text-[15.5px] leading-[1.55] text-ink-muted">{c.body}</p>
-            <div className="mt-auto pt-7">
-              <ValueScene id={c.id} />
+    <div ref={runway} className="relative h-[calc(100svh+240svh)] mobile:h-[calc(100svh+200svh)]">
+      <div className="sticky top-(--nav-h) flex h-[calc(100svh-var(--nav-h))] items-center overflow-hidden">
+        <div className="wf-grid w-full items-center gap-y-5">
+          <div ref={canvasCol} className="col-span-12 desktop:col-span-7 mobile-land:col-span-7">
+            <HowTo step={active} onStep={goTo} maxHeight={avail} />
+          </div>
+          <div ref={cardsCol} className="col-span-12 [clip-path:inset(-40px_-100vw_-40px_0)] desktop:col-span-5 mobile-land:col-span-5">
+            <ul ref={track} className={s.track} aria-label="What you get">
+              {VALUE_CARDS.map((c, i) => (
+                <li key={c.id} className={`${s.slide} ${active === i ? s.slideOn : ''} mobile:w-[84vw] tablet:w-[min(62vw,520px)] mobile-land:w-full`} aria-current={active === i ? 'step' : undefined}>
+                  <span className={s.slideIcon}>
+                    <Voxel name={CARD_ICONS[i]} size={34} />
+                  </span>
+                  <span className="font-mono text-[12px] tracking-[0.08em] text-ink-muted">{c.eyebrow}</span>
+                  <h3 className="mt-2 text-[clamp(21px,1.8vw,26px)] leading-[1.12] font-semibold tracking-[-0.025em] text-ink mobile-land:text-[19px]">{c.title}</h3>
+                  <p className="mt-3 text-[15.5px] leading-[1.55] text-ink-muted mobile:text-[14.5px] mobile-land:text-[13.5px] mobile-land:leading-[1.45]">{c.body}</p>
+                </li>
+              ))}
+            </ul>
+            <div className={s.progress} aria-hidden="true">
+              <i ref={bar} />
             </div>
-          </li>
-        ))}
-      </ul>
-      {edges.scrollable && (
-        <div className="mt-6 flex justify-end gap-2 px-(--gutter)">
-          <button type="button" className={s.ctrl} onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause auto-advance' : 'Play auto-advance'}>
-            {playing ? (
-              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                <path d="M4 2.5v9M10 2.5v9" stroke="currentColor" strokeWidth="2" />
-              </svg>
-            ) : (
-              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                <path d="M4 2.5l7 4.5-7 4.5z" fill="currentColor" />
-              </svg>
-            )}
-          </button>
-          <button
-            type="button"
-            className={s.ctrl}
-            onClick={() => {
-              takeOver();
-              step(-1);
-            }}
-            disabled={edges.start}
-            aria-label="Previous"
-          >
-            <Arrow dir="left" />
-          </button>
-          <button
-            type="button"
-            className={s.ctrl}
-            onClick={() => {
-              takeOver();
-              step(1);
-            }}
-            disabled={edges.end}
-            aria-label="Next"
-          >
-            <Arrow />
-          </button>
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }
 
 export function ValueMap() {
   return (
-    <section id="value" className="relative pt-[clamp(140px,18vh,210px)] pb-[clamp(140px,18vh,200px)] mobile:pt-[120px]">
+    <section id="value" className="relative overflow-x-clip pt-[clamp(140px,18vh,210px)] pb-[clamp(120px,14vh,180px)] mobile:pt-[120px]">
       <div className="wf-grid">
         <div className="wf-cap col-span-12">
           <Reveal>
@@ -276,15 +284,14 @@ export function ValueMap() {
           </Reveal>
         </div>
       </div>
-      <ValueCarousel />
+      <ValueRunway />
     </section>
   );
 }
 
 export function Climax() {
   return (
-    <section id="cohort" className="relative overflow-x-clip bg-ink text-paper">
-      <Seam to="ink" />
+    <SiteFooter id="cohort">
       <div className="px-(--gutter) pt-[clamp(90px,13vh,160px)] pb-[clamp(64px,10vh,120px)] text-center">
         <div className="mx-auto w-full tablet-up:max-w-[75vw]">
           <Reveal>
@@ -301,12 +308,6 @@ export function Climax() {
           </Reveal>
         </div>
       </div>
-      <div className="px-(--gutter)">
-        <Footer tone="ink" className="relative mt-0" />
-      </div>
-      <div className="relative mt-6 h-[clamp(200px,34vh,380px)] overflow-hidden mobile:h-[180px]" aria-hidden="true">
-        <DotField variant="field" className="absolute inset-0 h-full w-full opacity-70" />
-      </div>
-    </section>
+    </SiteFooter>
   );
 }

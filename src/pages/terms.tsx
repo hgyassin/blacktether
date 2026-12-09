@@ -75,13 +75,13 @@ function Terms() {
 
       <h2>5. Fees and Payment</h2>
       <p>
-        Fees for the Platform are set out in your order, quote or Design Partner Agreement with {E.short}. Where results-based pricing applies, fees are payable only for vulnerabilities
+        Fees for the Platform are set out in your order, quote or Design Partner Agreement with {E.short} Where results-based pricing applies, fees are payable only for vulnerabilities
         we verify with a reproducible proof of concept. All fees are non-refundable unless otherwise agreed in writing. We reserve the right to change our pricing with 30 days’ notice.
       </p>
 
       <h2>6. Intellectual Property</h2>
       <p>
-        All intellectual property rights in the website and the Platform, including software, algorithms, models, documentation and branding, belong to {E.short}. Nothing in these Terms
+        All intellectual property rights in the website and the Platform, including software, algorithms, models, documentation and branding, belong to {E.short} Nothing in these Terms
         transfers any intellectual property to you.
       </p>
       <p>
@@ -93,7 +93,7 @@ function Terms() {
       <p>
         We process personal data in accordance with applicable data protection laws, including the UK GDPR, the Data Protection Act 2018 and, where applicable, the EU GDPR. Where your
         use of the Platform involves the processing of personal data, you are the controller and {E.short} acts as processor. Data processing terms are set out in your agreement with{' '}
-        {E.short}. Our handling of website, waitlist and meeting data is described in our <a href="/privacy">Privacy Policy</a>.
+        {E.short} Our handling of website, waitlist and meeting data is described in our <a href="/privacy">Privacy Policy</a>.
       </p>
       <p>
         Where data is transmitted to third-party AI model providers for agent reasoning, it is masked in memory, sanitised and anonymised prior to transmission such that no data subject

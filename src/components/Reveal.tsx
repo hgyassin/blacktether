@@ -32,7 +32,7 @@ export function Words({ as: Tag = 'h2', text, mark, delay = 0, className = '' }:
       {mark && head !== text && (
         <span className="wf-word" style={{ ['--i' as string]: words.length }}>
           <mark className="relative bg-transparent text-inherit [white-space:nowrap]">
-            <span aria-hidden="true" className="absolute inset-x-[-0.08em] top-[0.12em] bottom-[0.02em] -z-0 -rotate-[0.6deg] bg-ember-100" />
+            <span aria-hidden="true" className="absolute inset-x-[-0.08em] top-[0.12em] bottom-[0.02em] -z-0 -rotate-[0.6deg] bg-(image:--grad-aurora-soft)" />
             <span className="relative">{mark}</span>
           </mark>
         </span>

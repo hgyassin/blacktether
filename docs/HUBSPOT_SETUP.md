@@ -41,6 +41,20 @@ demo contacts (Contacts → Export, all properties) just before the switch and i
 
 ---
 
+### Company name in HubSpot: "Wayfarers Security Ltd."
+
+The site, the forms' consent text and both email files say **Wayfarers Security Ltd.** (the wordmark alone stays
+"Wayfarers"). The tagline is **Agentic security for agentic AI** (no period); the slogan is **Protect agents, and
+everything they touch.** HubSpot holds the name in a few places that only the UI can change. Set each one, in the demo
+portal now and in the new account during migration:
+
+1. Settings → **Account Defaults → General** → *Company name*: `Wayfarers Security Ltd.` (used in email footers).
+2. Settings → **Marketing → Email → Configuration** → *Footer*: company name `Wayfarers Security Ltd.` and the address.
+3. The follow-up email on the Step 1 form (§3): stay with the **plain-text** version. Paste `docs/hubspot/follow-up-email.txt`
+   again so the body and sign-off carry "Ltd." and the new tagline and slogan. From name: `Wayfarers Security Ltd.`.
+4. The meetings page (§4): internal name and meeting title as listed there.
+5. The cookie banner (§5): its text names no company today. If you add one, write `Wayfarers Security Ltd.`.
+
 ## 1. Contact properties (do this first)
 
 Settings ⚙ → **Data Management → Properties** → *Contact properties* → **Create property**.
@@ -82,7 +96,7 @@ The label is what you see in HubSpot.
 Settings → **Privacy & Consent → Data Privacy** → turn on data privacy settings if they are off.
 The website's Step 1 checkbox sends a "consent to process" record with this exact wording:
 
-> I agree to Wayfarers Security Ltd storing and processing these details to respond to my request,
+> I agree to Wayfarers Security Ltd. storing and processing these details to respond to my request,
 > as described in the Privacy Policy.
 
 No marketing subscription is ticked on the visitor's behalf. Only the 1:1 follow-up email and the
@@ -160,8 +174,8 @@ Steps:
 
 1. Library (or Sales) → **Meetings Scheduler** → **Create scheduling page** → **One-on-one**.
 2. **Overview**:
-   - Internal name: *Wayfarers Security — 15-Min Discovery Call*.
-   - Meeting title: `Wayfarers Security · 15-Min Discovery Call`.
+   - Internal name: *Wayfarers Security Ltd. — 15-Min Discovery Call*.
+   - Meeting title: `Wayfarers Security Ltd. · 15-Min Discovery Call`.
    - Location: *Google Meet*. That adds a Meet link to every event.
    - Description: *A sharp founder-to-founder session to review your stack priorities and lock in Founders Cohort results-based pricing.*
    - Page URL slug: e.g. `wayfarers/founder-call`.
@@ -292,7 +306,8 @@ The token is a secret: keep it in a password manager or a server-only env var, n
 | Meetings link | `src/config.ts` (`VITE_HUBSPOT_MEETINGS_URL`) | `https://meetings-eu1.hubspot.com/hesham-yassin` |
 | Site host in the email | `docs/hubspot/follow-up-email.html` and `.txt` | `wayfarers-preview.vercel.app` |
 | Site URLs in meta / OG tags | the five `index.html` files | `wayfarers-preview.vercel.app` |
-| Consent wording (entity name) | `CONSENT_TEXT` in `src/lib/hubspot.ts`, §2 | `Wayfarers Security Ltd` |
+| Consent wording (entity name) | `CONSENT_TEXT` in `src/lib/hubspot.ts`, §2 | `Wayfarers Security Ltd.` |
+| Company name, tagline, slogan | `src/content/copy.ts` (`BRAND`, `FOOTER`), `src/content/legal-entity.ts`, the five `index.html` files, both email files | `Wayfarers Security Ltd.` · `Agentic security for agentic AI` · `Protect agents, and everything they touch.` |
 
 All of these are public values; Vercel env vars override the defaults without a code change.
 

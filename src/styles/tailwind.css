@@ -17,10 +17,15 @@
   --color-beige-200: #eadbcb;
   --color-beige-300: #cbb29c;
   --color-beige-400: #a68c76;
-  --color-ember-100: #f8dcc6; /* highlighter behind headline words */
-  --color-ember-400: #f09454; /* small accent text on ink */
-  --color-ember-500: #d97736; /* dots, strokes, focus */
-  --color-ember-600: #b4541e; /* small accent text on paper (4.6:1) */
+  /* ember = Claw'd orange (Claude Code's brand orange); the aurora stops come from the S2 dotted orb */
+  --color-ember-100: #f7dcd0; /* highlighter behind headline words */
+  --color-ember-400: #e8957a; /* small accent text on ink (8.4:1) */
+  --color-ember-500: #d77757; /* dots, strokes, focus, voxel bodies */
+  --color-ember-600: #ad5034; /* small accent text on paper (4.9:1) */
+  --color-peach-300: #f2b394;
+  --color-cream-50: #fbeee6;
+  --color-lilac-300: #d6aad6;
+  --color-coral-400: #e8826e;
 
   /* semantic aliases */
   --color-paper: var(--color-beige-50);
@@ -39,6 +44,16 @@
   --breakpoint-desk: 1180px;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* the one gradient of the site (S2 orb colours): buttons, pulses, progress, highlights */
+  --grad-aurora: linear-gradient(100deg, #d77757 0%, #f2b394 30%, #fbeee6 55%, #d6aad6 80%, #e8826e 100%);
+  --grad-aurora-soft: linear-gradient(100deg, #f7dcd0 0%, #fbe6da 40%, #f1e2f1 100%);
+}
+
+@utility wf-aurora {
+  background-image: var(--grad-aurora);
 }
 
 @layer base {
@@ -105,13 +120,6 @@
   }
 }
 
-/* Dot grid on paper (or ink, via --dot) */
-@utility wf-dots {
-  background-image: radial-gradient(circle, var(--dot, rgb(13 11 10 / 0.16)) 1px, transparent 1.4px);
-  background-size: 18px 18px;
-  background-position: -9px -9px;
-}
-
 /* Scroll reveals: flat fade + lift, no blur */
 @layer components {
   [data-reveal] {
@@ -125,6 +133,57 @@
     opacity: 1;
     transform: none;
   }
+  /* Pulsing dot cluster (<PulseDots>): rings breathe outward one after another */
+  .wf-pulse circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wf-pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes wf-pulse {
+    0%,
+    100% {
+      transform: scale(0.55);
+      opacity: 0.55;
+    }
+    45% {
+      transform: scale(1.25);
+      opacity: 1;
+    }
+  }
+
+  /* Calls to action: ink pill with an aurora arrow chip; on ink, an aurora pill */
+  .wf-cta {
+    position: relative;
+    isolation: isolate;
+  }
+  .wf-cta-chip {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    margin: -6px -14px -6px 2px;
+    border-radius: 999px;
+    background-image: var(--grad-aurora);
+    color: var(--color-ink);
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .wf-cta:hover .wf-cta-chip {
+    transform: translateX(3px) rotate(-8deg);
+  }
+  .wf-cta-aurora {
+    background-image: var(--grad-aurora);
+    background-size: 160% 100%;
+    background-position: 0% 50%;
+    transition: background-position 0.8s var(--ease-out-expo);
+  }
+  .wf-cta-aurora:hover {
+    background-position: 100% 50%;
+  }
+  .wf-cta-aurora .wf-cta-chip {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
   /* Word-by-word headline entrance (<Words>) */
   .wf-word {
     display: inline-block;
@@ -141,6 +200,11 @@
     transform: none;
   }
   @media (prefers-reduced-motion: reduce) {
+    .wf-pulse circle {
+      animation: none;
+      transform: none;
+      opacity: 1;
+    }
     [data-reveal],
     .wf-word {
       opacity: 1;

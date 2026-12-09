@@ -3,8 +3,8 @@
  * ⚠️ Bracketed values are placeholders: confirm them before launch (see README → "Before launch").
  */
 export const ENTITY = {
-  name: 'Wayfarers Security Ltd',
-  short: 'Wayfarers Security',
+  name: 'Wayfarers Security Ltd.',
+  short: 'Wayfarers Security Ltd.',
   jurisdiction: 'England and Wales',
   companyNumber: '[company number]',
   registeredOffice: '[registered office address]',
