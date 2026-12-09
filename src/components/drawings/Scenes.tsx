@@ -1,145 +1,25 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { VALUE_HOWTO as H } from '../../content/copy';
+import type { CSSProperties } from 'react';
+import { HERO_FILM as H } from '../../content/copy';
 import { Voxel, type VoxelName } from './voxel';
-import { useLoop } from './useLoop';
-import s from './HowTo.module.scss';
+import s from './Scenes.module.scss';
 
 /**
- * Section 3 how-to canvas: the same dark product window as the hero, walking through one red-team run
- * step by step: a) continuous probing, b) in-memory PII masking, c) the OSINT knowledge graph of assets
- * and relations, d) the verified attack-chain report. The active step comes from the pinned scroll
- * (one step per value card); each step plays its own short loop while on screen.
- * Decorative (aria-hidden): the value cards beside it carry the meaning.
+ * Hero film scenes b–d, each a 440×400 stage driven by the film's clock (`t` = ms since the scene began):
+ * b) in-memory PII masking, c) the OSINT knowledge graph of assets and relations with an attack path,
+ * d) the verified attack-chain report. Decorative (aria-hidden by the film's window).
  */
 
-const SW = 440;
-const SH = 400;
+export const SW = 440;
+export const SH = 400;
 type Pt = [number, number];
 const pos = (x: number, y: number): CSSProperties => ({ left: x, top: y });
 
-export function HowTo({ step, onStep, maxHeight = 9999 }: { step: number; onStep?: (i: number) => void; maxHeight?: number }) {
-  const outer = useRef<HTMLDivElement | null>(null);
-  const [w, setW] = useState(0);
-  useEffect(() => {
-    const el = outer.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  const k = w ? Math.min(w / SW, 1.36, Math.max(0.6, maxHeight / SH)) : 1;
-
-  return (
-    <div ref={outer} className={s.outer} aria-hidden="true">
-      <div className={`${s.window} ${SW * k < 560 ? s.compact : ''}`} style={{ width: SW * k }}>
-        <div className={s.bar}>
-          <span className={s.lights}>
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className={s.title}>{H.window}</span>
-          <span className={s.tabs}>
-            {H.steps.map((x, i) => (
-              <button
-                key={x.key}
-                type="button"
-                tabIndex={-1}
-                className={`${s.tab} ${i === step ? s.tabOn : ''} ${i < step ? s.tabDone : ''}`}
-                onClick={() => onStep?.(i)}
-              >
-                <b>{x.key}</b>
-                <span>{x.label}</span>
-              </button>
-            ))}
-          </span>
-        </div>
-        <div className={s.canvas} style={{ height: SH * k }}>
-          <div className={s.stage} style={{ width: SW, height: SH, transform: `scale(${k})` }}>
-            <span className={s.glow} />
-            {step === 0 && <ProbeScene key="a" />}
-            {step === 1 && <PiiScene key="b" />}
-            {step === 2 && <GraphScene key="c" />}
-            {step === 3 && <ReportScene key="d" />}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ------------------------------------------------------------------ a) continuous probing
-function ProbeScene() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [t, cycle] = useLoop(ref, 7200, 7000);
-  const P = H.probe;
-  const ROWS = [108, 170, 232, 294];
-  const RESULT: ('exposed' | 'secured')[] = ['exposed', 'exposed', 'exposed', 'secured'];
-  const adv: Pt = [86, 214];
-  const state = (i: number) => {
-    const a = 500 + i * 1450;
-    return t < a ? 'queued' : t < a + 950 ? 'probing' : RESULT[i];
-  };
-  return (
-    <div ref={ref} className={s.scene}>
-      <div className={s.head} style={pos(20, 18)}>
-        <b>{P.title}</b>
-        <small>{P.sub}</small>
-      </div>
-      <span className={s.chip} style={{ ...pos(420, 30), transform: 'translate(-100%, -50%)' }}>
-        <i className={s.live} />
-        {(1284 + Math.floor(t / 60) + cycle * 120).toLocaleString('en-US')} {P.counter}
-      </span>
-
-      <svg className={s.svg} viewBox={`0 0 ${SW} ${SH}`}>
-        {ROWS.map((y, i) => {
-          const d = `M${adv[0] + 62} ${adv[1]} C${adv[0] + 92} ${adv[1]} ${146} ${y} ${174} ${y}`;
-          const st = state(i);
-          return (
-            <g key={i} className={st === 'probing' ? s.on : s.off}>
-              <path d={d} className={s.beam} />
-              {st === 'probing' && <circle key={`${i}-${cycle}`} r={4} className={s.dot} style={{ offsetPath: `path('${d}')` } as CSSProperties} />}
-            </g>
-          );
-        })}
-      </svg>
-
-      <div className={`${s.card} ${s.adv}`} style={{ ...pos(adv[0], adv[1]), transform: 'translate(-50%, -50%)' }}>
-        <div className={s.inner}>
-          <Voxel name="adversary" size={26} />
-          <b>Wayfarers</b>
-        </div>
-      </div>
-
-      {P.targets.map((x, i) => {
-        const st = state(i);
-        return (
-          <div key={x.name} className={`${s.card} ${s.row} ${st === 'probing' ? s.rowProbe : ''} ${st === 'exposed' ? s.rowHot : ''}`} style={{ ...pos(174, ROWS[i]), width: 252 }}>
-            <div className={s.inner}>
-              <Voxel name={x.icon as VoxelName} size={20} />
-              <span className={s.mono}>{x.name}</span>
-              <span className={`${s.state} ${s[st]}`}>{P[st as keyof typeof P] as string}</span>
-            </div>
-          </div>
-        );
-      })}
-
-      <span className={s.foot} style={pos(20, 372)}>
-        <i className={s.live} />
-        {P.footer}
-      </span>
-    </div>
-  );
-}
-
 // ------------------------------------------------------------------ b) in-memory PII masking
-function PiiScene() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [t] = useLoop(ref, 7200, 6400);
+export function PiiScene({ t }: { t: number }) {
   const P = H.pii;
   const scan = Math.min(1, t / 2200);
   return (
-    <div ref={ref} className={s.scene}>
+    <div className={s.scene}>
       <div className={`${s.card} ${s.json}`} style={{ ...pos(30, 40), width: 380 }}>
         <div className={s.inner}>
           <div className={s.jsonHead}>
@@ -192,15 +72,13 @@ const deg = (d: number) => (d * Math.PI) / 180;
 const polar = (r: number, a: number): Pt => [C[0] + Math.cos(deg(a)) * r, C[1] + Math.sin(deg(a)) * r];
 const catAngle = (c: number) => -90 + c * 45;
 const assetAngle = (c: number, a: number) => catAngle(c) + (a - 2) * 8.4;
-const CAT_COLORS = ['#d77757', '#e8826e', '#f2b394', '#fbeee6', '#d6aad6', '#c9a0dc', '#e8957a', '#d77757'];
+const CAT_COLORS = ['#d77757', '#e8826e', '#f2b394', '#e7a98c', '#d6aad6', '#c9a0dc', '#e8957a', '#d77757'];
 
-function GraphScene() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [t] = useLoop(ref, 9400, 8800);
+export function GraphScene({ t }: { t: number }) {
   const G = H.graph;
   const path = G.path.map(([c, a]) => polar(R2, assetAngle(c, a)));
   const onPath = (c: number, a: number) => G.path.some(([pc, pa]) => pc === c && pa === a);
-  const hop = (i: number) => t > 4200 + i * 520;
+  const hop = (i: number) => t > 3400 + i * 520;
   const jewel: Pt = [70, 318];
   const seg = (a: Pt, b: Pt) => {
     const m: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
@@ -208,7 +86,7 @@ function GraphScene() {
     return `M${a[0]} ${a[1]} Q${q[0]} ${q[1]} ${b[0]} ${b[1]}`;
   };
   return (
-    <div ref={ref} className={s.scene}>
+    <div className={s.scene}>
       <svg className={s.svg} viewBox={`0 0 ${SW} ${SH}`}>
         <defs>
           <linearGradient id="wf-path" x1="0" x2="1">
@@ -291,7 +169,7 @@ function GraphScene() {
 
       <div className={s.head} style={pos(16, 14)}>
         <b>{G.title}</b>
-        <small className={t > 3200 ? s.in : s.out}>{G.stats.join(' · ')}</small>
+        <small className={t > 2900 ? s.in : s.out}>{G.stats.join(' · ')}</small>
       </div>
       <span className={`${s.chip} ${s.chipHot} ${hop(path.length) ? s.in : s.out}`} style={pos(14, 372)}>
         {G.pathLabel}
@@ -302,12 +180,10 @@ function GraphScene() {
 
 // ------------------------------------------------------------------ d) verified attack-chain report
 const STEP_ICONS: VoxelName[] = ['key', 'mcp', 'repo'];
-function ReportScene() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [t] = useLoop(ref, 7600, 7200);
+export function ReportScene({ t }: { t: number }) {
   const R = H.report;
   return (
-    <div ref={ref} className={s.scene}>
+    <div className={s.scene}>
       <div className={`${s.card} ${s.report}`} style={{ ...pos(34, 30), width: 372 }}>
         <div className={`${s.inner} ${s.reportInner}`}>
           <div className={s.reportHead}>
@@ -327,7 +203,7 @@ function ReportScene() {
           <div className={`${s.footer} ${t > 3300 ? s.in : s.out}`}>{R.footer}</div>
         </div>
       </div>
-      <div className={`${s.stamp} ${t > 2700 ? s.stampOn : ''}`} style={pos(344, 286)}>
+      <div className={`${s.stamp} ${t > 2700 ? s.stampOn : ''}`} style={pos(318, 300)}>
         <Voxel name="stamp" size={58} />
         <b>{R.stamp}</b>
       </div>

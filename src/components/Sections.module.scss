@@ -101,7 +101,7 @@
   padding: 18px 0 8px;
 }
 
-// ---------------------------------------------------------------- Section 3: carousel
+// ---------------------------------------------------------------- Section 3: screen-wide card strip
 .track {
   display: flex;
   gap: 8px;
@@ -109,7 +109,6 @@
 }
 .slide {
   flex: none;
-  width: 100%;
   display: flex;
   flex-direction: column;
   padding: clamp(22px, 2.2vw, 30px);
@@ -119,22 +118,11 @@
 }
 .slideOn {
   opacity: 1;
-  .slideIcon {
-    animation: bob 2.8s ease-in-out infinite;
-  }
 }
+// the big voxel scene sits under the copy, as in the S2 pills; it rests on the card's bottom edge
 .slideIcon {
-  display: block;
-  margin-bottom: 18px;
-}
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
+  margin-top: auto;
+  padding-top: 26px;
 }
 .progress {
   position: relative;
@@ -147,10 +135,5 @@
     background: $aurora;
     transform-origin: left;
     transform: scaleX(0.25);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .slideOn .slideIcon {
-    animation: none;
   }
 }

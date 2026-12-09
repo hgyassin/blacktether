@@ -116,6 +116,81 @@
     opacity: 0;
   }
 }
+.ring {
+  fill: none;
+  stroke: #d77757;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 2.2s ease-out infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+@keyframes ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.scan {
+  fill: #f2b394;
+  animation: scan 2.4s ease-in-out infinite;
+}
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(68px);
+  }
+}
+.stamp {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: stamp 2.6s cubic-bezier(0.3, 0, 0.2, 1) infinite;
+}
+@keyframes stamp {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  30% {
+    transform: translateY(-12px) rotate(-6deg);
+  }
+  42% {
+    transform: translateY(2px) rotate(0);
+  }
+  50% {
+    transform: translateY(0);
+  }
+}
+.pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 2.6s ease-out infinite;
+}
+@keyframes pop {
+  0%,
+  40% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  60%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bob,
   .leak,
@@ -123,8 +198,15 @@
   .blink,
   .shake,
   .flicker,
-  .escape {
+  .escape,
+  .ring,
+  .scan,
+  .stamp,
+  .pop {
     animation: none;
+  }
+  .ring {
+    opacity: 0.5;
   }
   .leak,
   .escape {

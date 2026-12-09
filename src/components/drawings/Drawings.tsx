@@ -3,7 +3,8 @@ import { spriteOf, voxels } from './voxel';
 import s from './Drawings.module.scss';
 
 /**
- * S2 threat icons: small voxel scenes (the 3D-printed pixel style) with one moving part each.
+ * S2 threat icons and S3 value icons: small voxel scenes (the 3D-printed pixel style) with one moving part
+ * each, shown big under the card copy.
  * Decorative; under reduced motion they hold a still frame.
  */
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
@@ -58,6 +59,59 @@ export function ThreatIcon({ id }: { id: string }) {
           <g className={s.escape} style={v({ '--delay': '0.9s' })}>
             {part('cube', 70, 18, 'e2')}
           </g>
+        </Scene>
+      );
+    default:
+      return null;
+  }
+}
+
+/** S3 value icons, the same scale and placement as the S2 threat icons. */
+export function ValueIcon({ id }: { id: string }) {
+  switch (id) {
+    case 'probe':
+      return (
+        <Scene w={150} h={100}>
+          <circle cx={45} cy={50} r={30} className={s.ring} />
+          <circle cx={45} cy={50} r={30} className={s.ring} style={v({ '--delay': '1.1s' })} />
+          <g className={s.bob}>{part('radar', 0, 3, 'r')}</g>
+          <g className={s.blink}>{part('cube', 112, 22, 't1')}</g>
+          <g className={s.blink} style={v({ '--delay': '0.4s' })}>
+            {part('cube', 128, 48, 't2')}
+          </g>
+          <g className={s.blink} style={v({ '--delay': '0.8s' })}>
+            {part('cube', 108, 70, 't3')}
+          </g>
+        </Scene>
+      );
+    case 'pii':
+      return (
+        <Scene w={150} h={90}>
+          {part('mask', 10, 10, 'm')}
+          <rect x={6} y={10} width={112} height={3} className={s.scan} />
+          <g className={s.leak} style={v({ '--delay': '0.3s', '--dx': '26px', '--dy': '-14px' })}>
+            {part('cube', 116, 40, 'c1')}
+          </g>
+        </Scene>
+      );
+    case 'adapt':
+      return (
+        <Scene w={150} h={100}>
+          {part('graph', 20, 4, 'g')}
+          <g className={s.flicker}>{part('cube', 112, 16, 'n1')}</g>
+          <g className={s.flicker} style={v({ '--delay': '0.5s' })}>
+            {part('cube', 126, 44, 'n2')}
+          </g>
+          <g className={s.flicker} style={v({ '--delay': '0.9s' })}>
+            {part('cube', 110, 72, 'n3')}
+          </g>
+        </Scene>
+      );
+    case 'verified':
+      return (
+        <Scene w={150} h={100}>
+          <g className={s.stamp}>{part('stamp', 20, 4, 's')}</g>
+          <g className={s.pop}>{part('check', 100, 36, 'k')}</g>
         </Scene>
       );
     default:

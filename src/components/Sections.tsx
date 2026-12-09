@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AGITATION, CLIMAX, HERO, NAV, ORBIT_CARDS, VALUE, VALUE_CARDS } from '../content/copy';
 import { WAITLIST_PATH } from '../config';
 import { DotField } from './DotField';
-import { ThreatIcon } from './drawings/Drawings';
-import { HeroWorkflow } from './drawings/HeroWorkflow';
-import { HowTo } from './drawings/HowTo';
-import { Voxel, type VoxelName } from './drawings/voxel';
+import { ThreatIcon, ValueIcon } from './drawings/Drawings';
+import { HeroWorkflow, type CanvasLook } from './drawings/HeroWorkflow';
 import { prefersReducedMotion } from './drawings/useLoop';
 import { SiteFooter } from './Footer';
 import { Arrow } from './Arrow';
@@ -45,6 +43,12 @@ function Seam({ to }: { to: 'ink' | 'paper' }) {
   );
 }
 
+/** `?canvas=light` or `?canvas=clear` previews the hero film's other looks; dark is the default. */
+const canvasLook: CanvasLook = (() => {
+  const q = typeof location === 'undefined' ? '' : new URLSearchParams(location.search).get('canvas');
+  return q === 'light' || q === 'clear' ? q : 'dark';
+})();
+
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-[calc(var(--nav-h)+clamp(32px,8vh,104px))] pb-[clamp(160px,20vh,220px)] mobile:pb-[120px]">
@@ -83,32 +87,42 @@ export function Hero() {
             </ul>
           </Reveal>
         </div>
-        <Reveal delay={300} className="mx-auto mt-[clamp(48px,8vh,96px)] w-full max-w-[1120px]">
-          <HeroWorkflow />
+        <Reveal delay={300} className="mx-auto mt-[clamp(48px,8vh,96px)] w-full max-w-[1120px] mobile-land:max-w-[calc((100svh-var(--nav-h)-64px)*1.71)]">
+          <HeroWorkflow look={canvasLook} />
         </Reveal>
       </div>
     </section>
   );
 }
 
-/** Section 2 threat pills: each toggles on its own (no auto-closing the others, so the tapped pill never jumps). */
+/**
+ * Section 2 threat pills: one open at a time. Opening a pill closes the one before it; while the drawers
+ * animate, the page scroll is nudged so the pill you tapped stays exactly where it was under your finger.
+ */
 function ThreatPills() {
-  const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
-  const toggle = (i: number) =>
-    setOpen((prev) => {
-      const next = new Set(prev);
-      if (next.has(i)) next.delete(i);
-      else next.add(i);
-      return next;
-    });
+  const [open, setOpen] = useState(0);
+  const heads = useRef<(HTMLButtonElement | null)[]>([]);
+  const toggle = (i: number) => {
+    const el = heads.current[i];
+    const y0 = el?.getBoundingClientRect().top ?? 0;
+    setOpen((prev) => (prev === i ? -1 : i));
+    if (!el || prefersReducedMotion()) return;
+    const until = performance.now() + 650;
+    const hold = () => {
+      const dy = el.getBoundingClientRect().top - y0;
+      if (Math.abs(dy) > 0.5) scrollBy(0, dy);
+      if (performance.now() < until) requestAnimationFrame(hold);
+    };
+    requestAnimationFrame(hold);
+  };
   return (
     <ul className="relative z-10 flex flex-col gap-3">
       {ORBIT_CARDS.map((c, i) => {
-        const isOpen = open.has(i);
+        const isOpen = open === i;
         const id = `threat-${c.id}`;
         return (
           <li key={c.id} className={`${s.pill} ${isOpen ? s.open : ''}`}>
-            <button type="button" className={s.head} aria-expanded={isOpen} aria-controls={id} onClick={() => toggle(i)}>
+            <button type="button" ref={(b) => { heads.current[i] = b; }} className={s.head} aria-expanded={isOpen} aria-controls={id} onClick={() => toggle(i)}>
               <span className={s.badge}>{c.badge}</span>
               <span className={s.label}>{c.title}</span>
               <svg className={s.chev} width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
@@ -156,28 +170,23 @@ export function Agitation() {
   );
 }
 
-const CARD_ICONS: VoxelName[] = ['radar', 'mask', 'graph', 'stamp'];
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const smoothstep = (x: number) => x * x * (3 - 2 * x);
 
 /**
- * Section 3 runway: the section pins while you scroll, and vertical scroll swipes the value cards
- * sideways (each card rests for a moment before the next slides in). The how-to canvas follows the
- * active card step by step. Clicking a step tab scrolls to it. Reduced motion: no easing, same mapping.
+ * Section 3 runway: the section pins while you scroll, and vertical scroll swipes the screen-wide strip of
+ * value cards sideways (each card rests for a moment before the next one takes focus). Reduced motion:
+ * no easing, same mapping.
  */
-function ValueRunway() {
+function ValueRunway({ head }: { head: ReactNode }) {
   const runway = useRef<HTMLDivElement | null>(null);
-  const cardsCol = useRef<HTMLDivElement | null>(null);
-  const canvasCol = useRef<HTMLDivElement | null>(null);
   const track = useRef<HTMLUListElement | null>(null);
   const bar = useRef<HTMLElement | null>(null);
   const [active, setActive] = useState(0);
-  const [avail, setAvail] = useState(400);
   const n = VALUE_CARDS.length - 1;
 
-  const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 64;
-
   useEffect(() => {
+    const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 64;
     const reduce = prefersReducedMotion();
     let cur = 0;
     let raf = 0;
@@ -195,9 +204,11 @@ function ValueRunway() {
       const target = raw >= n ? n : i + smoothstep(clamp01((raw - i - 0.3) / 0.4));
       cur = reduce ? target : cur + (target - cur) * 0.16;
       if (Math.abs(target - cur) < 0.001) cur = target;
-      const card = tr.firstElementChild as HTMLElement | null;
-      const step = (card?.offsetWidth ?? 300) + 8;
-      tr.style.transform = `translate3d(${(-cur * step).toFixed(1)}px,0,0)`;
+      // the strip runs from the left gutter; at the end its last card meets the right gutter
+      const box = tr.parentElement!;
+      const pad = parseFloat(getComputedStyle(box).paddingLeft) || 0;
+      const shift = Math.max(0, tr.scrollWidth - (box.clientWidth - pad * 2));
+      tr.style.transform = `translate3d(${(-(cur / n) * shift).toFixed(1)}px,0,0)`;
       if (bar.current) bar.current.style.transform = `scaleX(${((cur + 1) / (n + 1)).toFixed(3)})`;
       const a = Math.round(cur);
       if (a !== last) {
@@ -209,60 +220,39 @@ function ValueRunway() {
     const kick = () => {
       if (!raf) raf = requestAnimationFrame(frame);
     };
-    const measure = () => {
-      const cc = cardsCol.current;
-      const vc = canvasCol.current;
-      if (!cc || !vc) return;
-      const stacked = cc.offsetTop >= vc.offsetTop + vc.offsetHeight - 4;
-      setAvail(innerHeight - navH() - 44 - 40 - (stacked ? cc.offsetHeight + 20 : 0));
-      kick();
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (cardsCol.current) ro.observe(cardsCol.current);
+    kick();
     addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', measure);
+    addEventListener('resize', kick);
     return () => {
-      ro.disconnect();
       cancelAnimationFrame(raf);
       removeEventListener('scroll', kick);
-      removeEventListener('resize', measure);
+      removeEventListener('resize', kick);
     };
   }, [n]);
 
-  const goTo = (i: number) => {
-    const el = runway.current;
-    if (!el) return;
-    const nh = navH();
-    const span = el.offsetHeight - (innerHeight - nh);
-    const top = el.getBoundingClientRect().top + scrollY - nh;
-    const t = i >= n ? 1 : (i + 0.15) / n;
-    scrollTo({ top: top + span * t, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  };
-
   return (
-    <div ref={runway} className="relative h-[calc(100svh+240svh)] mobile:h-[calc(100svh+200svh)]">
-      <div className="sticky top-(--nav-h) flex h-[calc(100svh-var(--nav-h))] items-center overflow-hidden">
-        <div className="wf-grid w-full items-center gap-y-5">
-          <div ref={canvasCol} className="col-span-12 desktop:col-span-7 mobile-land:col-span-7">
-            <HowTo step={active} onStep={goTo} maxHeight={avail} />
-          </div>
-          <div ref={cardsCol} className="col-span-12 [clip-path:inset(-40px_-100vw_-40px_0)] desktop:col-span-5 mobile-land:col-span-5">
-            <ul ref={track} className={s.track} aria-label="What you get">
-              {VALUE_CARDS.map((c, i) => (
-                <li key={c.id} className={`${s.slide} ${active === i ? s.slideOn : ''} mobile:w-[84vw] tablet:w-[min(62vw,520px)] mobile-land:w-full`} aria-current={active === i ? 'step' : undefined}>
-                  <span className={s.slideIcon}>
-                    <Voxel name={CARD_ICONS[i]} size={34} />
-                  </span>
-                  <span className="font-mono text-[12px] tracking-[0.08em] text-ink-muted">{c.eyebrow}</span>
-                  <h3 className="mt-2 text-[clamp(21px,1.8vw,26px)] leading-[1.12] font-semibold tracking-[-0.025em] text-ink mobile-land:text-[19px]">{c.title}</h3>
-                  <p className="mt-3 text-[15.5px] leading-[1.55] text-ink-muted mobile:text-[14.5px] mobile-land:text-[13.5px] mobile-land:leading-[1.45]">{c.body}</p>
-                </li>
-              ))}
-            </ul>
-            <div className={s.progress} aria-hidden="true">
-              <i ref={bar} />
-            </div>
+    <div ref={runway} className="relative h-[calc(100svh+200svh)]">
+      <div className="sticky top-(--nav-h) flex h-[calc(100svh-var(--nav-h))] flex-col justify-center gap-[clamp(28px,5vh,56px)] overflow-hidden">
+        <div className="wf-grid mobile-land:hidden">{head}</div>
+        <div className="px-(--gutter)">
+          <ul ref={track} className={s.track} aria-label="What you get">
+            {VALUE_CARDS.map((c, i) => (
+              <li
+                key={c.id}
+                className={`${s.slide} ${active === i ? s.slideOn : ''} w-[min(36vw,540px)] tablet:w-[min(60vw,500px)] mobile:w-[84vw] mobile-land:w-[min(52vw,420px)]`}
+                aria-current={active === i ? 'step' : undefined}
+              >
+                <span className="font-mono text-[12px] tracking-[0.08em] text-ink-muted">{c.eyebrow}</span>
+                <h3 className="mt-2 text-[clamp(22px,1.9vw,28px)] leading-[1.12] font-semibold tracking-[-0.025em] text-ink mobile-land:text-[19px]">{c.title}</h3>
+                <p className="mt-3 text-[15.5px] leading-[1.55] text-ink-muted mobile:text-[14.5px] mobile-land:text-[13.5px] mobile-land:leading-[1.45]">{c.body}</p>
+                <div className={s.slideIcon}>
+                  <ValueIcon id={c.id} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className={s.progress} aria-hidden="true">
+            <i ref={bar} />
           </div>
         </div>
       </div>
@@ -271,27 +261,29 @@ function ValueRunway() {
 }
 
 export function ValueMap() {
+  const head = (
+    <div className="wf-cap col-span-12">
+      <Reveal>
+        <p className="wf-eyebrow text-ink-muted">{VALUE.eyebrow}</p>
+      </Reveal>
+      <Words text={VALUE.headline} className={`mt-6 ${h2} text-ink`} />
+      <Reveal delay={300}>
+        <p className={`${sub} max-w-[52ch] text-ink-muted`}>{VALUE.sub}</p>
+      </Reveal>
+    </div>
+  );
+  // the heading pins with the card strip; tilted phones are too short for both, so there it scrolls past first
   return (
-    <section id="value" className="relative overflow-x-clip pt-[clamp(140px,18vh,210px)] pb-[clamp(120px,14vh,180px)] mobile:pt-[120px]">
-      <div className="wf-grid">
-        <div className="wf-cap col-span-12">
-          <Reveal>
-            <p className="wf-eyebrow text-ink-muted">{VALUE.eyebrow}</p>
-          </Reveal>
-          <Words text={VALUE.headline} className={`mt-6 ${h2} text-ink`} />
-          <Reveal delay={300}>
-            <p className={`${sub} max-w-[52ch] text-ink-muted`}>{VALUE.sub}</p>
-          </Reveal>
-        </div>
-      </div>
-      <ValueRunway />
+    <section id="value" className="relative overflow-x-clip pt-[clamp(110px,14vh,170px)] pb-[clamp(200px,24vh,260px)] mobile:pt-[100px] mobile:pb-[150px]">
+      <div className="wf-grid hidden pb-10 mobile-land:grid">{head}</div>
+      <ValueRunway head={head} />
     </section>
   );
 }
 
 export function Climax() {
   return (
-    <SiteFooter id="cohort">
+    <SiteFooter id="cohort" tall>
       <div className="px-(--gutter) pt-[clamp(90px,13vh,160px)] pb-[clamp(64px,10vh,120px)] text-center">
         <div className="mx-auto w-full tablet-up:max-w-[75vw]">
           <Reveal>

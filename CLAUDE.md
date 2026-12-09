@@ -51,7 +51,8 @@ npm run build      # tsc -b && vite build → dist/
 npm run preview    # serve dist/ on :4173 (use /waitlist/, /book/, /privacy/, /terms/ with a trailing slash locally; Vercel serves them without)
 ```
 
-Useful URL flag: `?demo` walks the waitlist form through all three steps without sending anything to HubSpot.
+Useful URL flags: `?demo` walks the waitlist form through all three steps without sending anything to HubSpot;
+`?canvas=light` and `?canvas=clear` preview the hero film's other two looks (dark is the default).
 
 ## 3. Repository map
 
@@ -69,23 +70,24 @@ src/
     PulseDots.tsx, Arrow.tsx          the hero eyebrow's flashing dot cluster; the CTA arrow in the aurora chip
     Reveal.tsx (Reveal fade-in, Words per-word headline), useInView.ts
     DotField.tsx                      canvas halftone: seam-down / seam-up / orb / field
-    drawings/HeroWorkflow.tsx         S1 dark canvas: agent workflow with the four attack vectors
-    drawings/HowTo.tsx                S3 dark canvas, steps a–d: probe, PII masking, radial OSINT knowledge graph, report
-    drawings/Drawings.tsx             ThreatIcon (big animated voxel scenes in the S2 pills)
-    drawings/voxel.tsx, useLoop.ts    original voxel sprites (<Voxel>, voxels()); viewport-aware animation clock
+    drawings/HeroWorkflow.tsx         S1 hero film: a) workflow probed, four ways in found, then b–d from Scenes.tsx
+    drawings/Scenes.tsx               film scenes b) PII masking, c) radial OSINT knowledge graph, d) verified report
+    drawings/Drawings.tsx             ThreatIcon (S2 pills) and ValueIcon (S3 cards): big animated voxel scenes
+    drawings/voxel.tsx, useLoop.ts    original voxel sprites incl. the Wayfarer mascot (<Voxel>, voxels()); animation clock
     FoundersWaitlistForm.tsx          2-step form + confirmation → /book (lives only on /waitlist)
     CookieSettings.tsx                footer "Cookie Settings": HubSpot banner, with a built-in consent dialog fallback
   lib/hubspot.ts     submit helper, consent text, free-email blocklist, website normaliser, identifyFromUrl (/book)
   pages/waitlist.tsx, book.tsx, privacy.tsx, terms.tsx
   styles/tailwind.css (tokens, gradients, variants, utilities), _tokens.scss, _glass.scss (smoked-glass + ember-glow mixins),
-         _canvas.scss (dark canvas window, cards, chips, aurora glow, shared keyframes)
+         _canvas.scss (canvas window themes dark|light|clear, cards, chips, aurora glow, keyframes)
 public/
-  og-image.jpg, favicon.svg
+  og-image.jpg, favicon.svg (the mascot's hood on ink), apple-touch-icon.png
   plates/, video/    legacy assets from the 3D version (not used by this design)
 docs/
   HUBSPOT_SETUP.md       HubSpot setup + migration runbook (every step, preconditions, values to change)
   hubspot/follow-up-email.html, .txt   follow-up email (HTML for paid plans, rich text for the free plan)
   hubspot/forms/*.json   exact form definitions, re-creatable with one API call
+  brand/                 the Wayfarer mascot (SVG, 1024 PNG), 512 avatar, social ads (1080², 1200×628, 1080×1920)
   references/            design references (internal only)
 ```
 
@@ -96,7 +98,7 @@ paper → ink → paper → ink and meet at **halftone seams** (`DotField` canva
 merge into the next colour). No photos and no gradients on text. The only "3D" is the voxel icon style (see Drawings).
 
 **Glass rule:** use the `smoked-glass` mixin only where something sits behind it (the S2 pills over the dotted orb). Cards on
-a flat background are opaque (S3 slides, the dark canvases): glass over nothing reads as grey.
+a flat background are opaque (S3 slides, the hero film window): glass over nothing reads as grey.
 
 **Colour tokens** (`src/styles/tailwind.css` `@theme static`, so every token is emitted even when only SCSS uses it;
 SCSS mirrors them in `_tokens.scss`):
@@ -137,16 +139,22 @@ fills the paper CTA on ink, the arrow chip in every CTA (`wf-cta-chip`), tags, p
 
 **Patterns:** no dot grids anywhere (not behind the hero, the pages or the canvases). `DotField` variants:
 
-- `seam-down` / `seam-up` between paper and ink;
+- `seam-down` / `seam-up` between paper and ink (120px; the S3 → S4 seam is a taller 220px dotted band);
 - `orb`: the slowly rotating ember → lilac ring behind the S2 pills;
-- `field`: the waves in their own band under the footer, never behind text.
+- `field`: the ember (Claw'd orange) waves in their own band under the footer, never behind text.
 
 They draw at 30 fps only while on screen, and show one still frame under reduced motion.
 
-**Drawings** are HTML/SVG scenes on **dark canvas windows** (traffic lights, dark cards with a hairline frame, glowing wires
-with mono labels, aurora glow), in a fixed-size stage scaled to fit (`HeroWorkflow`: 960×560 wide, 360×760 tall under
-600px; `HowTo`: 440×400, compact tabs under 560px). Icons are original **voxel sprites** (`voxel.tsx`: a 2D sprite extruded
-with an oblique offset, with front/top/side shades per material). Never copy an existing character or game sprite. A 100ms clock (`useLoop`) advances a script only while the scene is on screen; CSS transitions do the easing and
+**Drawings** are HTML/SVG scenes on **canvas windows** (traffic lights, cards with a hairline frame, glowing wires with mono
+labels, aurora glow), in a fixed-size stage scaled to fit (`HeroWorkflow`: 960×560 wide; 360×520 tall on portrait phones
+under 520px, where the title gives way to compact step tabs). Canvas colours are CSS variables (`_canvas.scss`
+`theme-dark` / `theme-light` / `theme-clear`), so one stylesheet serves the three looks. Icons are original **voxel sprites** (`voxel.tsx`: a 2D sprite extruded
+with an oblique offset, with front/top/side shades per material). Never copy an existing character or game sprite.
+
+**The Wayfarer mascot** (`mascot`, `mascotHead` in `voxel.tsx`): an original hooded traveller-agent with a dark visor and
+cream eyes, a shield on its chest and an AI sparkle on its staff: agentic AI that walks every way in, and guards it. It is
+the adversary in the hero film, sits beside the footer wordmark (`wf-mascot` idle bob), is the favicon (hood only) and
+leads the social ads in `docs/brand/`. The nav and footer wordmark stay text-only "Wayfarers". A 100ms clock (`useLoop`) advances a script only while the scene is on screen; CSS transitions do the easing and
 `offset-path` moves the pulses. They are decorative (`aria-hidden`): the meaning is in the copy next to them. Under
 `prefers-reduced-motion` they show their final frame.
 
@@ -199,9 +207,9 @@ Never paraphrase. Section copy:
 
 | Section | Tone | Drawing | Layout notes |
 |---|---|---|---|
-| S1 Hero | paper; eyebrow without a border, led by `PulseDots` | `HeroWorkflow` (dark canvas): a support-copilot agent wired to Model, Memory, Inference, APIs, MCP Tools and Sandbox. The Wayfarers adversary probes each in turn and marks the four attack vectors (Leaked Non-Human Tokens on APIs, Shadow AI Endpoints on an unmonitored `/v1/infer`, Agentic & MCP Hijacking, Autonomous Sandbox Escaping), then shows the attack-chain report | centred: copy at ~75vw, then the workflow window (max 1120px) below |
-| S2 Agitation | ink | none besides the `orb` halftone behind the pills | copy left, glass **morph pills** right on desktop and tilted phones; stacked on tablet portrait and phones. Pills open independently; the drawer holds copy + a big `ThreatIcon` |
-| S3 Value Map | paper | `HowTo` (dark canvas, `VALUE_HOWTO`): a) continuous probing, b) PII masking in memory, c) radial OSINT knowledge graph (8 categories × 5 assets, a 4-hop attack path to customer data), d) verified attack-chain report | **pinned scroll-swipe**: the section pins under the nav inside a tall runway; scrolling swipes the sharp cards (8px seams) one by one with a magnetic dwell, and the active card drives the canvas step. Tabs jump to a step. No timer, so nothing moves without the visitor |
+| S1 Hero | paper; eyebrow without a border, led by `PulseDots` | `HeroWorkflow`, one ~32s **film from problem to solution** with step tabs a–d in the title bar: **a)** a support-copilot agent wired to Model, Memory, Inference, APIs, MCP Tools and Sandbox; the Wayfarer probes it and finds the four ways in (Leaked Non-Human Tokens on APIs, Shadow AI Endpoints on an unmonitored `/v1/infer`, Agentic & MCP Hijacking, Autonomous Sandbox Escaping); **b)** PII masked in memory; **c)** OSINT assets and relations form a radial knowledge graph with a 4-hop path to customer data; **d)** the verified attack-chain report. Scenes b–d have a caption (`HERO_FILM.captions`). Reduced motion: step a's final frame | centred: copy at ~75vw, then the film window (max 1120px; on tilted phones capped to the screen height) |
+| S2 Agitation | ink | none besides the `orb` halftone behind the pills | copy left, glass **morph pills** right on desktop and tilted phones; stacked on tablet portrait and phones. Pills are **exclusive** (opening one closes the other); the tapped pill is held in place while the drawers animate. The drawer holds copy + a big `ThreatIcon` |
+| S3 Value Map | paper | a big animated `ValueIcon` under each card's copy (as in the S2 pills) | **pinned scroll-swipe**: heading and a **screen-wide** strip of sharp cards (8px seams) pin under the nav; scrolling slides the strip from the left gutter until its last card meets the right gutter, with a magnetic dwell per card and an aurora progress bar. Phones show one card at a time; on tilted phones the heading scrolls past first. No timer, so nothing moves without the visitor |
 | S4 Climax | ink | none | centred like the hero: eyebrow, H2, paragraph, aurora CTA; then `SiteFooter`'s footer (no separator line) and its dot field |
 
 The waitlist form is **not** on the home page: every CTA links to `/waitlist`, a branded page with only the form.

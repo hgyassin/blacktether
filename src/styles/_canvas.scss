@@ -1,22 +1,61 @@
 @use "tokens" as *;
 
-// Dark product-window chrome shared by the hero workflow and the S3 how-to canvas.
+// Product-window chrome shared by the hero film's scenes. Colours are CSS variables so one set of styles
+// serves three looks: dark (default), light, and clear (no window, sits straight on the paper).
 // Cards follow the double-frame style: a hairline outer frame around a soft inner card.
 
-$win-bg: #100d0c;
-$card-hi: #211a17;
-$card-lo: #151110;
-$hair: rgba(251, 246, 241, 0.1);
-$hair-soft: rgba(251, 246, 241, 0.06);
-$text-hi: #fbf6f1;
-$text-lo: #a68c76;
+$win-bg: var(--cv-solid); // an opaque surface: labels and chips that sit over wires
+$card-hi: var(--cv-card-hi);
+$card-lo: var(--cv-card-lo);
+$hair: rgb(var(--cv-fg) / 0.1);
+$hair-soft: rgb(var(--cv-fg) / 0.06);
+$text-hi: var(--cv-text-hi);
+$text-lo: var(--cv-text-lo);
+$accent: var(--cv-accent); // small accent text
+$ok: var(--cv-ok);
+
+@mixin theme-dark {
+  --cv-bg: #100d0c;
+  --cv-solid: #100d0c;
+  --cv-border: rgb(251 246 241 / 0.09);
+  --cv-card-hi: #211a17;
+  --cv-card-lo: #151110;
+  --cv-fg: 251 246 241;
+  --cv-text-hi: #fbf6f1;
+  --cv-text-lo: #a68c76;
+  --cv-accent: #e8957a;
+  --cv-ok: #9cc092;
+  --cv-pulse: #fbeee6;
+  --cv-glow: 0.2;
+}
+@mixin theme-light {
+  --cv-bg: #fffdfa;
+  --cv-solid: #fffdfa;
+  --cv-border: rgb(13 11 10 / 0.1);
+  --cv-card-hi: #ffffff;
+  --cv-card-lo: #fcf6f0;
+  --cv-fg: 13 11 10;
+  --cv-text-hi: #0d0b0a;
+  --cv-text-lo: #7a685b;
+  --cv-accent: #ad5034;
+  --cv-ok: #4f8a45;
+  --cv-pulse: #d77757;
+  --cv-glow: 0.16;
+}
+@mixin theme-clear {
+  @include theme-light;
+  --cv-bg: transparent;
+  --cv-solid: #fbf6f1;
+  --cv-border: transparent;
+}
 
 @mixin window {
+  @include theme-dark;
   position: relative;
   overflow: hidden;
   border-radius: 22px;
-  background: $win-bg;
-  border: 1px solid rgba(251, 246, 241, 0.09);
+  background: var(--cv-bg);
+  border: 1px solid var(--cv-border);
   color: $text-hi;
   text-align: left;
 }
@@ -41,7 +80,7 @@ $text-lo: #a68c76;
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: rgba(251, 246, 241, 0.16);
+    background: rgb(var(--cv-fg) / 0.16);
   }
 }
 
@@ -63,7 +102,7 @@ $text-lo: #a68c76;
   padding: 5px;
   border-radius: 18px;
   border: 1px solid $hair;
-  background: rgba(251, 246, 241, 0.015);
+  background: rgb(var(--cv-fg) / 0.015);
 }
 @mixin inner {
   display: flex;

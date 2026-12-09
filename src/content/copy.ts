@@ -15,9 +15,7 @@ export const HERO = {
 
 /** Labels inside the hero's animated agent-workflow diagram. */
 export const HERO_WORKFLOW = {
-  window: 'support-copilot / agent workflow',
-  running: 'Running',
-  testing: 'Red-team run',
+  window: 'support-copilot / red-team run',
   agent: { label: 'AI Agent', sub: 'Support copilot', healthy: 'Healthy', hijacked: 'Hijacked' },
   adversary: { label: 'Wayfarers', sub: 'outside-in adversary' },
   nodes: {
@@ -28,9 +26,6 @@ export const HERO_WORKFLOW = {
     api: { label: 'APIs', sub: 'Stripe · CRM', wire: 'API keys' },
     ghost: { label: '/v1/infer', sub: 'unmonitored', wire: 'Inference' },
   },
-  verified: 'Verified',
-  report: 'Attack-chain report ready',
-  reportSub: '4 verified ways in',
 };
 
 export const AGITATION = {
@@ -113,30 +108,21 @@ export const VALUE_CARDS: ValueCard[] = [
   },
 ];
 
-/** Strings inside the Section 3 how-to canvas: one step per value card. */
-export const VALUE_HOWTO = {
-  window: 'acme.ai / red-team run',
+/**
+ * The hero film: one loop from problem to solution. a) the workflow is probed and the four ways in are found,
+ * then b) PII is masked in memory, c) OSINT assets and relations form a knowledge graph, d) verified report.
+ */
+export const HERO_FILM = {
   steps: [
     { key: 'a', label: 'Probe' },
     { key: 'b', label: 'Mask PII' },
     { key: 'c', label: 'Map' },
     { key: 'd', label: 'Report' },
   ],
-  probe: {
-    title: 'Attack surface',
-    sub: 'from the outside',
-    targets: [
-      { name: 'api.acme.ai/v1/chat', icon: 'api' },
-      { name: 'mcp://support-tools', icon: 'mcp' },
-      { name: 'inference.acme.ai', icon: 'ghost' },
-      { name: 'sandbox-runner', icon: 'sandbox' },
-    ],
-    queued: 'queued',
-    probing: 'probing',
-    exposed: 'exposed',
-    secured: 'secured',
-    counter: 'probes',
-    footer: '24/7 · continuous',
+  captions: {
+    b: { title: 'Mask PII in Real-Time', line: 'Every payload is redacted in memory at runtime. Nothing is stored.' },
+    c: { title: 'Map every way in', line: 'OSINT assets and their relations form a live knowledge graph.' },
+    d: { title: 'Prove it, then pay', line: 'Only verified, reproducible attack chains reach your report.' },
   },
   pii: {
     title: 'Tool response · in memory',

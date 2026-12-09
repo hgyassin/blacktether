@@ -1,117 +1,10 @@
-// Section 3 how-to canvas: the hero's dark window, with step tabs in the title bar.
+// Hero film scenes b–d (PII masking, knowledge graph, report). Colours come from the canvas theme variables.
 @use '../../styles/tokens' as *;
 @use '../../styles/canvas' as *;
 
-.outer {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-.window {
-  @include window;
-  max-width: 100%;
-}
-.bar {
-  @include bar;
-  padding: 10px 12px 10px 16px;
-}
-.lights {
-  @include lights;
-}
-.title {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.tabs {
-  display: inline-flex;
-  gap: 4px;
-}
-.tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 9px 4px 5px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: none;
-  color: $text-lo;
-  font: inherit;
-  font-size: 11px;
-  cursor: pointer;
-  transition:
-    color 0.3s ease,
-    background 0.3s ease,
-    border-color 0.3s ease;
-  b {
-    display: grid;
-    place-items: center;
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    border: 1px solid $hair;
-    font-weight: 500;
-    font-size: 10px;
-  }
-  span {
-    white-space: nowrap;
-  }
-}
-.tabDone b {
-  border-color: rgba($rgb-ember-500, 0.5);
-  color: $ember-400;
-}
-.tabOn {
-  color: $ink;
-  background: $aurora;
-  b {
-    border-color: rgba(13, 11, 10, 0.3);
-    color: $ink;
-  }
-}
-
-.compact {
-  .title {
-    display: none;
-  }
-  .tabs {
-    margin-left: auto;
-  }
-  .tab:not(.tabOn) span {
-    display: none;
-  }
-  .tab:not(.tabOn) {
-    padding-right: 5px;
-  }
-}
-.canvas {
-  position: relative;
-}
-.stage {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform-origin: 0 0;
-}
-.glow {
-  position: absolute;
-  inset: 10% 0;
-  border-radius: 50%;
-  @include aurora-glow(0.14);
-  pointer-events: none;
-}
 .scene {
   position: absolute;
   inset: 0;
-  animation: enter 0.5s ease both;
-}
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
 }
 .svg {
   position: absolute;
@@ -216,65 +109,6 @@
   }
 }
 
-// a) probing
-.adv {
-  border-color: rgba($rgb-ember-500, 0.45);
-}
-.row {
-  transform: translateY(-50%);
-  .inner {
-    padding: 6px 8px;
-  }
-  .mono {
-    flex: 1;
-    min-width: 0;
-    font-size: 11px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-}
-.rowProbe {
-  border-color: rgba($rgb-ember-500, 0.5);
-}
-.rowHot {
-  border-color: $ember-500;
-  box-shadow: 0 0 22px rgba($rgb-ember-500, 0.22);
-}
-.state {
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid $hair;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: $text-lo;
-  white-space: nowrap;
-}
-.probing {
-  color: $ember-400;
-  border-color: rgba($rgb-ember-500, 0.5);
-}
-.exposed {
-  color: $ink;
-  background: $ember-500;
-  border-color: $ember-500;
-}
-.secured {
-  color: #9cc092;
-  border-color: rgba(156, 192, 146, 0.4);
-}
-.beam {
-  fill: none;
-  stroke: $ember-500;
-  stroke-width: 1.4;
-  stroke-dasharray: 4 5;
-  animation: wf-march 0.8s linear infinite;
-}
-.dot {
-  fill: #fbeee6;
-  offset-rotate: 0deg;
-  animation: wf-travel 0.9s cubic-bezier(0.5, 0, 0.3, 1) forwards;
-}
-
 // b) PII masking
 .json .inner {
   display: block;
@@ -347,7 +181,7 @@
   width: 90px;
   height: 2px;
   border-radius: 2px;
-  background: rgba(251, 246, 241, 0.12);
+  background: rgb(var(--cv-fg) / 0.12);
   position: relative;
   overflow: hidden;
   &::after {
@@ -378,20 +212,20 @@
 // c) knowledge graph
 .ring {
   fill: none;
-  stroke: rgba(251, 246, 241, 0.12);
+  stroke: rgb(var(--cv-fg) / 0.12);
   stroke-dasharray: 2 4;
 }
 .ringFaint {
   fill: none;
-  stroke: rgba(251, 246, 241, 0.06);
+  stroke: rgb(var(--cv-fg) / 0.06);
 }
 .tick {
-  stroke: rgba(251, 246, 241, 0.16);
+  stroke: rgb(var(--cv-fg) / 0.16);
   stroke-width: 1;
 }
 .edge {
   fill: none;
-  stroke: rgba(251, 246, 241, 0.1);
+  stroke: rgb(var(--cv-fg) / 0.1);
   stroke-width: 0.8;
 }
 .cat {
@@ -404,26 +238,18 @@
 }
 .assetHot {
   fill: $ember-500;
-  stroke: #fbeee6;
+  stroke: var(--cv-pulse);
   stroke-width: 1.4;
   filter: drop-shadow(0 0 5px rgba(215, 119, 87, 0.9));
-}
-.bar {
-  stroke: rgba(251, 246, 241, 0.28);
-  stroke-width: 2.4;
-}
-.barHot {
-  stroke: $ember-500;
-  stroke-width: 2.4;
 }
 .assetLabel,
 .assetLabelHot {
   font-family: var(--font-mono);
   font-size: 7.6px;
-  fill: rgba(251, 246, 241, 0.5);
+  fill: rgb(var(--cv-fg) / 0.5);
 }
 .assetLabelHot {
-  fill: #fbeee6;
+  fill: var(--cv-pulse);
   font-weight: 600;
 }
 .path {
@@ -444,7 +270,7 @@
   translate: -50% -50%;
   padding: 1px 5px;
   border-radius: 4px;
-  background: rgba(16, 13, 12, 0.85);
+  background: color-mix(in srgb, var(--cv-solid) 85%, transparent);
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.04em;
@@ -529,7 +355,7 @@
     padding: 10px 12px;
     border-radius: 10px;
     border: 1px solid $hair-soft;
-    background: rgba(251, 246, 241, 0.025);
+    background: rgb(var(--cv-fg) / 0.025);
     font-size: 13px;
     color: $text-hi;
   }
@@ -553,7 +379,7 @@
   border: 1px solid rgba($rgb-ember-500, 0.6);
   font-family: var(--font-mono);
   font-size: 10px;
-  color: $ember-400;
+  color: $accent;
 }
 .footer {
   margin-top: 16px;
@@ -567,13 +393,12 @@
 }
 .stamp {
   position: absolute;
-  translate: -50% -50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
   opacity: 0;
-  transform: scale(1.6) rotate(-14deg);
+  transform: translate(-50%, -50%) scale(1.6) rotate(-14deg);
   transition:
     opacity 0.25s ease,
     transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
@@ -581,23 +406,18 @@
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 600;
-    color: $ember-400;
+    color: $accent;
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
 }
 .stampOn {
   opacity: 1;
-  transform: rotate(-8deg);
+  transform: translate(-50%, -50%) rotate(-8deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene,
-  .beam,
   .live {
     animation: none;
-  }
-  .dot {
-    display: none;
   }
 }

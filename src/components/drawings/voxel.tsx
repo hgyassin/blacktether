@@ -5,7 +5,10 @@ import type { ReactNode } from 'react';
  * the "3D-printed pixel" look of Claude Code's mascot, applied to our own drawings. Each sprite cell is
  * one block; the depth is drawn first and every front face on top, so overlaps stay correct.
  *
- * Sprite legend:  x ember body · k ink detail · w cream · l lilac · p peach · . empty
+ * Sprite legend:  x ember body · k ink detail · w cream · l lilac · p peach · g glow · . empty
+ *
+ * `mascot` is the Wayfarer: our own character (a hooded traveller-agent with a visor, a shield on its chest
+ * and an AI sparkle on its staff). It is original art; never redraw another brand's mascot.
  */
 
 export type VoxelName =
@@ -30,7 +33,9 @@ export type VoxelName =
   | 'globe'
   | 'person'
   | 'repo'
-  | 'cloud';
+  | 'cloud'
+  | 'mascot'
+  | 'mascotHead';
 
 const SPRITES: Record<VoxelName, string[]> = {
   agent: ['....xx....', '....xx....', '.xxxxxxxx.', 'xxxxxxxxxx', 'xxkkxxkkxx', 'xxkkxxkkxx', 'xxxxxxxxxx', 'xxxwwwwxxx', '.xxxxxxxx.', '...xxxx...'],
@@ -55,6 +60,25 @@ const SPRITES: Record<VoxelName, string[]> = {
   person: ['..xxx..', '..xxx..', '.......', '.xxxxx.', 'xxxxxxx', 'xxxxxxx'],
   repo: ['xxxxxxx', 'xwwwwwx', 'xwkkkwx', 'xwwwwwx', 'xwkkwwx', 'xwwwwwx', 'xxxxxxx'],
   cloud: ['...xxx...', '..xxxxx..', '.xxxxxxxx', 'xxxxxxxxx', 'xxxxxxxxx', '.xxxxxxx.'],
+  mascot: [
+    '.....xxx.......',
+    '....xxxxx......',
+    '...xxxxxxx...p.',
+    '..xxxxxxxxx.pgp',
+    '..xpppppppx..p.',
+    '..xpkkkkkpx..k.',
+    '..xpkgkgkpx..k.',
+    '..xpkkkkkpx..k.',
+    '..xxpppppxx..k.',
+    '.xxxxxxxxxxx.k.',
+    'xxxxwwwwwxxxxk.',
+    'xxxxwwkwwxxx.k.',
+    'xxxxxwkwxxxx.k.',
+    '.xxxxxwxxxxx.k.',
+    '.xxxxxxxxxxx.k.',
+    '..kk....kk...k.',
+  ],
+  mascotHead: ['....xxx....', '...xxxxx...', '..xxxxxxx..', '.xxxxxxxxx.', '.xpppppppx.', '.xpkkkkkpx.', '.xpkgkgkpx.', '.xpkkkkkpx.', 'xxxpppppxxx', 'xxxxxxxxxxx'],
 };
 
 type Material = { front: string; top: string; side: string };
@@ -64,6 +88,7 @@ const MATERIALS: Record<string, Material> = {
   w: { front: '#f5e6d8', top: '#fff8f0', side: '#c9b19c' },
   l: { front: '#d6aad6', top: '#ecccec', side: '#a07aa2' },
   p: { front: '#f2b394', top: '#fbd3bd', side: '#c38568' },
+  g: { front: '#fbeee6', top: '#ffffff', side: '#e8c8b4' },
 };
 
 const U = 10; // one block

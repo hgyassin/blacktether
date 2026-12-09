@@ -22,7 +22,7 @@ const ORB_STOPS: [number, RGB][] = [
   [0.86, [232, 130, 110]], // coral
   [1, [215, 119, 87]],
 ];
-const FIELD_RGB: RGB = [203, 178, 156]; // beige-300
+const FIELD_RGB: RGB = [215, 119, 87]; // ember-500 (Claw'd orange)
 
 const smooth = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
