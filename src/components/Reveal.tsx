@@ -1,11 +1,14 @@
 import type { ElementType, ReactNode } from 'react';
 import { useInView } from './useInView';
 
-/** Fades/lifts its children in once they enter the viewport (respects reduced motion via CSS). */
-export function Reveal({ as: Tag = 'div', delay = 0, className = '', children }: { as?: ElementType; delay?: number; className?: string; children: ReactNode }) {
+/**
+ * Fades/lifts its children in once they enter the viewport (respects reduced motion via CSS).
+ * `fade` skips the lift: use it for things people tap right away (the S2 pills), so nothing slides under a finger.
+ */
+export function Reveal({ as: Tag = 'div', delay = 0, fade = false, className = '', children }: { as?: ElementType; delay?: number; fade?: boolean; className?: string; children: ReactNode }) {
   const ref = useInView<HTMLElement>();
   return (
-    <Tag ref={ref} data-reveal="" className={className} style={{ ['--d' as string]: `${delay}ms` }}>
+    <Tag ref={ref} data-reveal={fade ? 'fade' : ''} className={className} style={{ ['--d' as string]: `${delay}ms` }}>
       {children}
     </Tag>
   );

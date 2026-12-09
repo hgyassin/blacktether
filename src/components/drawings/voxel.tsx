@@ -6,11 +6,11 @@ import type { ReactNode } from 'react';
  * one block; the depth is drawn first and every front face on top, so overlaps stay correct.
  *
  * Sprite legend:  x ember body · k ink detail · w cream · l lilac · p peach · g glow · . empty
- *                 mascot only: o obsidian · v visor · h visor glint · e glowing eye · a drawstring tip
+ *                 mascot only: o obsidian hood · b obsidian eyes (its face and drawstrings are x)
  *
- * `mascot` is the Wayfarer: our own character, a simplified hooded figure in obsidian black with a glossy
- * visor, two glowing peach eyes, peach drawstrings, floating hands and short legs. It is original art; never
- * redraw another brand's mascot. It appears in the hero film (the adversary card) and in docs/brand/
+ * `mascot` is the Wayfarer: our own character, a simplified hooded figure: obsidian hood and body, an ember
+ * face turned slightly to the right (3/4 view) with obsidian eyes, two ember drawstrings, hands attached to
+ * the body and short legs. It is original art; never redraw another brand's mascot. It appears in the hero film (the adversary card) and in docs/brand/
  * (regenerate with `npm run brand`); the favicon is the W logo, not the mascot.
  */
 
@@ -63,22 +63,22 @@ const SPRITES: Record<VoxelName, string[]> = {
   repo: ['xxxxxxx', 'xwwwwwx', 'xwkkkwx', 'xwwwwwx', 'xwkkwwx', 'xwwwwwx', 'xxxxxxx'],
   cloud: ['...xxx...', '..xxxxx..', '.xxxxxxxx', 'xxxxxxxxx', 'xxxxxxxxx', '.xxxxxxx.'],
   mascot: [
-    '......oo......',
-    '....oooooo....',
-    '...oooooooo...',
-    '..oooooooooo..',
-    '..oovvvvvvoo..',
-    '.oovhvvvvvvoo.',
-    '.oovvevvevvoo.',
-    '.oovvevvevvoo.',
-    '.oovvvvvvvvoo.',
-    '..oovvvvvvoo..',
-    '...oopoopoo...',
-    'oo.oopoopoo.oo',
-    'oo.ooaooaoo.oo',
-    '...oooooooo...',
-    '....oo..oo....',
-    '....oo..oo....',
+    '..........oo...',
+    '...ooooooooo...',
+    '..ooooooooooo..',
+    '.ooooxxxxxxooo.',
+    '.oooxxxxxxxxoo.',
+    '.oooxxxbxxbxoo.',
+    '.oooxxxbxxbxoo.',
+    '.oooxxxxxxxxoo.',
+    '.ooooxxxxxxooo.',
+    '..ooooooooooo..',
+    '...ooooxooxo...',
+    '..oooooxooxoo..',
+    '..ooooooooooo..',
+    '...ooooooooo...',
+    '....oo...oo....',
+    '....oo...oo....',
   ],
 };
 
@@ -90,12 +90,9 @@ const MATERIALS: Record<string, Material> = {
   l: { front: '#d6aad6', top: '#ecccec', side: '#a07aa2' },
   p: { front: '#f2b394', top: '#fbd3bd', side: '#c38568' },
   g: { front: '#fbeee6', top: '#ffffff', side: '#e8c8b4' },
-  // the Wayfarer mascot: obsidian hood, black visor with a glint, glowing peach eyes, peach drawstrings
+  // the Wayfarer mascot: obsidian hood and body, ember face (x) and drawstrings, obsidian eyes
   o: { front: '#221c19', top: '#3d342e', side: '#0e0b0a' },
-  v: { front: '#080706', top: '#1a1614', side: '#040303' },
-  h: { front: '#2e2723', top: '#3d342e', side: '#0e0b0a' },
-  e: { front: '#f7a986', top: '#ffd9c6', side: '#c97a5c' },
-  a: { front: '#d98e6c', top: '#f2b394', side: '#a8634a' },
+  b: { front: '#0d0b0a', top: '#2b2421', side: '#050404' },
 };
 
 const U = 10; // one block

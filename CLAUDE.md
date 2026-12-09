@@ -124,7 +124,7 @@ SCSS mirrors them in `_tokens.scss`):
 | `peach-300`, `cream-50`, `lilac-300`, `coral-400` | `#F2B394`, `#FBEEE6`, `#D6AAD6`, `#E8826E` | aurora stops (from the S2 orb) |
 
 **Aurora gradient:** the S2 orb's colours, reused across the site. `--grad-aurora` (ember → peach → cream → lilac → coral)
-fills the paper CTA on ink, the arrow chip in every CTA (`wf-cta-chip`), tags, progress bars and probe paths in the canvases.
+fills the arrow chip in every CTA (`wf-cta-chip`), tags, progress bars and probe paths in the canvases.
 `--grad-aurora-soft` is the highlighter behind "AI Startups.". The `wf-aurora` utility applies the full gradient.
 
 **Type:**
@@ -137,7 +137,8 @@ fills the paper CTA on ink, the arrow chip in every CTA (`wf-cta-chip`), tags, p
 **Shapes:**
 
 - S3 slides have **sharp corners** with **8px seams**; the S2 pills are rounded glass (32px closed → 24px open, both in px so the radius animates).
-- Buttons are pills: ink on paper, aurora on ink, each with the round aurora arrow chip (`wf-cta` + `wf-cta-chip`). Inputs have a small 8px radius.
+- **Every button is obsidian** (`bg-ink`, paper text): on ink sections it adds a paper hairline ring (`CtaButton onInk`) so the pill
+  stays visible. CTAs carry the round aurora arrow chip (`wf-cta` + `wf-cta-chip`). Inputs have a small 8px radius.
 - Card composition: S2 pill drawer = header → copy → big voxel scene; S3 slide = number → title → copy → big animated voxel scene (`ValueIcon`).
 
 **Patterns:** no dot grids anywhere (not behind the hero, the pages or the canvases). `DotField` variants:
@@ -161,14 +162,16 @@ A 100ms clock (`useLoop`) advances each script only while the scene is on screen
 Icons are original **voxel sprites** (`voxel.tsx`: a 2D sprite extruded with an oblique offset, with front/top/side
 shades per material). Never copy an existing character or game sprite.
 
-**The Wayfarer mascot** (`mascot` in `voxel.tsx`): an original, simplified hooded figure in **obsidian black**, with a glossy
-black visor, two glowing peach eyes, peach drawstrings, floating hands and short legs. It must never be confusable with
-another brand's mascot (e.g. Claude's Claw'd): keep it black, hooded and visored. On the site it appears only as the
-adversary in the hero film. It leads the social ads in `docs/brand/`, where on ink it always sits on a soft aurora glow.
+**The Wayfarer mascot** (`mascot` in `voxel.tsx`): an original, simplified voxel figure: an **obsidian** hood and body with a
+smooth (lightly chamfered) outline and a small tip at the top right, an **ember** face turned slightly to the right (3/4 view)
+with two obsidian eyes, two ember drawstrings, hands attached to the body and short legs. Its black hood is what keeps it
+apart from other orange characters (e.g. Claude's Claw'd): never drop the hood. On the site it appears only as the
+adversary in the hero film. It leads the social ads in `docs/brand/`, where on ink it sits on a soft aurora glow.
 
-**The W logo** (`scripts/brand-kit.cjs`): an original sharp-edged 2D vector W of four faceted strokes with mitred points,
-and an ember pennant flying from its right arm. It is the favicon and the touch icon (paper W on an ink tile) and leads
-branded communications. The nav and footer wordmark stay text-only "Wayfarers".
+**The W logo** (`W_SHAPES` in `scripts/brand-kit.cjs`): flat, one colour, sharp-edged: two slanted strokes whose feet are cut
+at the mirror angle, and a notched pennant at the top right (traced from the owner's reference). Ink on the nav's paper
+colour for the favicon and touch icon (square tile, sharp corners); `logo-w-paper.svg` for dark backgrounds. It leads
+branded communications; the nav and footer wordmark stay text-only "Wayfarers".
 
 **Grid:**
 
@@ -219,10 +222,10 @@ Never paraphrase. Section copy:
 
 | Section | Tone | Drawing | Layout notes |
 |---|---|---|---|
-| S1 Hero | paper; eyebrow without a border, led by `PulseDots` | `HeroWorkflow`, one ~25s **film from problem to solution** (scripted in 31.6s of film time, played at `SPEED` 1.25), clear look, no tabs or captions: **a)** a support-copilot agent wired to Model, Memory, Inference, APIs, MCP Tools and Sandbox; the Wayfarer probes it and finds the four ways in (Leaked Non-Human Tokens on APIs, Shadow AI Endpoints on an unmonitored `/v1/infer`, Agentic & MCP Hijacking, Autonomous Sandbox Escaping); **b)** PII masked in memory; **c)** OSINT assets and relations form a radial knowledge graph with a 4-hop path to customer data; **d)** the verified attack-chain report. Scenes b–d are centred in the stage. Reduced motion: step a's final frame | centred: copy at ~75vw, then the film (max 1120px; on tilted phones capped to the screen height) |
-| S2 Agitation | ink | none besides the `orb` halftone behind the pills | copy left, glass **morph pills** right on desktop and tilted phones; stacked on tablet portrait and phones. Pills are **exclusive** (opening one closes the other); the tapped pill is held in place while the drawers animate. The drawer holds copy + a big `ThreatIcon` |
+| S1 Hero | paper; eyebrow without a border, led by `PulseDots` | `HeroWorkflow`, one ~25s **film from problem to solution** (scripted in 31.6s of film time, played at `SPEED` 1.25), clear look, no tabs or captions: **a)** a support-copilot agent wired to Model, Memory, Inference, APIs, MCP Tools and Sandbox; the Wayfarer probes it and finds the four ways in (Leaked Non-Human Tokens on APIs, Shadow AI Endpoints on an unmonitored `/v1/infer`, Agentic & MCP Hijacking, Autonomous Sandbox Escaping); **b)** PII masked in memory; **c)** OSINT assets and relations form a radial knowledge graph with a 4-hop path to customer data; **d)** the verified attack-chain report. Scenes b–d are centred and scaled up (`sceneK`; in the clear look they may overflow the stage slightly). Reduced motion: step a's final frame | centred: copy at ~75vw, then the film, which scales with the screen: `min(88vw, (100svh − nav − 24px) × 1.71)`, so it is as wide as possible while its full height fits the screen |
+| S2 Agitation | ink | none besides the `orb` halftone behind the pills | copy left, glass **morph pills** right on desktop and tilted phones; stacked on tablet portrait and phones. Pills are **exclusive** (opening one closes the other); the tapped pill is held in place while the drawers animate (absolute scroll target measured against the list, released on any touch or wheel; incremental `scrollBy` jumped on iOS). The pills fade in without a lift (`Reveal fade`), so nothing slides under a finger. The drawer holds copy + a big `ThreatIcon` |
 | S3 Value Map | paper | a big animated `ValueIcon` under each card's copy (as in the S2 pills) | **pinned scroll-swipe**: heading and a **screen-wide** strip of sharp cards (8px seams) pin under the nav; scrolling slides the strip from the left gutter until its last card meets the right gutter, with a magnetic dwell per card and an aurora progress bar. Phones show one card at a time; on tilted phones the heading scrolls past first. No timer, so nothing moves without the visitor |
-| S4 Climax | ink | none | centred like the hero: eyebrow, H2, paragraph, aurora CTA; then `SiteFooter`'s footer (no separator line) and its dot field |
+| S4 Climax | ink | none | centred like the hero: eyebrow, H2, paragraph, obsidian CTA (with a paper hairline); then `SiteFooter`'s footer (no separator line) and its dot field |
 
 The waitlist form is **not** on the home page: every CTA links to `/waitlist`, a branded page with only the form.
 
@@ -331,11 +334,11 @@ Check `/waitlist/?demo` through all three steps, the Cookie Settings dialog, `/b
 | Colours | `@theme static` in `styles/tailwind.css` **and** `styles/_tokens.scss` (keep them identical) | canvas themes in `_canvas.scss` use the same hexes |
 | Hero film speed | `SPEED` in `drawings/HeroWorkflow.tsx` (1.25 now); CSS durations (`.probe` travel 0.95s) are tuned to it | keep the probe travel ≤ `PROBE / SPEED` |
 | Hero film timing / order | `SCENES`, `CYCLE`, `VECTORS`, `PROBE`, `FOUND`, `GHOST_AT` in `HeroWorkflow.tsx` (film time, ms); per-scene beats in `drawings/Scenes.tsx` (`t > …`) | update the timeline comment at the top of `HeroWorkflow.tsx` and §6 |
-| Hero film layout | `makeWide()` / `makeTall()` in `HeroWorkflow.tsx` (node positions, wires, probes, `scene` placement and scale) | QA 390×844, 932×430, 1440×900 |
+| Hero film layout | `makeWide()` / `makeTall()` in `HeroWorkflow.tsx` (node positions, wires, probes, `sceneK` for scenes b–d); film width: the wrapper class around `<HeroWorkflow>` in `Sections.tsx` | QA 390×844, 932×430, 1440×900 |
 | Hero film look | default `look` prop of `HeroWorkflow` and `canvasLook` in `Sections.tsx`; theme vars in `_canvas.scss` | |
 | Labels inside drawings | `HERO_WORKFLOW`, `HERO_FILM` in `copy.ts` | |
 | A voxel icon or the mascot | sprite rows and `MATERIALS` in `drawings/voxel.tsx` (one char = one block) | `npm run brand` if the mascot changed |
-| The W logo | `W_LINE`, `W_STROKE`, `W_TOP`, `PENNANT` in `scripts/brand-kit.cjs` | `npm run brand` (rewrites favicon, touch icon and `docs/brand/`) |
+| The W logo | `W_SHAPES` in `scripts/brand-kit.cjs` (polygons in a 144×95 box) | `npm run brand` (rewrites favicon, touch icon and `docs/brand/`) |
 | S2 threat pills | `ORBIT_CARDS` in `copy.ts`; drawer scene `ThreatIcon` in `drawings/Drawings.tsx` | |
 | S3 value cards | `VALUE_CARDS` in `copy.ts`; card scene `ValueIcon` in `Drawings.tsx`; widths and dwell in `ValueRunway` (`Sections.tsx`) | scroll through S3 at every viewport |
 | Seams, orb, footer dots | `DotField.tsx` (variants), placement in `Sections.tsx` (`Seam`) and `Footer.tsx` (`SiteFooter`) | |

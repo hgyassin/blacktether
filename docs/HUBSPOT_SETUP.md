@@ -195,7 +195,7 @@ Steps:
    - They also receive the Google Calendar invitation, because they are added as an attendee.
    - Optional: turn on a reminder email 1 hour before.
 6. **Branding**. Settings → **Account Defaults → Branding**:
-   - Logo: `docs/brand/logo-w-1024.png` (the W logo on ink; regenerate with `npm run brand`).
+   - Logo: `docs/brand/logo-w-1024.png` (the W logo, ink on paper; regenerate with `npm run brand`).
    - Primary colour **#D77757** (ember-500, the site token), secondary **#0D0B0A** (obsidian).
    - The Meetings page uses these for its buttons and selected slots.
    - On the website, the scheduler sits inside the branded `/book` page, so the surrounding experience matches the form.

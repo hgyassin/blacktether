@@ -5,7 +5,7 @@
  *   npm run brand
  *
  * Writes:
- *   public/favicon.svg, public/apple-touch-icon.png         the W on an ink tile
+ *   public/favicon.svg, public/apple-touch-icon.png         the W in ink on a paper tile (the nav's colour)
  *   docs/brand/logo-w.svg, logo-w-paper.svg, logo-w-tile.svg, logo-w-1024.png, avatar-512.png
  *   docs/brand/mascot.svg, mascot-1024.png                   the Wayfarer, from the `mascot` sprite in voxel.tsx
  *   docs/brand/ad-square-1080x1080.png, ad-landscape-1200x628.png, ad-story-1080x1920.png
@@ -14,7 +14,7 @@
  * be resolvable (pre-installed in Claude cloud sessions; locally: `npm i --no-save playwright && npx playwright
  * install chromium`). Without it the script writes the SVGs and says which PNGs it skipped.
  *
- * Change the logo here (W_* constants), the mascot in src/components/drawings/voxel.tsx (sprite + materials),
+ * Change the logo here (W_SHAPES), the mascot in src/components/drawings/voxel.tsx (sprite + materials),
  * and the ad copy below (it mirrors src/content/copy.ts: keep them identical).
  */
 const fs = require('fs');
@@ -29,75 +29,28 @@ const C = { ink: '#0d0b0a', ink3: '#2e241c', paper: '#fbf6f1', muted: '#cbb29c',
 
 /* ---------------------------------------------------------------- the W logo */
 
-// The W is a centreline with sharp mitred joints, cut flat at the top and split into four faceted strokes
-// (alternate strokes take the second tone). A pennant flies from the right arm: the wayfarer's flag.
-const W_LINE = [
-  [10, 22],
-  [29, 82],
-  [48, 44],
-  [67, 82],
-  [86, 22],
+// The W, flat and sharp-edged, one colour: two slanted strokes whose feet are cut back at the mirror angle
+// (together they read as the W's four strokes), and a notched pennant at the top right. Coordinates are
+// in a 144×95 box; every edge is straight.
+const W_SHAPES = [
+  [[0, 0], [26, 0], [58, 65.5], [43.5, 94.5]],
+  [[53, 0], [79.5, 0], [111.5, 65.5], [96.5, 94.5]],
+  [[102, 0], [144, 0], [124.5, 40], [121, 15]],
 ];
-const W_STROKE = 14;
-const W_TOP = 22;
+const BOX = { x: 0, y: 0, w: 144, h: 94.5 };
 
-function wFacets() {
-  const norm = (v) => {
-    const l = Math.hypot(v[0], v[1]);
-    return [v[0] / l, v[1] / l];
-  };
-  const segs = W_LINE.slice(0, -1).map((a, i) => {
-    const b = W_LINE[i + 1];
-    const d = norm([b[0] - a[0], b[1] - a[1]]);
-    const h = W_STROKE / 2;
-    return { d, L: [a[0] - d[1] * h, a[1] + d[0] * h], R: [a[0] + d[1] * h, a[1] - d[0] * h] };
-  });
-  const cross = (p, d, q, e) => {
-    const t = ((q[0] - p[0]) * e[1] - (q[1] - p[1]) * e[0]) / (d[0] * e[1] - d[1] * e[0]);
-    return [p[0] + d[0] * t, p[1] + d[1] * t];
-  };
-  const atTop = (p, d) => [p[0] + d[0] * ((W_TOP - p[1]) / d[1]), W_TOP];
-  return segs.map((s, i) => {
-    const prev = segs[i - 1];
-    const next = segs[i + 1];
-    const L0 = prev ? cross(prev.L, prev.d, s.L, s.d) : atTop(s.L, s.d);
-    const R0 = prev ? cross(prev.R, prev.d, s.R, s.d) : atTop(s.R, s.d);
-    const L1 = next ? cross(s.L, s.d, next.L, next.d) : atTop(s.L, s.d);
-    const R1 = next ? cross(s.R, s.d, next.R, next.d) : atTop(s.R, s.d);
-    return [L0, L1, R1, R0];
-  });
-}
+/** the W's shapes in one colour */
+const wShapes = (fill) => W_SHAPES.map((p) => `<polygon points="${pts(p)}" fill="${fill}"/>`).join('');
 
-const FACETS = wFacets();
-const armTop = Math.max(...FACETS[3].map((p) => (p[1] === W_TOP ? p[0] : -Infinity)));
-const PENNANT = [
-  [armTop, W_TOP],
-  [armTop, W_TOP - 20],
-  [armTop + 17.7, W_TOP - 10],
-];
-const allPts = [...FACETS.flat(), ...PENNANT];
-const BOX = {
-  x: Math.min(...allPts.map((p) => p[0])),
-  y: Math.min(...allPts.map((p) => p[1])),
-  x2: Math.max(...allPts.map((p) => p[0])),
-  y2: Math.max(...allPts.map((p) => p[1])),
-};
-BOX.w = BOX.x2 - BOX.x;
-BOX.h = BOX.y2 - BOX.y;
+const logo = (fill, pad = 4) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${BOX.w + pad * 2} ${BOX.h + pad * 2}">${wShapes(fill)}</svg>\n`;
 
-/** the W's shapes; tones: [stroke, alternate stroke, pennant] */
-const wShapes = ([a, b, p]) =>
-  FACETS.map((f, i) => `<polygon points="${pts(f)}" fill="${i % 2 ? b : a}"/>`).join('') + `<polygon points="${pts(PENNANT)}" fill="${p}"/>`;
-
-const logo = (tones, pad = 4) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${fx(BOX.x - pad)} ${fx(BOX.y - pad)} ${fx(BOX.w + pad * 2)} ${fx(BOX.h + pad * 2)}">${wShapes(tones)}</svg>\n`;
-
-/** the W centred on a rounded ink tile of n×n */
-const tile = (n, fill = 0.66) => {
+/** the W centred on a square tile of n×n in the nav's paper colour (sharp corners, like the mark) */
+const tile = (n, fill = 0.62) => {
   const k = (n * fill) / Math.max(BOX.w, BOX.h);
-  const ox = (n - BOX.w * k) / 2 - BOX.x * k;
-  const oy = (n - BOX.h * k) / 2 - BOX.y * k;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}"><rect width="${n}" height="${n}" rx="${fx(n * 0.22)}" fill="${C.ink}"/><g transform="translate(${fx(ox)} ${fx(oy)}) scale(${k.toFixed(4)})">${wShapes([C.paper, C.muted, C.ember])}</g></svg>\n`;
+  const ox = (n - BOX.w * k) / 2;
+  const oy = (n - BOX.h * k) / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}"><rect width="${n}" height="${n}" fill="${C.paper}"/><g transform="translate(${fx(ox)} ${fx(oy)}) scale(${k.toFixed(4)})">${wShapes(C.ink)}</g></svg>\n`;
 };
 
 /* ---------------------------------------------------------------- the mascot (from voxel.tsx) */
@@ -142,8 +95,8 @@ const write = (p, s) => {
 };
 fs.mkdirSync(out('docs/brand'), { recursive: true });
 write('public/favicon.svg', tile(64));
-write('docs/brand/logo-w.svg', logo([C.ink, C.ink3, C.ember]));
-write('docs/brand/logo-w-paper.svg', logo([C.paper, C.muted, C.ember]));
+write('docs/brand/logo-w.svg', logo(C.ink));
+write('docs/brand/logo-w-paper.svg', logo(C.paper));
 write('docs/brand/logo-w-tile.svg', tile(512));
 write('docs/brand/mascot.svg', mascot.svg);
 
@@ -171,6 +124,8 @@ const font = (f) => 'data:font/woff2;base64,' + fs.readFileSync(out('node_module
 const fonts = `@font-face{font-family:Inter;src:url(${font('@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2')});font-weight:100 900}
 @font-face{font-family:Mono;src:url(${font('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2')});font-weight:100 900}
 @font-face{font-family:Play;src:url(${font('@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2')});font-weight:700}`;
+// every button is obsidian; on ink a paper hairline keeps it visible (as on the site)
+const hairline = 'inset 0 0 0 2px rgba(251,246,241,.25)';
 const aurora = 'linear-gradient(100deg,#d77757 0%,#f2b394 30%,#fbeee6 55%,#d6aad6 80%,#e8826e 100%)';
 // the obsidian mascot needs light behind it on ink: a soft aurora glow
 const glow = (size) =>
@@ -178,7 +133,7 @@ const glow = (size) =>
 const mascotAt = (width, withGlow) =>
   `<div style="position:relative;width:${width}px">${withGlow ? glow(width * 1.7) : ''}<div style="position:relative">${mascot.svg}</div></div>`;
 const brandRow = (size, dark) =>
-  `<div style="display:flex;align-items:center;gap:${size * 0.4}px"><div style="width:${size * 1.15}px">${logo(dark ? [C.paper, C.muted, C.ember] : [C.ink, C.ink3, C.ember], 0)}</div><span class="word" style="font-size:${size}px;color:${dark ? C.paper : C.ink}">${COPY.wordmark}</span></div>`;
+  `<div style="display:flex;align-items:center;gap:${size * 0.4}px"><div style="width:${size * 1.15}px">${logo(dark ? C.paper : C.ink, 0)}</div><span class="word" style="font-size:${size}px;color:${dark ? C.paper : C.ink}">${COPY.wordmark}</span></div>`;
 const field = (h, opacity = 1) => `<canvas class="f" style="height:${h}px;opacity:${opacity}"></canvas>`;
 const fieldScript = `<script>for(const c of document.querySelectorAll('canvas.f')){const r=c.getBoundingClientRect();c.width=r.width*2;c.height=r.height*2;const x=c.getContext('2d');x.scale(2,2);
 const s=12;for(let j=0;j<r.height/s+1;j++)for(let i=0;i<r.width/s+1;i++){const X=i*s+(j%2?s/2:0),Y=j*s,nx=X/r.width,ny=Y/r.height;
@@ -215,7 +170,7 @@ const ads = {
     ${brandRow(36, true)}
     <h1 style="margin-top:46px;font-size:74px;line-height:.98;letter-spacing:-.045em;font-weight:600;max-width:640px">${COPY.tagline}</h1>
     <p class="eye" style="margin-top:24px;font-size:17px;color:${C.muted}">${COPY.slogan}</p>
-    <div class="cta" style="margin-top:40px;background:${aurora};color:${C.ink};font-size:23px;padding:16px 16px 16px 30px">${COPY.cta} ${arrow(40, C.ink, C.paper)}</div>
+    <div class="cta" style="margin-top:40px;background:${C.ink};color:${C.paper};box-shadow:${hairline};font-size:23px;padding:16px 16px 16px 30px">${COPY.cta} ${arrow(40, null, C.ink)}</div>
     <div style="position:absolute;right:110px;top:84px">${mascotAt(290, true)}</div>
     ${field(150, 0.75)}</div>`,
   ],
@@ -227,7 +182,7 @@ const ads = {
     <div style="margin:130px auto 0;width:470px">${mascotAt(470, true)}</div>
     <h1 style="margin-top:110px;font-size:104px;line-height:.96;letter-spacing:-.045em;font-weight:600">AI Red Team,<br>for AI Startups.</h1>
     <p class="eye" style="margin-top:36px;font-size:24px;color:${C.muted}">${COPY.tagline}</p>
-    <div class="cta" style="margin-top:64px;background:${aurora};color:${C.ink};font-size:34px;padding:26px 26px 26px 46px">${COPY.cta} ${arrow(58, C.ink, C.paper)}</div>
+    <div class="cta" style="margin-top:64px;background:${C.ink};color:${C.paper};box-shadow:${hairline};font-size:34px;padding:26px 26px 26px 46px">${COPY.cta} ${arrow(58, null, C.ink)}</div>
     ${field(360, 0.8)}</div>`,
   ],
 };

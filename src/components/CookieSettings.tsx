@@ -90,7 +90,7 @@ export function CookieSettingsButton({ className = '' }: { className?: string })
           <button type="button" onClick={() => decide(true)} className="rounded-full bg-ink px-5 py-2.5 text-[14px] font-semibold text-paper transition-colors hover:bg-ink-3">
             Allow analytics
           </button>
-          <button type="button" onClick={() => decide(false)} className="rounded-full border border-ink/25 px-5 py-2.5 text-[14px] font-semibold text-ink transition-colors hover:bg-paper-2">
+          <button type="button" onClick={() => decide(false)} className="rounded-full bg-ink px-5 py-2.5 text-[14px] font-semibold text-paper transition-colors hover:bg-ink-3">
             Decline
           </button>
           <button type="button" onClick={() => setOpen(false)} className="ml-auto px-2 text-[13px] text-ink-muted transition-colors hover:text-ink">

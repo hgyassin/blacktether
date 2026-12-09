@@ -56,8 +56,8 @@ interface Layout {
   nodes: Record<NodeId, Pt>;
   wire: (id: NodeId) => string;
   probe: (id: NodeId) => string;
-  /** scenes b–d: where the SW×SH scene sits, and its scale */
-  scene: { x: number; y: number; k: number };
+  /** scenes b–d: their scale (they are centred in the stage); `clear` may overflow the stage a little */
+  sceneK: { framed: number; clear: number };
 }
 
 const c = (a: Pt, c1: Pt, c2: Pt, b: Pt) => `M${a[0]} ${a[1]} C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${b[0]} ${b[1]}`;
@@ -87,8 +87,7 @@ function makeWide(): Layout {
     const yy = up ? 18 : 542;
     return c([adversary[0], adversary[1] + (up ? -50 : 50)], [adversary[0], yy], [t[0], yy], [t[0], t[1] + (up ? -30 : 30)]);
   };
-  const k = 1.3;
-  return { w: 960, h: 560, wide: true, nodeW, agentW, center, adversary, nodes, wire, probe, scene: { x: (960 - SW * k) / 2, y: (560 - SH * k) / 2, k } };
+  return { w: 960, h: 560, wide: true, nodeW, agentW, center, adversary, nodes, wire, probe, sceneK: { framed: 560 / SH, clear: 1.56 } };
 }
 
 function makeTall(): Layout {
@@ -111,8 +110,7 @@ function makeTall(): Layout {
     const xx = right ? 352 : 8;
     return c([adversary[0] + (right ? 70 : -70), adversary[1]], [xx, adversary[1]], [xx, t[1]], [t[0] + (right ? nodeW / 2 : -nodeW / 2), t[1]]);
   };
-  const k = 360 / SW;
-  return { w: 360, h: 520, wide: false, nodeW, agentW: 220, center, adversary, tagAt: [180, 94], nodes, wire, probe, scene: { x: 0, y: (520 - SH * k) / 2, k } };
+  return { w: 360, h: 520, wide: false, nodeW, agentW: 220, center, adversary, tagAt: [180, 94], nodes, wire, probe, sceneK: { framed: 360 / SW, clear: 360 / SW } };
 }
 
 const WIDE = makeWide();
@@ -167,9 +165,10 @@ export function HeroWorkflow({ className = '', look = 'clear' }: { className?: s
 
   const step = (i: 1 | 2 | 3) => {
     const Scene = [PiiScene, GraphScene, ReportScene][i - 1];
+    const sk = look === 'clear' ? L.sceneK.clear : L.sceneK.framed;
     return (
       <div key={i} className={`${s.scene} ${scene === i ? s.sceneOn : s.sceneOff}`}>
-        <div className={s.sceneStage} style={{ left: L.scene.x, top: L.scene.y, width: SW, height: SH, transform: `scale(${L.scene.k})` }}>
+        <div className={s.sceneStage} style={{ left: (L.w - SW * sk) / 2, top: (L.h - SH * sk) / 2, width: SW, height: SH, transform: `scale(${sk})` }}>
           <Scene t={local(i)} />
         </div>
       </div>

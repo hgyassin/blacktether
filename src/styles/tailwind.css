@@ -133,6 +133,9 @@
     opacity: 1;
     transform: none;
   }
+  [data-reveal='fade'] {
+    transform: none;
+  }
   /* Pulsing dot cluster (<PulseDots>): rings breathe outward one after another */
   .wf-pulse circle {
     transform-box: fill-box;
@@ -169,19 +172,6 @@
   }
   .wf-cta:hover .wf-cta-chip {
     transform: translateX(3px) rotate(-8deg);
-  }
-  .wf-cta-aurora {
-    background-image: var(--grad-aurora);
-    background-size: 160% 100%;
-    background-position: 0% 50%;
-    transition: background-position 0.8s var(--ease-out-expo);
-  }
-  .wf-cta-aurora:hover {
-    background-position: 100% 50%;
-  }
-  .wf-cta-aurora .wf-cta-chip {
-    background: var(--color-ink);
-    color: var(--color-paper);
   }
 
   /* Word-by-word headline entrance (<Words>) */

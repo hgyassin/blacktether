@@ -20,8 +20,9 @@ import s from './Sections.module.scss';
 const h2 = 'text-[clamp(34px,4.6vw,68px)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance';
 const sub = 'mt-5 max-w-[46ch] text-[clamp(18px,1.55vw,22px)] leading-[1.45] font-medium text-pretty';
 
-export function CtaButton({ tone = 'ink', label = HERO.cta, className = '' }: { tone?: 'ink' | 'paper'; label?: string; className?: string }) {
-  const toneCls = tone === 'ink' ? 'bg-ink text-paper hover:bg-ink-3' : 'wf-cta-aurora text-ink';
+/** Every button is obsidian. On ink sections (`onInk`) a paper hairline keeps the pill visible. */
+export function CtaButton({ onInk = false, label = HERO.cta, className = '' }: { onInk?: boolean; label?: string; className?: string }) {
+  const toneCls = onInk ? 'bg-ink text-paper ring-1 ring-paper/25 ring-inset hover:bg-ink-2' : 'bg-ink text-paper hover:bg-ink-3';
   return (
     <a
       href={WAITLIST_PATH}
@@ -87,7 +88,7 @@ export function Hero() {
             </ul>
           </Reveal>
         </div>
-        <Reveal delay={300} className="mx-auto mt-[clamp(48px,8vh,96px)] w-full max-w-[1120px] mobile-land:max-w-[calc((100svh-var(--nav-h)-64px)*1.71)]">
+        <Reveal delay={300} className="mx-auto mt-[clamp(48px,8vh,96px)] w-full max-w-[min(88vw,calc((100svh-var(--nav-h)-24px)*1.71))]">
           <HeroWorkflow look={canvasLook} />
         </Reveal>
       </div>
@@ -102,21 +103,39 @@ export function Hero() {
 function ThreatPills() {
   const [open, setOpen] = useState(0);
   const heads = useRef<(HTMLButtonElement | null)[]>([]);
+  // Exclusive pills: a drawer closing above the tapped pill would pull it up under the finger, so while the
+  // drawers animate we hold the tapped pill still. The target scroll is absolute (start scroll + the pill's
+  // layout shift), never incremental: iOS applies programmatic scrolls asynchronously, and
+  // incremental scrollBy calls stacked up there into big jumps. Any touch or wheel hands control back.
   const toggle = (i: number) => {
     const el = heads.current[i];
-    const y0 = el?.getBoundingClientRect().top ?? 0;
     setOpen((prev) => (prev === i ? -1 : i));
     if (!el || prefersReducedMotion()) return;
-    const until = performance.now() + 650;
+    // measured against the list, so the list's own entrance transform (Reveal) never counts as a shift
+    const list = el.closest('ul')!;
+    const offsetInList = () => el.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    const top0 = offsetInList();
+    const scroll0 = scrollY;
+    const until = performance.now() + 700;
+    let stopped = false;
+    const stop = () => {
+      stopped = true;
+      removeEventListener('touchstart', stop);
+      removeEventListener('wheel', stop);
+    };
+    addEventListener('touchstart', stop, { passive: true });
+    addEventListener('wheel', stop, { passive: true });
     const hold = () => {
-      const dy = el.getBoundingClientRect().top - y0;
-      if (Math.abs(dy) > 0.5) scrollBy(0, dy);
+      if (stopped) return;
+      const target = scroll0 + (offsetInList() - top0);
+      if (Math.abs(scrollY - target) > 0.5) scrollTo({ top: target, behavior: 'instant' });
       if (performance.now() < until) requestAnimationFrame(hold);
+      else stop();
     };
     requestAnimationFrame(hold);
   };
   return (
-    <ul className="relative z-10 flex flex-col gap-3">
+    <ul className="relative z-10 flex flex-col gap-3 [overflow-anchor:none]">
       {ORBIT_CARDS.map((c, i) => {
         const isOpen = open === i;
         const id = `threat-${c.id}`;
@@ -160,7 +179,7 @@ export function Agitation() {
         </div>
         <div className="relative col-span-12 desktop:col-span-6 mobile-land:col-span-6">
           <DotField variant="orb" className="absolute top-1/2 left-1/2 aspect-square w-[min(100%,600px)] -translate-x-1/2 -translate-y-1/2 tablet:w-[min(92%,600px)] mobile:w-[130%] mobile-land:w-[120%]" />
-          <Reveal delay={200}>
+          <Reveal delay={200} fade>
             <ThreatPills />
           </Reveal>
         </div>
@@ -296,7 +315,7 @@ export function Climax() {
             </Reveal>
           ))}
           <Reveal delay={400} className="mt-10">
-            <CtaButton tone="paper" label={NAV.cta} />
+            <CtaButton onInk label={NAV.cta} />
           </Reveal>
         </div>
       </div>
