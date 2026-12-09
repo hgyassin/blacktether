@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { HERO_FILM as F, HERO_WORKFLOW as W, ORBIT_CARDS } from '../../content/copy';
+import { HERO_WORKFLOW as W, ORBIT_CARDS } from '../../content/copy';
 import { GraphScene, PiiScene, ReportScene, SH, SW } from './Scenes';
 import { Voxel, type VoxelName } from './voxel';
 import { useLoop } from './useLoop';
@@ -15,8 +15,10 @@ import s from './HeroWorkflow.module.scss';
  *   c 18.4s  OSINT assets and their relations form a knowledge graph with a 4-hop attack path
  *   d 25.8s  the verified attack-chain report → loop at 31.6s
  *
- * Three looks: dark (default), light, and clear (no window: straight on the paper). Decorative
- * (aria-hidden): the hero copy carries the message. Reduced motion shows the workflow's final frame.
+ * The script is written in "film time" above; SPEED plays it faster (1.25 → the loop takes ~25s).
+ * Three looks: clear (default: no window, straight on the paper), dark and light (?canvas=dark|light).
+ * No step tabs or captions: the scenes speak for themselves. Decorative (aria-hidden): the hero copy
+ * carries the message. Reduced motion shows the workflow's final frame.
  */
 
 export type CanvasLook = 'dark' | 'light' | 'clear';
@@ -25,6 +27,8 @@ type NodeId = 'model' | 'memory' | 'mcp' | 'sandbox' | 'api' | 'ghost';
 type Pt = [number, number];
 type VState = 'idle' | 'probing' | 'found' | 'verified';
 
+/** playback speed: every time below is film time, played SPEED× faster (CSS durations are tuned to match) */
+const SPEED = 1.25;
 const SCENES = [0, 12800, 18400, 25800];
 const CYCLE = 31600;
 const VECTORS: { node: NodeId; at: number; card: string }[] = [
@@ -52,8 +56,7 @@ interface Layout {
   nodes: Record<NodeId, Pt>;
   wire: (id: NodeId) => string;
   probe: (id: NodeId) => string;
-  /** scenes b–d: caption box and scene placement */
-  caption: { x: number; y: number; w: number };
+  /** scenes b–d: where the SW×SH scene sits, and its scale */
   scene: { x: number; y: number; k: number };
 }
 
@@ -84,8 +87,8 @@ function makeWide(): Layout {
     const yy = up ? 18 : 542;
     return c([adversary[0], adversary[1] + (up ? -50 : 50)], [adversary[0], yy], [t[0], yy], [t[0], t[1] + (up ? -30 : 30)]);
   };
-  const k = 1.28;
-  return { w: 960, h: 560, wide: true, nodeW, agentW, center, adversary, nodes, wire, probe, caption: { x: 52, y: 280, w: 290 }, scene: { x: 380, y: 280 - (SH * k) / 2, k } };
+  const k = 1.3;
+  return { w: 960, h: 560, wide: true, nodeW, agentW, center, adversary, nodes, wire, probe, scene: { x: (960 - SW * k) / 2, y: (560 - SH * k) / 2, k } };
 }
 
 function makeTall(): Layout {
@@ -109,7 +112,7 @@ function makeTall(): Layout {
     return c([adversary[0] + (right ? 70 : -70), adversary[1]], [xx, adversary[1]], [xx, t[1]], [t[0] + (right ? nodeW / 2 : -nodeW / 2), t[1]]);
   };
   const k = 360 / SW;
-  return { w: 360, h: 520, wide: false, nodeW, agentW: 220, center, adversary, tagAt: [180, 94], nodes, wire, probe, caption: { x: 20, y: 24, w: 320 }, scene: { x: 0, y: 150, k } };
+  return { w: 360, h: 520, wide: false, nodeW, agentW: 220, center, adversary, tagAt: [180, 94], nodes, wire, probe, scene: { x: 0, y: (520 - SH * k) / 2, k } };
 }
 
 const WIDE = makeWide();
@@ -133,9 +136,10 @@ function workflow(t: number) {
 
 const LOOK: Record<CanvasLook, string> = { dark: '', light: s.light, clear: s.clear };
 
-export function HeroWorkflow({ className = '', look = 'dark' }: { className?: string; look?: CanvasLook }) {
+export function HeroWorkflow({ className = '', look = 'clear' }: { className?: string; look?: CanvasLook }) {
   const box = useRef<HTMLDivElement | null>(null);
-  const [t, cycleNo] = useLoop(box, CYCLE, SCENES[1] - 300);
+  const [raw, cycleNo] = useLoop(box, CYCLE / SPEED, (SCENES[1] - 300) / SPEED);
+  const t = raw * SPEED;
   const [width, setWidth] = useState(0);
 
   useEffect(() => {
@@ -162,19 +166,9 @@ export function HeroWorkflow({ className = '', look = 'dark' }: { className?: st
   const finding = VECTORS.find((x) => f.v[x.node] === 'found');
 
   const step = (i: 1 | 2 | 3) => {
-    const key = (['b', 'c', 'd'] as const)[i - 1];
-    const cap = F.captions[key];
     const Scene = [PiiScene, GraphScene, ReportScene][i - 1];
     return (
-      <div key={key} className={`${s.scene} ${scene === i ? s.sceneOn : s.sceneOff}`}>
-        <div className={s.caption} style={{ left: L.caption.x, top: L.caption.y, width: L.caption.w }}>
-          <span className={s.capKey}>
-            <b>{key}</b>
-            {F.steps[i].label}
-          </span>
-          <strong>{cap.title}</strong>
-          <p>{cap.line}</p>
-        </div>
+      <div key={i} className={`${s.scene} ${scene === i ? s.sceneOn : s.sceneOff}`}>
         <div className={s.sceneStage} style={{ left: L.scene.x, top: L.scene.y, width: SW, height: SH, transform: `scale(${L.scene.k})` }}>
           <Scene t={local(i)} />
         </div>
@@ -184,22 +178,16 @@ export function HeroWorkflow({ className = '', look = 'dark' }: { className?: st
 
   return (
     <div className={`${s.window} ${LOOK[look]} ${L.wide ? '' : s.tall} ${className}`} aria-hidden="true">
-      <div className={s.bar}>
-        <span className={s.lights}>
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className={s.title}>{W.window}</span>
-        <span className={s.tabs}>
-          {F.steps.map((x, i) => (
-            <span key={x.key} className={`${s.tab} ${i === scene ? s.tabOn : ''} ${i < scene ? s.tabDone : ''}`}>
-              <b>{x.key}</b>
-              <span>{x.label}</span>
-            </span>
-          ))}
-        </span>
-      </div>
+      {look !== 'clear' && (
+        <div className={s.bar}>
+          <span className={s.lights}>
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className={s.title}>{W.window}</span>
+        </div>
+      )}
 
       <div ref={box} className={s.canvas} style={{ height: L.h * k }}>
         <div className={s.stage} style={{ width: L.w, height: L.h, transform: `scale(${k})` }}>

@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { BRAND, FOOTER, NAV } from '../content/copy';
 import { CookieSettingsButton } from './CookieSettings';
 import { DotField } from './DotField';
-import { Voxel } from './drawings/voxel';
 
 /** Wordmark + slogan on the left; legal links, our mission and the legal line on the right. */
 export function Footer({ tone = 'paper', className = '' }: { tone?: 'paper' | 'ink'; className?: string }) {
@@ -12,14 +11,11 @@ export function Footer({ tone = 'paper', className = '' }: { tone?: 'paper' | 'i
   const link = ink ? 'text-paper-muted hover:text-paper' : 'text-ink-muted hover:text-ink';
   return (
     <footer className={`flex flex-col gap-6 text-[13px] sm:flex-row sm:items-start sm:justify-between ${className}`}>
-      <div className="flex items-end gap-4">
-        <Voxel name="mascot" size={64} className="wf-mascot" />
-        <div>
-          <a href="/" className={`font-display text-[22px] font-bold no-underline ${word}`}>
-            {NAV.wordmark}
-          </a>
-          <p className={`mt-1 font-mono text-[11.5px] tracking-[0.02em] ${muted}`}>{BRAND.slogan}</p>
-        </div>
+      <div>
+        <a href="/" className={`font-display text-[22px] font-bold no-underline ${word}`}>
+          {NAV.wordmark}
+        </a>
+        <p className={`mt-1 font-mono text-[11.5px] tracking-[0.02em] ${muted}`}>{BRAND.slogan}</p>
       </div>
       <div className={`flex max-w-[34rem] flex-col gap-2 ${muted}`}>
         <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -46,7 +42,7 @@ export function Footer({ tone = 'paper', className = '' }: { tone?: 'paper' | 'i
 export function SiteFooter({ children, id, tall = false }: { children?: ReactNode; id?: string; tall?: boolean }) {
   return (
     <section id={id} className="relative overflow-x-clip bg-ink text-paper">
-      <DotField variant="seam-down" className={`absolute inset-x-0 bottom-full w-full ${tall ? 'h-[220px] mobile:h-[140px]' : 'h-[120px] mobile:h-[80px]'}`} />
+      <DotField variant="seam-down" className={`absolute inset-x-0 bottom-[calc(100%-2px)] w-full ${tall ? 'h-[220px] mobile:h-[140px]' : 'h-[120px] mobile:h-[80px]'}`} />
       {children ?? <div className="h-[clamp(64px,10vh,120px)]" />}
       <div className="px-(--gutter)">
         <Footer tone="ink" className="relative" />

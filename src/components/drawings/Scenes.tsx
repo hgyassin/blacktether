@@ -167,10 +167,6 @@ export function GraphScene({ t }: { t: number }) {
         {G.jewel}
       </span>
 
-      <div className={s.head} style={pos(16, 14)}>
-        <b>{G.title}</b>
-        <small className={t > 2900 ? s.in : s.out}>{G.stats.join(' · ')}</small>
-      </div>
       <span className={`${s.chip} ${s.chipHot} ${hop(path.length) ? s.in : s.out}`} style={pos(14, 372)}>
         {G.pathLabel}
       </span>

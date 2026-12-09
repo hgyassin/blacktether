@@ -195,8 +195,8 @@ Steps:
    - They also receive the Google Calendar invitation, because they are added as an attendee.
    - Optional: turn on a reminder email 1 hour before.
 6. **Branding**. Settings → **Account Defaults → Branding**:
-   - Logo: `public/favicon.svg` or a dark Wayfarers wordmark.
-   - Primary colour **#D97736** (ember), secondary **#0D0B0A** (obsidian).
+   - Logo: `docs/brand/logo-w-1024.png` (the W logo on ink; regenerate with `npm run brand`).
+   - Primary colour **#D77757** (ember-500, the site token), secondary **#0D0B0A** (obsidian).
    - The Meetings page uses these for its buttons and selected slots.
    - On the website, the scheduler sits inside the branded `/book` page, so the surrounding experience matches the form.
 7. **Save**, then copy the page link and put it in `src/config.ts` (§11).

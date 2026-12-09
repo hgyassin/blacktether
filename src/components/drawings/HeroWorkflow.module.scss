@@ -19,95 +19,16 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.tabs {
-  display: inline-flex;
-  gap: 4px;
-  flex: none;
-}
-.tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 9px 4px 5px;
-  border-radius: 999px;
-  color: $text-lo;
-  font-size: 11px;
-  transition:
-    color 0.3s ease,
-    background 0.3s ease;
-  b {
-    display: grid;
-    place-items: center;
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    border: 1px solid $hair;
-    font-weight: 500;
-    font-size: 10px;
-    transition: border-color 0.3s ease;
-  }
-  span {
-    white-space: nowrap;
-  }
-}
-.tabDone b {
-  border-color: rgba($rgb-ember-500, 0.5);
-  color: $accent;
-}
-.tabOn {
-  color: $ink;
-  background: $aurora;
-  b {
-    border-color: rgba(13, 11, 10, 0.3);
-    color: $ink;
-  }
-}
-
-// phones: the title gives way to the tabs, and only the active tab keeps its label
-.tall {
-  .title {
-    display: none;
-  }
-  .tabs {
-    margin-left: auto;
-  }
-  .tab:not(.tabOn) span {
-    display: none;
-  }
-  .tab:not(.tabOn) {
-    padding-right: 5px;
-  }
-}
-
 // light: the same window on white
 .light {
   @include theme-light;
   box-shadow: 0 1px 0 rgba(13, 11, 10, 0.03), 0 24px 60px -28px rgba(80, 40, 20, 0.18);
 }
-// clear: no window at all; the scene sits on the paper, the step tabs float centred above it
+// clear (default): no window at all; the film sits straight on the paper
 .clear {
   @include theme-clear;
   overflow: visible;
   border-radius: 0;
-  .bar {
-    justify-content: center;
-    border-bottom: 0;
-    padding-top: 0;
-  }
-  .lights,
-  .title {
-    display: none;
-  }
-  .tabs {
-    margin: 0;
-    padding: 4px;
-    border-radius: 999px;
-    border: 1px solid $hair;
-    background: #fffdfa;
-  }
-  .tab:not(.tabOn) span {
-    display: inline;
-  }
 }
 
 .canvas {
@@ -152,59 +73,6 @@
   position: absolute;
   transform-origin: 0 0;
 }
-.caption {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  translate: 0 -50%;
-  strong {
-    font-size: 30px;
-    line-height: 1.08;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    color: $text-hi;
-  }
-  p {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.5;
-    color: $text-lo;
-  }
-}
-.capKey {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 7px;
-  padding: 4px 11px 4px 4px;
-  border-radius: 999px;
-  background: $aurora;
-  color: $ink;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  b {
-    display: grid;
-    place-items: center;
-    width: 19px;
-    height: 19px;
-    border-radius: 50%;
-    border: 1px solid rgba(13, 11, 10, 0.3);
-    font-weight: 600;
-  }
-}
-.tall .caption {
-  translate: none;
-  gap: 6px;
-  strong {
-    font-size: 21px;
-  }
-  p {
-    font-size: 13px;
-  }
-}
-
 .wires {
   position: absolute;
   inset: 0;
@@ -245,7 +113,7 @@
   stroke: var(--cv-pulse);
   stroke-width: 2;
   offset-rotate: 0deg;
-  animation: wf-travel 1.4s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+  animation: wf-travel 0.95s cubic-bezier(0.5, 0, 0.3, 1) forwards;
 }
 
 .wireLabel {

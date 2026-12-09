@@ -133,19 +133,6 @@
     opacity: 1;
     transform: none;
   }
-  /* The Wayfarer mascot idles with a small bob */
-  .wf-mascot {
-    animation: wf-mascot 2.8s ease-in-out infinite;
-  }
-  @keyframes wf-mascot {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-4px);
-    }
-  }
   /* Pulsing dot cluster (<PulseDots>): rings breathe outward one after another */
   .wf-pulse circle {
     transform-box: fill-box;
@@ -213,9 +200,6 @@
     transform: none;
   }
   @media (prefers-reduced-motion: reduce) {
-    .wf-mascot {
-      animation: none;
-    }
     .wf-pulse circle {
       animation: none;
       transform: none;

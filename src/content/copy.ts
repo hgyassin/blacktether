@@ -109,21 +109,11 @@ export const VALUE_CARDS: ValueCard[] = [
 ];
 
 /**
- * The hero film: one loop from problem to solution. a) the workflow is probed and the four ways in are found,
- * then b) PII is masked in memory, c) OSINT assets and relations form a knowledge graph, d) verified report.
+ * The hero film's labels: one loop from problem to solution. a) the workflow is probed and the four ways in
+ * are found (HERO_WORKFLOW), then b) PII is masked in memory, c) OSINT assets and relations form a knowledge
+ * graph, d) verified report. No captions: the scenes carry only these in-drawing labels.
  */
 export const HERO_FILM = {
-  steps: [
-    { key: 'a', label: 'Probe' },
-    { key: 'b', label: 'Mask PII' },
-    { key: 'c', label: 'Map' },
-    { key: 'd', label: 'Report' },
-  ],
-  captions: {
-    b: { title: 'Mask PII in Real-Time', line: 'Every payload is redacted in memory at runtime. Nothing is stored.' },
-    c: { title: 'Map every way in', line: 'OSINT assets and their relations form a live knowledge graph.' },
-    d: { title: 'Prove it, then pay', line: 'Only verified, reproducible attack chains reach your report.' },
-  },
   pii: {
     title: 'Tool response · in memory',
     lines: [
@@ -138,7 +128,6 @@ export const HERO_FILM = {
   },
   graph: {
     center: 'acme.ai',
-    title: 'OSINT knowledge graph',
     categories: [
       { name: 'Domains', assets: ['app.acme.ai', 'api.acme.ai', 'staging', 'docs', 'status'] },
       { name: 'APIs', assets: ['/v1/chat', '/v1/infer', '/v1/files', '/graphql', '/webhooks'] },
@@ -158,7 +147,6 @@ export const HERO_FILM = {
     ] as [number, number][],
     jewel: 'Customer data',
     pathLabel: 'Attack path · 4 hops',
-    stats: ['40 assets', '57 relations'],
   },
   report: {
     title: 'Attack chain WF-0142',

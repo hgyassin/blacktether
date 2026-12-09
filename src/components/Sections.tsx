@@ -37,16 +37,16 @@ export function CtaButton({ tone = 'ink', label = HERO.cta, className = '' }: { 
 
 function Seam({ to }: { to: 'ink' | 'paper' }) {
   return to === 'ink' ? (
-    <DotField variant="seam-down" className="absolute inset-x-0 bottom-full h-[120px] w-full mobile:h-[80px]" />
+    <DotField variant="seam-down" className="absolute inset-x-0 bottom-[calc(100%-2px)] h-[120px] w-full mobile:h-[80px]" />
   ) : (
-    <DotField variant="seam-up" className="absolute inset-x-0 top-full h-[120px] w-full mobile:h-[80px]" />
+    <DotField variant="seam-up" className="absolute inset-x-0 top-[calc(100%-2px)] h-[120px] w-full mobile:h-[80px]" />
   );
 }
 
-/** `?canvas=light` or `?canvas=clear` previews the hero film's other looks; dark is the default. */
+/** `?canvas=dark` or `?canvas=light` previews the hero film inside a window; clear (no window) is the default. */
 const canvasLook: CanvasLook = (() => {
   const q = typeof location === 'undefined' ? '' : new URLSearchParams(location.search).get('canvas');
-  return q === 'light' || q === 'clear' ? q : 'dark';
+  return q === 'dark' || q === 'light' ? q : 'clear';
 })();
 
 export function Hero() {
