@@ -3,7 +3,7 @@ import { BOOKING_PATH, HUBSPOT } from '../config';
 import { HERO } from '../content/copy';
 import { Arrow } from './Arrow';
 import { Voxel } from './drawings/voxel';
-import { CONSENT_TEXT, HubSpotError, domainOf, isFreeEmail, normalizeWebsite, submitHubSpotForm } from '../lib/hubspot';
+import { CONSENT_TEXT, HubSpotError, domainOf, isFreeEmail, normalizeWebsite, requestFollowUpEmail, submitHubSpotForm } from '../lib/hubspot';
 
 /**
  * 2-step progressive Founders Cohort waitlist + customer discovery
@@ -100,6 +100,7 @@ export function FoundersWaitlistForm() {
         ],
         { consent: true }
       );
+      requestFollowUpEmail(email);
       setStep(2);
     } catch (err) {
       setError(err instanceof HubSpotError ? err.message : 'Submission failed. Please check your work email.');

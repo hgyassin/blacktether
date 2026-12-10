@@ -1,5 +1,4 @@
-Rich-text version of follow-up-email.html, for HubSpot plans whose editor has no "Source code" option.
-Paste the text below into the simple follow-up email editor, then select the button line and use
+LEGACY, not used any more: the email is sent by api/send-followup.ts (copy in api/_lib/followup-template.ts).
 Insert link with the URL shown under it. Keep the {{ contact.email }} token exactly as written:
 it is HubSpot's personalisation token for the contact's email.
 
@@ -15,7 +14,7 @@ We are working side-by-side with a select group of AI-native founders and techni
 Because we onboard Founders Cohort design partners in small batches to guarantee zero-retention precision, I’d love to invite you to a sharp 15-minute founder-to-founder architecture call this week to review your stack priorities and lock in Founders Cohort results-based pricing.
 
 → Reserve Your 15-Min Discovery Call
-  link: https://wayfarers-preview.vercel.app/book?email={{ contact.email }}&utm_source=hubspot&utm_medium=email&utm_campaign=founders_waitlist&utm_content=book_call_button
+  link: https://blacktether.vercel.app/book?email={{ contact.email }}&utm_source=hubspot&utm_medium=email&utm_campaign=founders_waitlist&utm_content=book_call_button
 
 Mon–Fri · 15 minutes · Google Meet
 
@@ -24,4 +23,4 @@ Prefer async? Just hit reply with one sentence: What is the #1 security or compl
 Hesham Yassin — Founder, BlackTether Security Ltd.
 Agentic security for agentic AI · Protect agents, and everything they touch.
 
-You’re receiving this because you joined the BlackTether Security Ltd. Founders Waitlist. Privacy Policy: https://wayfarers-preview.vercel.app/privacy
+You’re receiving this because you joined the BlackTether Security Ltd. Founders Waitlist. Privacy Policy: https://blacktether.vercel.app/privacy

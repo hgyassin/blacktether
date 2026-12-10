@@ -1,0 +1,16 @@
+{
+  "founder_stage_profile": { "label": "Role & Company Stage", "type": "enumeration", "options": [
+    { "value": "founder_seed_beta", "label": "Founder / CEO / CTO — Seed / Beta (< 50 emp)" },
+    { "value": "cto_series_ab", "label": "CTO / VP Eng — Series A/B Scaling (50–250 emp)" },
+    { "value": "ciso_growth_enterprise", "label": "CISO / Head of Security — Growth or Enterprise" } ] },
+  "current_security_tool": { "label": "Current Security Validation Approach", "type": "enumeration", "options": [
+    { "value": "nothing_diy", "label": "Nothing yet / DIY internal checks" },
+    { "value": "static_scanners_cspm", "label": "Static scanners / CSPM (Wiz, Snyk, Tenable)" },
+    { "value": "manual_pentest_firms", "label": "Manual pentest firms / external consultants" },
+    { "value": "other_automated_pentest", "label": "Other automated pentest / red-team tool" } ] },
+  "primary_security_trigger": { "label": "Primary Blocker Right Now", "type": "enumeration", "options": [
+    { "value": "compliance_reporting", "label": "Lack of Compliance Reporting for Enterprise Deals" },
+    { "value": "ai_agent_api_incident", "label": "Experienced AI Agent or API Security Incident" },
+    { "value": "low_capacity_budget", "label": "Low Engineering Capacity or Budget" },
+    { "value": "pii_leakage_gdpr_ai_act", "label": "Risk of PII Leakage according to GDPR / EU AI Act" } ] }
+}

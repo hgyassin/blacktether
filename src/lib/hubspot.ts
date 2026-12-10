@@ -120,6 +120,21 @@ export async function submitHubSpotForm(formGuid: string, fields: HsField[], opt
 }
 
 /**
+ * Asks our own serverless function (api/send-followup, Gmail SMTP from the Vercel side) to send the founder
+ * follow-up email once Step 1 has reached HubSpot. Fire-and-forget: the visitor never waits for it, and a
+ * failure never blocks the form. Skipped in dev and `?demo`.
+ */
+export function requestFollowUpEmail(email: string) {
+  if (import.meta.env.DEV || new URLSearchParams(location.search).has('demo')) return;
+  void fetch('/api/send-followup', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email }),
+    keepalive: true,
+  }).catch(() => {});
+}
+
+/**
  * Links this browser's HubSpot tracking cookie to a known contact when a page is opened from one of our
  * own emails (`?email=` on /book). Queued on `_hsq` before the tracking script loads, so the page view it
  * records on load is attributed to that contact; HubSpot still applies the visitor's cookie consent.

@@ -1,8 +1,5 @@
 <!DOCTYPE html>
-<!--
-  BlackTether Security Ltd. — Simple Follow-Up Email of the "BlackTether Founders Waitlist" form (Step 1), sent 2 minutes after Step 1.
-  Paste into HubSpot: Form → Automation → Simple follow-up email → editor toolbar → Advanced → Source code.
-  Links point at https://wayfarers-preview.vercel.app (the live preview host, still named after the old project); swap the host once a BlackTether domain goes live.
+  LEGACY (HubSpot-automated version, not used any more). The live email is sent by api/send-followup.ts from api/_lib/followup-template.ts. Kept as a reference for the copy.
   The button opens the branded /book page, which embeds the HubSpot Meetings scheduler (15 min, Mon–Fri 12:00–15:00).
 -->
 <html lang="en">
@@ -32,9 +29,9 @@
         </tr>
         <tr>
           <td align="center" style="padding:8px 0 28px 0;">
-            <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="https://wayfarers-preview.vercel.app/book?email={{ contact.email }}&amp;utm_source=hubspot&amp;utm_medium=email&amp;utm_campaign=founders_waitlist&amp;utm_content=book_call_button" style="height:48px;v-text-anchor:middle;width:320px;" arcsize="20%" fillcolor="#F5E6D8" stroke="f"><center style="color:#0D0B0A;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;">Reserve Your 15-Min Discovery Call</center></v:roundrect><![endif]-->
+            <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="https://blacktether.vercel.app/book?email={{ contact.email }}&amp;utm_source=hubspot&amp;utm_medium=email&amp;utm_campaign=founders_waitlist&amp;utm_content=book_call_button" style="height:48px;v-text-anchor:middle;width:320px;" arcsize="20%" fillcolor="#F5E6D8" stroke="f"><center style="color:#0D0B0A;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;">Reserve Your 15-Min Discovery Call</center></v:roundrect><![endif]-->
             <!--[if !mso]><!-->
-            <a href="https://wayfarers-preview.vercel.app/book?email={{ contact.email }}&amp;utm_source=hubspot&amp;utm_medium=email&amp;utm_campaign=founders_waitlist&amp;utm_content=book_call_button" target="_blank" style="display:inline-block; background-color:#F5E6D8; color:#0D0B0A; font-size:14px; font-weight:700; text-decoration:none; padding:15px 28px; border-radius:10px;">Reserve Your 15-Min Discovery Call</a>
+            <a href="https://blacktether.vercel.app/book?email={{ contact.email }}&amp;utm_source=hubspot&amp;utm_medium=email&amp;utm_campaign=founders_waitlist&amp;utm_content=book_call_button" target="_blank" style="display:inline-block; background-color:#F5E6D8; color:#0D0B0A; font-size:14px; font-weight:700; text-decoration:none; padding:15px 28px; border-radius:10px;">Reserve Your 15-Min Discovery Call</a>
             <!--<![endif]-->
             <p style="margin:12px 0 0 0; font-size:12px; color:#A68C76;">Mon–Fri · 15 minutes · Google Meet</p>
           </td>
@@ -46,7 +43,7 @@
           </td>
         </tr>
       </table>
-      <p style="margin:18px 0 0 0; font-size:11px; color:#6E5B4C;">You’re receiving this because you joined the BlackTether Security Ltd. Founders Waitlist. <a href="https://wayfarers-preview.vercel.app/privacy" style="color:#A68C76;">Privacy Policy</a></p>
+      <p style="margin:18px 0 0 0; font-size:11px; color:#6E5B4C;">You’re receiving this because you joined the BlackTether Security Ltd. Founders Waitlist. <a href="https://blacktether.vercel.app/privacy" style="color:#A68C76;">Privacy Policy</a></p>
     </td>
   </tr>
 </table>

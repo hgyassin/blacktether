@@ -8,11 +8,11 @@ account changes.
 
 | | Demo account (today) | Production account (after the custom domain) |
 |---|---|---|
-| Owner login | the founder's personal email | a business mailbox on the custom domain, e.g. `founders@<domain>` |
+| Owner login | info.blacktether@gmail.com (the BlackTether mailbox) | a business mailbox on the custom domain, e.g. `founders@<domain>` |
 | Portal ID | **149939075** | new: read it from Settings → Account Defaults |
 | Data centre | **EU** (`app-eu1.hubspot.com`, scripts on `js-eu1.hs-scripts.com`) | choose **EU** again at sign-up: it cannot be changed later |
-| Site | https://wayfarers-preview.vercel.app | `https://<domain>` |
-| Calendar | wayfarerssecurity@gmail.com (Google) | the business Google Workspace calendar |
+| Site | https://blacktether.vercel.app (Vercel project `blacktether`) | `https://<domain>` |
+| Calendar | info.blacktether@gmail.com (Google) | the business Google Workspace calendar |
 
 The demo account stays live for a few early contacts. Nothing is copied between accounts automatically, so export the
 demo contacts (Contacts → Export, all properties) just before the switch and import them into the new account after §1.
@@ -32,7 +32,7 @@ demo contacts (Contacts → Export, all properties) just before the switch and i
 |---|---|
 | §1 Contact properties, §2 data privacy | done (in the UI) |
 | §3 The two forms | done (created via the API); IDs wired into the site |
-| §3 Follow-up email | to do in the UI (free plan: rich-text version, see §3) |
+| §3 Follow-up email | replaced by the Vercel function (§8) |
 | §3a Clean-up of the auto-captured form | to do in the UI |
 | §4 Meetings page | done: https://meetings-eu1.hubspot.com/hesham-yassin |
 | §5 Cookie banner | to do in the UI. Until then the footer's *Cookie Settings* opens the site's own consent dialog |
@@ -58,8 +58,15 @@ demo portal now; the new account gets the new names from the start:
 5. Settings → **Account Defaults → Branding**: upload `docs/brand/logo-mark-1024.png` as the logo (§4 step 6).
 6. Optional: rename the private app (§9) to `blacktether-site-admin`.
 
-Unchanged on purpose until the custom domain exists: the live host `wayfarers-preview.vercel.app` (Vercel project
-`wayfarers`), the GitHub repository `hgyassin/wayfarers` and the calendar `wayfarerssecurity@gmail.com`.
+Done by the owner in December 2026: HubSpot account email, calendar and meetings now use **info.blacktether@gmail.com**;
+the GitHub repository (`hgyassin/blacktether`), the Vercel project and the live URL (`blacktether.vercel.app`) were renamed.
+Still on the old slug: the meetings link `https://meetings-eu1.hubspot.com/hesham-yassin` (changing the slug needs the
+HubSpot Starter plan; the founder holds the meetings, so it stays until then).
+
+**Follow-up email: no longer a HubSpot automation.** HubSpot would require a registered company address in the footer of
+its emails, which is not wanted before there are validated customers. Step 1 of the form still creates the contact in
+HubSpot, and the site's own function `api/send-followup.ts` sends the email (§8). Do **not** add a Simple follow-up
+email to the Step 1 form; step 2 of the list above no longer applies.
 
 ### Company name in HubSpot: "BlackTether Security Ltd."
 
@@ -145,7 +152,9 @@ curl -X POST https://api.hubapi.com/marketing/v3/forms/ \
 
 The response's `id` is the new form GUID (§11). Create the three contact properties (§1) first, or the Step 2 call fails.
 
-**Add the follow-up email (UI only: the API cannot attach one):**
+**Follow-up email: not attached to the form any more (see §8).** The legacy instructions below are kept only in case HubSpot-sent email is ever wanted again.
+
+**Legacy: add the follow-up email (UI only: the API cannot attach one):**
 
 1. Marketing → **Forms** → *BlackTether Founders Waitlist* → **Edit** → **Automation** tab (called *Follow-up* in some layouts) → **Simple follow-up email** → *Create email*.
 2. Send delay: **2 minutes**.
@@ -185,7 +194,7 @@ them even if step 3 is left on.
 **Done in the demo account:** https://meetings-eu1.hubspot.com/hesham-yassin (set as the default `meetingsUrl` in
 `src/config.ts`). The settings below are what to reproduce in the new account.
 
-Your Google Calendar **wayfarerssecurity@gmail.com** is already connected, which gives you:
+Your Google Calendar **info.blacktether@gmail.com** is already connected, which gives you:
 
 - **Busy blocking:** HubSpot reads that calendar's free/busy, so existing events hide those slots.
 - **Calendar events:** each booking creates an event in it, so the slot shows as busy afterwards.
@@ -234,18 +243,18 @@ Settings → **Privacy & Consent → Cookies** → *Consent banners* → edit th
   - Accept button **#F5E6D8** with text **#0D0B0A**.
   - Decline button outline **#F5E6D8**.
 - Include **Decline** and **Cookie settings** buttons.
-- Domain: **wayfarers-preview.vercel.app** (today the banner exists only for the dummy `.wayfarers.com`, which is why the link seemed dead).
+- Domain: **blacktether.vercel.app** (today the banner exists only for the dummy `.wayfarers.com`, which is why the link seemed dead).
 
 The footer's **Cookie Settings** link re-opens this banner. If no banner is configured for the domain, it opens the
 site's own small consent dialog instead (Allow analytics / Decline), which drives HubSpot's tracking opt-in and opt-out.
 
 ## 6. Website URL (replace the dummy `wayfarers.com`)
 
-The live URL is **https://wayfarers-preview.vercel.app** (switch to the custom domain later).
+The live URL is **https://blacktether.vercel.app** (switch to the custom domain later).
 
 1. Settings → **Account Defaults** (*Account setup → General*) → **Company website / domain**: set it to the live URL.
 2. Settings → **Tracking & Analytics → Tracking code → Advanced tracking** → *Site domains*:
-   - add `wayfarers-preview.vercel.app`;
+   - add `blacktether.vercel.app`;
    - remove `wayfarers.com`.
 3. Settings → **Privacy & Consent → Cookies**: make sure the banner applies to that domain (§5).
 
@@ -268,30 +277,35 @@ differs) in all five files.
 The site's own forms opt out of HubSpot's "non-HubSpot forms" collector (`data-hs-do-not-collect` + the hidden `amex`
 field) because they post to the Forms API themselves (§3a).
 
-## 8. Email tracking (opens and clicks)
+## 8. Follow-up email sent from Vercel, tracked in HubSpot
 
-**What HubSpot does for its own emails.** Emails HubSpot sends (including the form's follow-up email) carry its open
-pixel and rewritten, click-tracked links. Opens and clicks should appear on the contact's timeline and in the email's
-performance view; confirm this on your plan with test step 4 in §12.
+**Flow.** After Step 1 reaches HubSpot, the form calls `POST /api/send-followup` (`requestFollowUpEmail` in
+`src/lib/hubspot.ts`; skipped in dev and `?demo`). The function (`api/send-followup.ts`) sends the email from
+info.blacktether@gmail.com through Gmail SMTP and logs "Email sent" as a note on the contact. The copy is
+`api/_lib/followup-template.ts` (subject, HTML, text; placeholders `{{BOOK_URL}}`, `{{PRIVACY_URL}}`, `{{PIXEL_URL}}`).
+It goes out immediately (the old HubSpot version waited 2 minutes).
 
-**What the site adds.**
+**Tracking** (`api/t.ts`, all links HMAC-signed with `TRACKING_SECRET`):
 
-- The email's button links to `/book?email=…&utm_source=hubspot&utm_medium=email&utm_campaign=founders_waitlist&utm_content=book_call_button`.
-- `/book` pushes `_hsq.push(['identify', { email }])` (`identifyFromUrl` in `src/lib/hubspot.ts`), so the visit and page
-  view are attached to that contact even on a new device, and the UTMs credit the visit to the email.
-- A booked meeting is recorded by HubSpot Meetings on the same contact.
+- *Open*: a 1×1 pixel at `/api/t?k=open…`. Logged as a note "Email opened" on the contact (image-blocking clients and Apple Mail privacy mean opens are approximate).
+- *Click*: the button and the privacy link go through `/api/t?k=click…`, which logs "Email link clicked" and redirects to `/book?email=…&utm_source=email&utm_medium=email&utm_campaign=founders_waitlist&utm_content=book_call_button` (or `/privacy`). Only those two destinations exist, so it is not an open redirect.
+- `/book` pushes `_hsq.push(['identify', { email }])` (`identifyFromUrl`), so the page view and the booked meeting attach to the same contact, and the UTMs credit the visit to the email.
 
-**If emails are later sent from the site instead of HubSpot** (free plan limits, or for full HTML control):
+**Server-only Vercel env vars** (Project → Settings → Environment Variables; none may start with `VITE_`):
 
-1. A Vercel function sends the email after Step 1 succeeds, built with React Email and sent through a provider such as
-   Resend or Postmark from the custom domain (needs the domain's SPF/DKIM records).
-2. Links keep the same UTMs and `?email=`, so the `/book` identify and attribution above still work.
-3. The provider's open/click webhooks call a second Vercel function, which writes them to the contact through the
-   HubSpot CRM API, e.g. into two contact properties `wf_followup_opened_at` and `wf_followup_clicked_at` (date-time,
-   created like §1).
-4. That function uses a private-app token stored as a **server-only** Vercel env var (`HUBSPOT_PRIVATE_APP_TOKEN`,
-   never `VITE_`), with the contact read/write scopes (§10).
-5. Turn the HubSpot form's follow-up email off at the same time, so nobody receives two.
+| Variable | Value |
+|---|---|
+| `SMTP_PASS` | a Google **app password** for info.blacktether@gmail.com (Google Account → Security → 2-Step Verification on → App passwords). Without it the function does nothing. |
+| `SMTP_USER` | optional, defaults to `info.blacktether@gmail.com` |
+| `TRACKING_SECRET` | a long random string (signs tracking links; tracking is ignored without it) |
+| `HUBSPOT_PRIVATE_APP_TOKEN` | private app token (§10) with contact read/write and note (`crm.objects.contacts.*`) scopes. Without it, mails still send but nothing is logged, and the "contact must exist" guard is off. |
+| `SITE_URL` | optional; set to the custom domain later. Defaults to Vercel's production host (links in emails). |
+
+**Limits and notes.** Gmail allows about 500 emails a day, plenty for the pre-launch stage. Replies reach the mailbox.
+Guards: fixed template, work emails only, the contact must exist in HubSpot (when the token is set), one email per
+address per hour. Once there is a custom domain, move to a provider such as Resend (verify the domain's SPF/DKIM) by
+changing only the transport in `api/send-followup.ts`. Commercial email can carry legal footer duties (CAN-SPAM, GDPR/PECR):
+the template has a short "why you receive this" line and a Privacy Policy link; check with counsel before wider outreach.
 
 ## 9. Recreate the forms' surroundings
 
@@ -324,8 +338,8 @@ The token is a secret: keep it in a password manager or a server-only env var, n
 | Step 1 form GUID | `src/config.ts` (`VITE_HUBSPOT_FORM_STEP1_GUID`) | `e3231e21-3609-4ed7-afa5-29ab8ecc9723` |
 | Step 2 form GUID | `src/config.ts` (`VITE_HUBSPOT_FORM_STEP2_GUID`) | `585e0eeb-3bf7-48b0-bb09-4c97d50f1ac9` |
 | Meetings link | `src/config.ts` (`VITE_HUBSPOT_MEETINGS_URL`) | `https://meetings-eu1.hubspot.com/hesham-yassin` |
-| Site host in the email | `docs/hubspot/follow-up-email.html` and `.txt` | `wayfarers-preview.vercel.app` |
-| Site URLs in meta / OG tags | the five `index.html` files | `wayfarers-preview.vercel.app` |
+| Site host in the email | none hard-coded: `SITE_URL` or Vercel's production host (`api/_lib/common.ts`) | `blacktether.vercel.app` |
+| Site URLs in meta / OG tags | built by `vite.config.ts` from `SITE_URL` or Vercel's production host | `blacktether.vercel.app` |
 | Consent wording (entity name) | `CONSENT_TEXT` in `src/lib/hubspot.ts`, §2 | `BlackTether Security Ltd.` |
 | Company name, tagline, slogan | `src/content/copy.ts` (`BRAND`, `FOOTER`), `src/content/legal-entity.ts`, the five `index.html` files, both email files | `BlackTether Security Ltd.` · `Agentic security for agentic AI` · `Protect agents, and everything they touch.` |
 
@@ -334,20 +348,20 @@ All of these are public values; Vercel env vars override the defaults without a 
 ### Migration order (checklist)
 
 1. Preconditions (§0).
-2. §1 properties → §2 data privacy → §3 forms (API) + follow-up email → §9 surroundings.
+2. §1 properties → §2 data privacy → §3 forms (API) → §8 env vars → §9 surroundings.
 3. §4 meetings page → §5 cookie banner → §6 website URL and tracking domains.
 4. Update the values in §11, deploy a preview, run §12 against it, then ask for approval to merge to `main`.
 5. Import the exported demo contacts; keep the demo account read-only until the new one has its first real sign-up.
 
 ## 12. Test checklist
 
-1. Submit Step 1 with a company email. In Contacts, a new contact appears with *Website URL* set, and the follow-up email arrives about 2 minutes later.
+1. Submit Step 1 with a company email. In Contacts, a new contact appears with *Website URL* set, and the follow-up email arrives within a few seconds (sent by `api/send-followup`; needs the §8 env vars). Open it and click the button: notes "Email opened" / "Email link clicked" appear on the contact.
 2. Complete Step 2. On the same contact, the three answers show their labels, and no second email arrives.
 3. Submit Step 1 with `@gmail.com`. The site refuses it, and **no** contact and **no** form submission appear in HubSpot.
 4. Open the follow-up email and click its button. `/book` opens with the email prefilled, and the contact's timeline
    shows the email open, the click and a page view of `/book` (allow a few minutes).
 5. Book a slot:
    - the confirmation email and Google invite arrive;
-   - the event appears in wayfarerssecurity@gmail.com;
+   - the event appears in info.blacktether@gmail.com;
    - the slot disappears from the page.
 6. In a private window, the cookie banner shows. Footer → *Cookie Settings* re-opens it.
