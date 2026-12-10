@@ -291,14 +291,16 @@ It goes out immediately (the old HubSpot version waited 2 minutes).
 - *Click*: the button and the privacy link go through `/api/t?k=click…`, which logs "Email link clicked" and redirects to `/book?email=…&utm_source=email&utm_medium=email&utm_campaign=founders_waitlist&utm_content=book_call_button` (or `/privacy`). Only those two destinations exist, so it is not an open redirect.
 - `/book` pushes `_hsq.push(['identify', { email }])` (`identifyFromUrl`), so the page view and the booked meeting attach to the same contact, and the UTMs credit the visit to the email.
 
+**Status (December 2026): configured and tested in production** (Step 1 → email arrives → open and click notes appear on the contact → `/book`). HubSpot's tracking, cookie banner and website URL settings point at the new host.
+
 **Server-only Vercel env vars** (Project → Settings → Environment Variables; none may start with `VITE_`):
 
 | Variable | Value |
 |---|---|
-| `SMTP_PASS` | a Google **app password** for info.blacktether@gmail.com (Google Account → Security → 2-Step Verification on → App passwords). Without it the function does nothing. |
+| `SMTP_PASS` | a Google **app password** (never the account password; Gmail SMTP rejects it) for info.blacktether@gmail.com (Google Account → Security → 2-Step Verification on → App passwords). Without it the function does nothing. |
 | `SMTP_USER` | optional, defaults to `info.blacktether@gmail.com` |
-| `TRACKING_SECRET` | a long random string (signs tracking links; tracking is ignored without it) |
-| `HUBSPOT_PRIVATE_APP_TOKEN` | private app token (§10) with contact read/write and note (`crm.objects.contacts.*`) scopes. Without it, mails still send but nothing is logged, and the "contact must exist" guard is off. |
+| `TRACKING_SECRET` | a long random string you generate yourself, e.g. `openssl rand -base64 32` (signs tracking links; tracking is ignored without it) |
+| `HUBSPOT_PRIVATE_APP_TOKEN` | access token of a HubSpot private app (now listed under **Legacy Apps**) or of a **Service Key**, both used as a bearer token (§10) with contact read/write and note (`crm.objects.contacts.*`) scopes. Without it, mails still send but nothing is logged, and the "contact must exist" guard is off. |
 | `SITE_URL` | optional; set to the custom domain later. Defaults to Vercel's production host (links in emails). |
 
 **Limits and notes.** Gmail allows about 500 emails a day, plenty for the pre-launch stage. Replies reach the mailbox.
@@ -316,6 +318,8 @@ After the forms exist in the new account (§3):
 3. On each form, check *Block free email providers* (cosmetic for API posts; the site's own check is the gate).
 
 ## 10. Private-app token (for API work)
+
+HubSpot has moved private apps to **Legacy Apps** (still running) and offers **Service Keys** on the new developer platform; either gives a bearer token with the scopes below. Menu names may differ from the steps that follow.
 
 Settings → Integrations → **Private Apps** → Create. Name it `blacktether-site-admin`. Scopes (names as shown in the picker):
 
