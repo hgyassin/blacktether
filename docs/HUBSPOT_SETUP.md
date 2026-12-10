@@ -56,7 +56,7 @@ demo portal now; the new account gets the new names from the start:
 4. The meetings page (§4): internal name and meeting title. Changing the page **slug** changes the meetings URL:
    if you do, put the new URL in `src/config.ts` (`VITE_HUBSPOT_MEETINGS_URL`) and §11.
 5. Settings → **Account Defaults → Branding**: upload `docs/brand/logo-mark-1024.png` as the logo (§4 step 6).
-6. Optional: rename the private app (§9) to `blacktether-site-admin`.
+6. Optional: name the Service Key (§10) `blacktether-site-admin`.
 
 Done by the owner in December 2026: HubSpot account email, calendar and meetings now use **info.blacktether@gmail.com**;
 the GitHub repository (`hgyassin/blacktether`), the Vercel project and the live URL (`blacktether.vercel.app`) were renamed.
@@ -300,7 +300,7 @@ It goes out immediately (the old HubSpot version waited 2 minutes).
 | `SMTP_PASS` | a Google **app password** (never the account password; Gmail SMTP rejects it) for info.blacktether@gmail.com (Google Account → Security → 2-Step Verification on → App passwords). Without it the function does nothing. |
 | `SMTP_USER` | optional, defaults to `info.blacktether@gmail.com` |
 | `TRACKING_SECRET` | a long random string you generate yourself, e.g. `openssl rand -base64 32` (signs tracking links; tracking is ignored without it) |
-| `HUBSPOT_PRIVATE_APP_TOKEN` | access token of a HubSpot private app (now listed under **Legacy Apps**) or of a **Service Key**, both used as a bearer token (§10) with contact read/write and note (`crm.objects.contacts.*`) scopes. Without it, mails still send but nothing is logged, and the "contact must exist" guard is off. |
+| `HUBSPOT_PRIVATE_APP_TOKEN` | a HubSpot **Service Key** (bearer token, contacts read/write scopes; §10) with contact read/write and note (`crm.objects.contacts.*`) scopes. Without it, mails still send but nothing is logged, and the "contact must exist" guard is off. |
 | `SITE_URL` | optional; set to the custom domain later. Defaults to Vercel's production host (links in emails). |
 
 **Limits and notes.** Gmail allows about 500 emails a day, plenty for the pre-launch stage. Replies reach the mailbox.
@@ -317,18 +317,16 @@ After the forms exist in the new account (§3):
 2. Settings → Privacy & Consent → Data Privacy: ON, with the consent text from §2.
 3. On each form, check *Block free email providers* (cosmetic for API posts; the site's own check is the gate).
 
-## 10. Private-app token (for API work)
+## 10. Service Key (for API work)
 
-HubSpot has moved private apps to **Legacy Apps** (still running) and offers **Service Keys** on the new developer platform; either gives a bearer token with the scopes below. Menu names may differ from the steps that follow.
-
-Settings → Integrations → **Private Apps** → Create. Name it `blacktether-site-admin`. Scopes (names as shown in the picker):
+HubSpot replaced private apps with **Service Keys** (existing private apps live on the Legacy Apps page and are only for migration). Use a Service Key: it is what the site runs on and it works as a bearer token. Name it `blacktether-site-admin`. Scopes (names as shown in the picker):
 
 | Scope | Used for |
 |---|---|
 | `forms` | creating/updating the two forms (§3) |
-| `crm.objects.contacts.read`, `crm.objects.contacts.write` | contact clean-up; email-tracking webhooks (§8) |
-| `crm.schemas.contacts.read`, `crm.schemas.contacts.write` | creating the contact properties (§1, §8) |
-| `scheduler.meetings.meeting-link.read` (optional) | reading the meetings link by API (the demo token lacked it) |
+| `crm.objects.contacts.read`, `crm.objects.contacts.write` | contact lookup and the email open/click notes (§8) |
+| `crm.schemas.contacts.read`, `crm.schemas.contacts.write` | creating the contact properties (§1) |
+| `scheduler.meetings.meeting-link.read` (optional) | reading the meetings link by API |
 
 The token is a secret: keep it in a password manager or a server-only env var, never in the repository and never in a
 `VITE_` variable (those are bundled into the public site).

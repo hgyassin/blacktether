@@ -258,7 +258,7 @@ word-by-word H1, sub), and the same ink `SiteFooter` band (seam, footer, dot fie
    **Follow-up email:** `requestFollowUpEmail()` (`lib/hubspot.ts`, skipped in dev/`?demo`) posts the email to the Vercel function
    `api/send-followup.ts`, which sends the copy in `api/_lib/followup-template.ts` from info.blacktether@gmail.com over Gmail SMTP.
    `api/t.ts` is the open pixel and click redirect; both log notes on the HubSpot contact. Everything is server-only and
-   is configured and tested in production; it no-ops without its env vars (`SMTP_PASS` = Google app password, `TRACKING_SECRET` = self-generated random string, `HUBSPOT_PRIVATE_APP_TOKEN`, optional `SMTP_USER`, `SITE_URL`; full table in
+   is configured and tested in production; it no-ops without its env vars (`SMTP_PASS` = Google app password, `TRACKING_SECRET` = self-generated random string, `HUBSPOT_PRIVATE_APP_TOKEN` = a HubSpot Service Key, optional `SMTP_USER`, `SITE_URL`; full table in
    `docs/HUBSPOT_SETUP.md` §8). Never use a `VITE_` prefix for these.
 3. **Step 3:** confirmation, then the button to `/book?email=…`. That is the branded page wrapping the HubSpot Meetings scheduler
    (one-on-one, 15 min, Mon–Fri 12:00–15:00, 15-min buffer, synced with info.blacktether@gmail.com;
