@@ -16,7 +16,7 @@ export interface HsField {
 }
 
 export const CONSENT_TEXT =
-  'I agree to Wayfarers Security Ltd. storing and processing these details to respond to my request, as described in the Privacy Policy.';
+  'I agree to BlackTether Security Ltd. storing and processing these details to respond to my request, as described in the Privacy Policy.';
 
 export class HubSpotError extends Error {
   constructor(message: string, public code: string) {
@@ -81,7 +81,7 @@ export async function submitHubSpotForm(formGuid: string, fields: HsField[], opt
   // screenshots never create real contacts. Production never pretends a visitor signed up.
   const demo = import.meta.env.DEV || new URLSearchParams(location.search).has('demo');
   if (demo) {
-    console.warn('[wayfarers] demo mode — submission simulated', fields);
+    console.warn('[blacktether] demo mode — submission simulated', fields);
     await new Promise((r) => setTimeout(r, 650));
     return { simulated: true };
   }

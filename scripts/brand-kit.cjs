@@ -1,20 +1,22 @@
 #!/usr/bin/env node
 /**
- * Brand kit: regenerates the W logo, the favicon, the touch icon, the mascot and the social ads.
+ * Brand kit: regenerates the BlackTether mark, the favicon, the touch icon, the mascot and the social ads.
  *
  *   npm run brand
  *
  * Writes:
- *   public/favicon.svg, public/apple-touch-icon.png         the W in ink on a paper tile (the nav's colour)
- *   docs/brand/logo-w.svg, logo-w-paper.svg, logo-w-tile.svg, logo-w-1024.png, avatar-512.png
- *   docs/brand/mascot.svg, mascot-1024.png                   the Wayfarer, from the `mascot` sprite in voxel.tsx
+ *   public/favicon.svg, public/apple-touch-icon.png         the mark in ink on a paper tile (the nav's colour)
+ *   docs/brand/logo-mark.svg, logo-mark-paper.svg            the mark on a transparent background (ink / paper)
+ *   docs/brand/logo-mark-tile.svg, logo-mark-1024.png, avatar-512.png
+ *   docs/brand/logo-lockup-ink.png, logo-lockup-paper.png    mark + wordmark, transparent
+ *   docs/brand/mascot.svg, mascot-1024.png                   the mascot, from the `mascot` sprite in voxel.tsx
  *   docs/brand/ad-square-1080x1080.png, ad-landscape-1200x628.png, ad-story-1080x1920.png
  *
  * The SVGs need nothing but Node. The PNGs are screenshots, so the `playwright` package and its Chromium must
  * be resolvable (pre-installed in Claude cloud sessions; locally: `npm i --no-save playwright && npx playwright
  * install chromium`). Without it the script writes the SVGs and says which PNGs it skipped.
  *
- * Change the logo here (W_SHAPES), the mascot in src/components/drawings/voxel.tsx (sprite + materials),
+ * Change the mark here (MARK_SHAPES, MARK_GAP), the mascot in src/components/drawings/voxel.tsx (sprite + materials),
  * and the ad copy below (it mirrors src/content/copy.ts: keep them identical).
  */
 const fs = require('fs');
@@ -27,30 +29,32 @@ const pts = (p) => p.map((q) => q.map(fx).join(',')).join(' ');
 
 const C = { ink: '#0d0b0a', ink3: '#2e241c', paper: '#fbf6f1', muted: '#cbb29c', ember: '#d77757' };
 
-/* ---------------------------------------------------------------- the W logo */
+/* ---------------------------------------------------------------- the BlackTether mark */
 
-// The W, flat and sharp-edged, one colour: two slanted strokes whose feet are cut back at the mirror angle
-// (together they read as the W's four strokes), and a notched pennant at the top right. Coordinates are
-// in a 144×95 box; every edge is straight.
-const W_SHAPES = [
-  [[0, 0], [26, 0], [58, 65.5], [43.5, 94.5]],
-  [[53, 0], [79.5, 0], [111.5, 65.5], [96.5, 94.5]],
-  [[102, 0], [144, 0], [124.5, 40], [121, 15]],
+// Flat, one colour, sharp-edged, on a strict grid (u = 100, 45° diagonals): a top block with its left corner
+// cut away, and below it a block with a notch at the top right and a 45° foot. Overall 2u × 3u. The two parts
+// would touch at one point in the source drawing; MARK_GAP opens a clean, even gap so they never blur together
+// at favicon size.
+const MARK_GAP = 6;
+const MARK_SHAPES = [
+  [[100, 0], [200, 0], [200, 100], [0, 100]],
+  [[0, 200], [100, 100], [100, 200], [200, 200], [100, 300], [0, 300]].map(([x, y]) => [x, y + MARK_GAP]),
 ];
-const BOX = { x: 0, y: 0, w: 144, h: 94.5 };
+const BOX = { x: 0, y: 0, w: 200, h: 300 + MARK_GAP };
 
-/** the W's shapes in one colour */
-const wShapes = (fill) => W_SHAPES.map((p) => `<polygon points="${pts(p)}" fill="${fill}"/>`).join('');
+/** the mark's shapes in one colour */
+const markShapes = (fill) => MARK_SHAPES.map((p) => `<polygon points="${pts(p)}" fill="${fill}"/>`).join('');
 
-const logo = (fill, pad = 4) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${BOX.w + pad * 2} ${BOX.h + pad * 2}">${wShapes(fill)}</svg>\n`;
+/** the mark alone on a transparent background (pad in mark units) */
+const logo = (fill, pad = 0) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${BOX.w + pad * 2} ${BOX.h + pad * 2}">${markShapes(fill)}</svg>\n`;
 
-/** the W centred on a square tile of n×n in the nav's paper colour (sharp corners, like the mark) */
-const tile = (n, fill = 0.62) => {
+/** the mark centred on a square tile of n×n in the nav's paper colour (sharp corners, like the mark) */
+const tile = (n, fill = 0.64) => {
   const k = (n * fill) / Math.max(BOX.w, BOX.h);
   const ox = (n - BOX.w * k) / 2;
   const oy = (n - BOX.h * k) / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}"><rect width="${n}" height="${n}" fill="${C.paper}"/><g transform="translate(${fx(ox)} ${fx(oy)}) scale(${k.toFixed(4)})">${wShapes(C.ink)}</g></svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}"><rect width="${n}" height="${n}" fill="${C.paper}"/><g transform="translate(${fx(ox)} ${fx(oy)}) scale(${k.toFixed(4)})">${markShapes(C.ink)}</g></svg>\n`;
 };
 
 /* ---------------------------------------------------------------- the mascot (from voxel.tsx) */
@@ -95,9 +99,9 @@ const write = (p, s) => {
 };
 fs.mkdirSync(out('docs/brand'), { recursive: true });
 write('public/favicon.svg', tile(64));
-write('docs/brand/logo-w.svg', logo(C.ink));
-write('docs/brand/logo-w-paper.svg', logo(C.paper));
-write('docs/brand/logo-w-tile.svg', tile(512));
+write('docs/brand/logo-mark.svg', logo(C.ink));
+write('docs/brand/logo-mark-paper.svg', logo(C.paper));
+write('docs/brand/logo-mark-tile.svg', tile(512));
 write('docs/brand/mascot.svg', mascot.svg);
 
 /* ---------------------------------------------------------------- the PNGs (ads use the exact copy from copy.ts) */
@@ -109,14 +113,14 @@ const COPY = {
   eyebrow: 'Private MVP cohort now open',
   tagline: 'Agentic security for agentic AI',
   slogan: 'Protect agents, and everything they touch.',
-  wordmark: 'Wayfarers',
+  wordmark: 'BlackTether',
 };
 
 let chromium;
 try {
   ({ chromium } = require('playwright'));
 } catch {
-  console.log('\nplaywright not found: SVGs written, PNGs skipped (apple-touch-icon, logo-w-1024, avatar-512, mascot-1024, ads).');
+  console.log('\nplaywright not found: SVGs written, PNGs skipped (apple-touch-icon, logo-mark-1024, logo-lockup-*, avatar-512, mascot-1024, ads).');
   process.exit(0);
 }
 
@@ -133,7 +137,7 @@ const glow = (size) =>
 const mascotAt = (width, withGlow) =>
   `<div style="position:relative;width:${width}px">${withGlow ? glow(width * 1.7) : ''}<div style="position:relative">${mascot.svg}</div></div>`;
 const brandRow = (size, dark) =>
-  `<div style="display:flex;align-items:center;gap:${size * 0.4}px"><div style="width:${size * 1.15}px">${logo(dark ? C.paper : C.ink, 0)}</div><span class="word" style="font-size:${size}px;color:${dark ? C.paper : C.ink}">${COPY.wordmark}</span></div>`;
+  `<div style="display:flex;align-items:center;gap:${size * 0.36}px"><div style="width:${fx((size * 1.15 * BOX.w) / BOX.h)}px;display:flex">${logo(dark ? C.paper : C.ink)}</div><span class="word" style="font-size:${size}px;color:${dark ? C.paper : C.ink}">${COPY.wordmark}</span></div>`;
 const field = (h, opacity = 1) => `<canvas class="f" style="height:${h}px;opacity:${opacity}"></canvas>`;
 const fieldScript = `<script>for(const c of document.querySelectorAll('canvas.f')){const r=c.getBoundingClientRect();c.width=r.width*2;c.height=r.height*2;const x=c.getContext('2d');x.scale(2,2);
 const s=12;for(let j=0;j<r.height/s+1;j++)for(let i=0;i<r.width/s+1;i++){const X=i*s+(j%2?s/2:0),Y=j*s,nx=X/r.width,ny=Y/r.height;
@@ -200,7 +204,10 @@ const ads = {
   };
   const bare = (n, svg) => `<body style="margin:0;width:${n}px;height:${n}px">${svg.replace('<svg ', `<svg width="${n}" height="${n}" `)}</body>`;
   await shot(180, 180, bare(180, tile(180)), 'public/apple-touch-icon.png');
-  await shot(1024, 1024, bare(1024, tile(1024)), 'docs/brand/logo-w-1024.png');
+  const mk = Math.round((1024 * 0.8 * BOX.w) / BOX.h);
+  await shot(1024, 1024, `<body style="margin:0;background:transparent;display:grid;place-items:center;width:1024px;height:1024px"><div style="width:${mk}px;display:flex">${logo(C.ink)}</div></body>`, 'docs/brand/logo-mark-1024.png', true);
+  for (const [name, dark] of [['ink', false], ['paper', true]])
+    await shot(1600, 400, page(1600, 400, `<div style="width:100%;height:100%;display:grid;place-items:center">${brandRow(180, dark)}</div>`).replace('<body>', '<body style="background:transparent">'), `docs/brand/logo-lockup-${name}.png`, true);
   await shot(512, 512, bare(512, tile(512)), 'docs/brand/avatar-512.png');
   const mw = Math.round((1024 * 0.86 * mascot.w) / mascot.h);
   await shot(1024, 1024, `<body style="margin:0;background:transparent;display:grid;place-items:center;width:1024px;height:1024px"><div style="width:${mw}px">${mascot.svg}</div></body>`, 'docs/brand/mascot-1024.png', true);

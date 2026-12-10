@@ -8,7 +8,7 @@ import s from './HeroWorkflow.module.scss';
 /**
  * Hero film: one loop from problem to solution inside a single product window.
  *
- *   a  0.0s  the support copilot's workflow runs; the Wayfarer (our adversary) probes it and finds
+ *   a  0.0s  the support copilot's workflow runs; BlackTether (our adversary) probes it and finds
  *            the four ways in: APIs → Leaked Non-Human Tokens, a shadow /v1/infer endpoint →
  *            Shadow AI Endpoints, MCP Tools → Agentic & MCP Hijacking, Sandbox → Sandbox Escaping
  *   b 12.8s  every payload it touched is masked in memory (PII)
@@ -236,7 +236,7 @@ export function HeroWorkflow({ className = '', look = 'clear' }: { className?: s
                 );
               })}
 
-            {/* the Wayfarer: our outside-in adversary */}
+            {/* BlackTether: our outside-in adversary */}
             <div className={`${s.node} ${s.adversary}`} style={pos(L.adversary)}>
               <div className={s.card}>
                 <span className={s.mascot}>

@@ -7,7 +7,7 @@ import type { Plugin } from 'vite';
 // Link previews need absolute URLs. SITE_URL wins (custom domain); otherwise Vercel's production host.
 const siteUrl = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '')).replace(/\/$/, '');
 const absoluteMeta = (): Plugin => ({
-  name: 'wayfarers-absolute-meta',
+  name: 'blacktether-absolute-meta',
   transformIndexHtml: (html) =>
     siteUrl ? html.replace(/(property="og:image" content=")\//g, `$1${siteUrl}/`) : html,
 });

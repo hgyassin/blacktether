@@ -1,7 +1,7 @@
 // Exact website copy — source of truth: CLAUDE.md §5 (do not paraphrase).
 
 export const NAV = {
-  wordmark: 'Wayfarers',
+  wordmark: 'BlackTether',
   cta: 'Join the Founders Waitlist',
 };
 
@@ -17,7 +17,7 @@ export const HERO = {
 export const HERO_WORKFLOW = {
   window: 'support-copilot / red-team run',
   agent: { label: 'AI Agent', sub: 'Support copilot', healthy: 'Healthy', hijacked: 'Hijacked' },
-  adversary: { label: 'Wayfarers', sub: 'outside-in adversary' },
+  adversary: { label: 'BlackTether', sub: 'outside-in adversary' },
   nodes: {
     model: { label: 'Model', sub: 'LLM reasoning', wire: 'Chat model' },
     memory: { label: 'Memory', sub: 'vector store', wire: 'Memory' },
@@ -173,6 +173,6 @@ export const BRAND = {
 export const FOOTER = {
   missionLabel: 'Our mission',
   mission:
-    'At Wayfarers Security Ltd., our autonomous outside-in adversaries expose vulnerabilities today, while forging the intelligence for defensive operations to protect agents, and everything they touch.',
-  legal: '© 2026 Wayfarers Security Ltd., Agentic security for agentic AI',
+    'At BlackTether Security Ltd., our autonomous outside-in adversaries expose vulnerabilities today, while forging the intelligence for defensive operations to protect agents, and everything they touch.',
+  legal: '© 2026 BlackTether Security Ltd., Agentic security for agentic AI',
 };

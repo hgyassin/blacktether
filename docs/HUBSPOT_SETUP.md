@@ -41,19 +41,39 @@ demo contacts (Contacts → Export, all properties) just before the switch and i
 
 ---
 
-### Company name in HubSpot: "Wayfarers Security Ltd."
+### Rename to BlackTether (December 2026): to do in HubSpot
 
-The site, the forms' consent text and both email files say **Wayfarers Security Ltd.** (the wordmark alone stays
-"Wayfarers"). The tagline is **Agentic security for agentic AI** (no period); the slogan is **Protect agents, and
+The company was renamed from **Wayfarers** to **BlackTether**. The repository is done (site, consent text, form
+definitions, both email files, brand kit). HubSpot keeps the old name in places only its UI can change. Do these in the
+demo portal now; the new account gets the new names from the start:
+
+1. Marketing → **Forms**: rename *Wayfarers Founders Waitlist* → `BlackTether Founders Waitlist`, and
+   *Wayfarers Founders Waitlist – Step 2 (Discovery answers)* → `BlackTether Founders Waitlist – Step 2 (Discovery answers)`.
+   The GUIDs do not change, so the site keeps submitting to the same forms; nothing to redeploy.
+2. The Step 1 form's **Simple follow-up email**: paste `docs/hubspot/follow-up-email.txt` again (new name in the
+   subject, body, sign-off and footer). From name: `BlackTether Security Ltd.`.
+3. The company name and email footer (the list below).
+4. The meetings page (§4): internal name and meeting title. Changing the page **slug** changes the meetings URL:
+   if you do, put the new URL in `src/config.ts` (`VITE_HUBSPOT_MEETINGS_URL`) and §11.
+5. Settings → **Account Defaults → Branding**: upload `docs/brand/logo-mark-1024.png` as the logo (§4 step 6).
+6. Optional: rename the private app (§9) to `blacktether-site-admin`.
+
+Unchanged on purpose until the custom domain exists: the live host `wayfarers-preview.vercel.app` (Vercel project
+`wayfarers`), the GitHub repository `hgyassin/wayfarers` and the calendar `wayfarerssecurity@gmail.com`.
+
+### Company name in HubSpot: "BlackTether Security Ltd."
+
+The site, the forms' consent text and both email files say **BlackTether Security Ltd.** (the wordmark alone is
+"BlackTether"). The tagline is **Agentic security for agentic AI** (no period); the slogan is **Protect agents, and
 everything they touch.** HubSpot holds the name in a few places that only the UI can change. Set each one, in the demo
 portal now and in the new account during migration:
 
-1. Settings → **Account Defaults → General** → *Company name*: `Wayfarers Security Ltd.` (used in email footers).
-2. Settings → **Marketing → Email → Configuration** → *Footer*: company name `Wayfarers Security Ltd.` and the address.
+1. Settings → **Account Defaults → General** → *Company name*: `BlackTether Security Ltd.` (used in email footers).
+2. Settings → **Marketing → Email → Configuration** → *Footer*: company name `BlackTether Security Ltd.` and the address.
 3. The follow-up email on the Step 1 form (§3): stay with the **plain-text** version. Paste `docs/hubspot/follow-up-email.txt`
-   again so the body and sign-off carry "Ltd." and the new tagline and slogan. From name: `Wayfarers Security Ltd.`.
+   again so the body and sign-off carry "Ltd." and the new tagline and slogan. From name: `BlackTether Security Ltd.`.
 4. The meetings page (§4): internal name and meeting title as listed there.
-5. The cookie banner (§5): its text names no company today. If you add one, write `Wayfarers Security Ltd.`.
+5. The cookie banner (§5): its text names no company today. If you add one, write `BlackTether Security Ltd.`.
 
 ## 1. Contact properties (do this first)
 
@@ -96,7 +116,7 @@ The label is what you see in HubSpot.
 Settings → **Privacy & Consent → Data Privacy** → turn on data privacy settings if they are off.
 The website's Step 1 checkbox sends a "consent to process" record with this exact wording:
 
-> I agree to Wayfarers Security Ltd. storing and processing these details to respond to my request,
+> I agree to BlackTether Security Ltd. storing and processing these details to respond to my request,
 > as described in the Privacy Policy.
 
 No marketing subscription is ticked on the visitor's behalf. Only the 1:1 follow-up email and the
@@ -108,8 +128,8 @@ The website renders its own form on **/waitlist** and posts to HubSpot's Forms A
 
 | Form | ID | Fields | Follow-up email |
 |---|---|---|---|
-| **Wayfarers Founders Waitlist** | `e3231e21-3609-4ed7-afa5-29ab8ecc9723` | Email, Website URL | **yes**, add it now (below) |
-| **Wayfarers Founders Waitlist – Step 2 (Discovery answers)** | `585e0eeb-3bf7-48b0-bb09-4c97d50f1ac9` | Email, `founder_stage_profile`, `current_security_tool`, `primary_security_trigger` | **none**, so nobody gets two emails |
+| **BlackTether Founders Waitlist** | `e3231e21-3609-4ed7-afa5-29ab8ecc9723` | Email, Website URL | **yes**, add it now (below) |
+| **BlackTether Founders Waitlist – Step 2 (Discovery answers)** | `585e0eeb-3bf7-48b0-bb09-4c97d50f1ac9` | Email, `founder_stage_profile`, `current_security_tool`, `primary_security_trigger` | **none**, so nobody gets two emails |
 
 The IDs are defaults in `src/config.ts`, so no Vercel env vars are needed.
 
@@ -127,7 +147,7 @@ The response's `id` is the new form GUID (§11). Create the three contact proper
 
 **Add the follow-up email (UI only: the API cannot attach one):**
 
-1. Marketing → **Forms** → *Wayfarers Founders Waitlist* → **Edit** → **Automation** tab (called *Follow-up* in some layouts) → **Simple follow-up email** → *Create email*.
+1. Marketing → **Forms** → *BlackTether Founders Waitlist* → **Edit** → **Automation** tab (called *Follow-up* in some layouts) → **Simple follow-up email** → *Create email*.
 2. Send delay: **2 minutes**.
 3. Subject: `Your Founders Cohort spot is reserved — 15 minutes to compare notes?`
 4. Body:
@@ -174,11 +194,11 @@ Steps:
 
 1. Library (or Sales) → **Meetings Scheduler** → **Create scheduling page** → **One-on-one**.
 2. **Overview**:
-   - Internal name: *Wayfarers Security Ltd. — 15-Min Discovery Call*.
-   - Meeting title: `Wayfarers Security Ltd. · 15-Min Discovery Call`.
+   - Internal name: *BlackTether Security Ltd. — 15-Min Discovery Call*.
+   - Meeting title: `BlackTether Security Ltd. · 15-Min Discovery Call`.
    - Location: *Google Meet*. That adds a Meet link to every event.
    - Description: *A sharp founder-to-founder session to review your stack priorities and lock in Founders Cohort results-based pricing.*
-   - Page URL slug: e.g. `wayfarers/founder-call`.
+   - Page URL slug: e.g. `blacktether/founder-call`.
 3. **Scheduling**:
    - Duration: **15 minutes** only.
    - Availability:
@@ -195,7 +215,7 @@ Steps:
    - They also receive the Google Calendar invitation, because they are added as an attendee.
    - Optional: turn on a reminder email 1 hour before.
 6. **Branding**. Settings → **Account Defaults → Branding**:
-   - Logo: `docs/brand/logo-w-1024.png` (the W logo, ink on paper; regenerate with `npm run brand`).
+   - Logo: `docs/brand/logo-mark-1024.png` (the BlackTether mark, transparent; regenerate with `npm run brand`).
    - Primary colour **#D77757** (ember-500, the site token), secondary **#0D0B0A** (obsidian).
    - The Meetings page uses these for its buttons and selected slots.
    - On the website, the scheduler sits inside the branded `/book` page, so the surrounding experience matches the form.
@@ -283,7 +303,7 @@ After the forms exist in the new account (§3):
 
 ## 10. Private-app token (for API work)
 
-Settings → Integrations → **Private Apps** → Create. Name it `wayfarers-site-admin`. Scopes (names as shown in the picker):
+Settings → Integrations → **Private Apps** → Create. Name it `blacktether-site-admin`. Scopes (names as shown in the picker):
 
 | Scope | Used for |
 |---|---|
@@ -306,8 +326,8 @@ The token is a secret: keep it in a password manager or a server-only env var, n
 | Meetings link | `src/config.ts` (`VITE_HUBSPOT_MEETINGS_URL`) | `https://meetings-eu1.hubspot.com/hesham-yassin` |
 | Site host in the email | `docs/hubspot/follow-up-email.html` and `.txt` | `wayfarers-preview.vercel.app` |
 | Site URLs in meta / OG tags | the five `index.html` files | `wayfarers-preview.vercel.app` |
-| Consent wording (entity name) | `CONSENT_TEXT` in `src/lib/hubspot.ts`, §2 | `Wayfarers Security Ltd.` |
-| Company name, tagline, slogan | `src/content/copy.ts` (`BRAND`, `FOOTER`), `src/content/legal-entity.ts`, the five `index.html` files, both email files | `Wayfarers Security Ltd.` · `Agentic security for agentic AI` · `Protect agents, and everything they touch.` |
+| Consent wording (entity name) | `CONSENT_TEXT` in `src/lib/hubspot.ts`, §2 | `BlackTether Security Ltd.` |
+| Company name, tagline, slogan | `src/content/copy.ts` (`BRAND`, `FOOTER`), `src/content/legal-entity.ts`, the five `index.html` files, both email files | `BlackTether Security Ltd.` · `Agentic security for agentic AI` · `Protect agents, and everything they touch.` |
 
 All of these are public values; Vercel env vars override the defaults without a code change.
 

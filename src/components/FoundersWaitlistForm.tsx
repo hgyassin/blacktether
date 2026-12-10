@@ -9,10 +9,10 @@ import { CONSENT_TEXT, HubSpotError, domainOf, isFreeEmail, normalizeWebsite, su
  * 2-step progressive Founders Cohort waitlist + customer discovery
  * (spec: docs/references/briefs/wayfarers-waitlist-form-v2.md · setup: docs/HUBSPOT_SETUP.md).
  *
- *  Step 1 — zero-friction capture (work email + company website) → HubSpot form "Wayfarers Founders Waitlist".
+ *  Step 1 — zero-friction capture (work email + company website) → HubSpot form "BlackTether Founders Waitlist".
  *           The lead exists from this moment, even if they never finish Step 2, and that form's
  *           Simple Follow-Up Email invites them to the 15-min call.
- *  Step 2 — 3 single-tap radio-pill groups (no free text) → HubSpot form "Wayfarers Founders Waitlist – Step 2 (Discovery answers)"
+ *  Step 2 — 3 single-tap radio-pill groups (no free text) → HubSpot form "BlackTether Founders Waitlist – Step 2 (Discovery answers)"
  *           (no follow-up email; enriches the same contact, deduplicated by email).
  *  Step 3 — confirmation + bridge to the branded HubSpot Meetings page (/book).
  *

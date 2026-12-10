@@ -8,7 +8,7 @@ import type { ReactNode } from 'react';
  * Sprite legend:  x ember body · k ink detail · w cream · l lilac · p peach · g glow · . empty
  *                 mascot only: o obsidian hood · b obsidian eyes (its face and drawstrings are x)
  *
- * `mascot` is the Wayfarer: our own character, a simplified hooded figure: obsidian hood and body, an ember
+ * `mascot` is the BlackTether mascot: our own character, a simplified hooded figure: obsidian hood and body, an ember
  * face turned slightly to the right (3/4 view) with obsidian eyes, two ember drawstrings, hands attached to
  * the body and short legs. It is original art; never redraw another brand's mascot. It appears in the hero film (the adversary card) and in docs/brand/
  * (regenerate with `npm run brand`); the favicon is the W logo, not the mascot.
@@ -90,7 +90,7 @@ const MATERIALS: Record<string, Material> = {
   l: { front: '#d6aad6', top: '#ecccec', side: '#a07aa2' },
   p: { front: '#f2b394', top: '#fbd3bd', side: '#c38568' },
   g: { front: '#fbeee6', top: '#ffffff', side: '#e8c8b4' },
-  // the Wayfarer mascot: obsidian hood and body, ember face (x) and drawstrings, obsidian eyes
+  // the BlackTether mascot: obsidian hood and body, ember face (x) and drawstrings, obsidian eyes
   o: { front: '#221c19', top: '#3d342e', side: '#0e0b0a' },
   b: { front: '#0d0b0a', top: '#2b2421', side: '#050404' },
 };

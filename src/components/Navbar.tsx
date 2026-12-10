@@ -3,7 +3,7 @@ import { NAV } from '../content/copy';
 import { WAITLIST_PATH } from '../config';
 
 /**
- * Sticky navbar: Playfair "Wayfarers" wordmark + waitlist pill.
+ * Sticky navbar: Playfair "BlackTether" wordmark + waitlist pill.
  * Transparent over the hero; it fills to solid paper with a hairline as you scroll (--nav-bg 0 → 1)
  * and fades back out on the way up. Its height is measured live (ResizeObserver → --nav-h) so
  * headings never clip under it when a phone rotates or an iPad tilts.
@@ -49,7 +49,7 @@ export function Navbar({ home = true, cta = true }: { home?: boolean; cta?: bool
         paddingTop: 'max(12px, env(safe-area-inset-top))',
       }}
     >
-      <a href="/" className="font-display text-[26px] leading-none font-bold tracking-[-0.01em] text-ink no-underline mobile:text-[22px]" aria-label="Wayfarers — home">
+      <a href="/" className="font-display text-[26px] leading-none font-bold tracking-[-0.01em] text-ink no-underline mobile:text-[22px]" aria-label="BlackTether — home">
         {NAV.wordmark}
       </a>
       {cta && (

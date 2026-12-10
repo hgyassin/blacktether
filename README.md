@@ -1,4 +1,4 @@
-# The Wayfarers — landing site
+# BlackTether — landing site
 
 AI Red Team, for AI Founders. A live, cinematic three.js scroll story: a crystal cube carries an obsidian stone down a canyon, lights up with an MCTS attack graph, shatters on the wall, and leaves the stone on sunlit sand, ending at the Founders Waitlist.
 

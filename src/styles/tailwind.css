@@ -8,7 +8,7 @@
 @custom-variant desktop (&:where([data-device="desktop"], [data-device="desktop"] *));
 
 @theme static {
-  /* The Wayfarers palette, used as a duo-tone: warm beige "paper" and obsidian "ink", ember as the one accent. */
+  /* The BlackTether palette, used as a duo-tone: warm beige "paper" and obsidian "ink", ember as the one accent. */
   --color-obsidian-950: #0d0b0a;
   --color-obsidian-900: #1a1410;
   --color-obsidian-800: #2e241c;
