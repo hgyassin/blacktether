@@ -18,8 +18,8 @@ Tagline **"Agentic security for agentic AI"** (no period) · slogan **"Protect a
 
 The legal and company name is **"BlackTether Security Ltd."** everywhere in copy, forms, HubSpot and email. Only the wordmark in the nav and
 footer is plain **"BlackTether"** (one word, capital B and T). The repository is `hgyassin/blacktether`, the Vercel project is `blacktether` and the live host is
-`https://blacktether.vercel.app` (all renamed in December 2026). The company mailbox, HubSpot owner login and Google
-calendar are `info.blacktether@gmail.com`. One slug is still the founder's: the HubSpot meetings link
+`https://blacktethersecurity.com` (domain registered at name.com in December 2026; `blacktether.vercel.app` stays as a fallback). The company mailbox, HubSpot owner login and Google
+calendar are `info.blacktether@gmail.com` until the Google Workspace cutover on the new domain is finished (`docs/HUBSPOT_SETUP.md` "Custom domain cutover"). One slug is still the founder's: the HubSpot meetings link
 `https://meetings-eu1.hubspot.com/hesham-yassin` (changing it needs HubSpot Starter). HubSpot's own copies of the old name are listed in
 `docs/HUBSPOT_SETUP.md` ("Rename to BlackTether").
 
@@ -258,7 +258,7 @@ word-by-word H1, sub), and the same ink `SiteFooter` band (seam, footer, dot fie
    **Follow-up email:** `requestFollowUpEmail()` (`lib/hubspot.ts`, skipped in dev/`?demo`) posts the email to the Vercel function
    `api/send-followup.ts`, which sends the copy in `api/_lib/followup-template.ts` from info.blacktether@gmail.com over Gmail SMTP.
    `api/t.ts` is the open pixel and click redirect; both log notes on the HubSpot contact. Everything is server-only and
-   is configured and tested in production; it no-ops without its env vars (`SMTP_PASS` = Google app password, `TRACKING_SECRET` = self-generated random string, `HUBSPOT_PRIVATE_APP_TOKEN` = a HubSpot Service Key, optional `SMTP_USER`, `SITE_URL`; full table in
+   is configured and tested in production; it no-ops without its env vars (`SMTP_PASS` = Google app password, `TRACKING_SECRET` = self-generated random string, `HUBSPOT_PRIVATE_APP_TOKEN` = a HubSpot Service Key, `SMTP_USER` (mailbox), optional `MAIL_FROM`, `SITE_URL=https://blacktethersecurity.com`; full table in
    `docs/HUBSPOT_SETUP.md` §8). Never use a `VITE_` prefix for these.
 3. **Step 3:** confirmation, then the button to `/book?email=…`. That is the branded page wrapping the HubSpot Meetings scheduler
    (one-on-one, 15 min, Mon–Fri 12:00–15:00, 15-min buffer, synced with info.blacktether@gmail.com;
@@ -307,7 +307,7 @@ Every HTML entry point carries HubSpot's embed code verbatim (Start/End comments
 
 - Vercel project **blacktether**, imported from GitHub `hgyassin/blacktether`. Framework preset: Vite; output `dist`.
 - `main` deploys to production; every other branch gets a preview URL.
-- Live URL: https://blacktether.vercel.app. HubSpot's website URL, tracking domains and cookie banner domain must
+- Live URL: https://blacktethersecurity.com (fallback https://blacktether.vercel.app). HubSpot's website URL, tracking domains and cookie banner domain must
   point at it (`docs/HUBSPOT_SETUP.md` §5–6); the follow-up email already links to it.
 - Nothing is merged to `main` without the owner's explicit approval of that specific change.
 

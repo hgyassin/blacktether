@@ -5,7 +5,7 @@ import { findContactId, logNote, siteUrl, trackUrl, validWorkEmail } from './_li
 /**
  * POST /api/send-followup  { email }
  * Called by the waitlist form right after Step 1 reached HubSpot. Sends the founder follow-up email from
- * info.blacktether@gmail.com (Gmail SMTP app password). Safe by default: without SMTP_PASS it does nothing.
+ * the company mailbox (SMTP_USER, default info.blacktether@gmail.com; Google SMTP with an app password). MAIL_FROM optionally sets the visible sender alias. Safe by default: without SMTP_PASS it does nothing.
  * Guards: fixed template (no caller-supplied content), work emails only, HubSpot contact must exist
  * (when HUBSPOT_PRIVATE_APP_TOKEN is set), one email per address per hour per warm instance.
  */
@@ -24,6 +24,7 @@ export default async function handler(req: Req, res: Res) {
 
   const pass = process.env.SMTP_PASS;
   const user = process.env.SMTP_USER || 'info.blacktether@gmail.com';
+  const from = process.env.MAIL_FROM || user;
   if (!pass || !siteUrl()) return res.status(202).json({ ok: true, sent: false, reason: 'not_configured' });
 
   const last = recent.get(email);
@@ -48,8 +49,8 @@ export default async function handler(req: Req, res: Res) {
         .replaceAll('{{PIXEL_URL}}', trackUrl('open', email));
     const transport = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass } });
     await transport.sendMail({
-      from: `"Hesham Yassin, BlackTether" <${user}>`,
-      replyTo: user,
+      from: `"Hesham Yassin, BlackTether" <${from}>`,
+      replyTo: from,
       to: email,
       subject: SUBJECT,
       text: fill(TEXT),
