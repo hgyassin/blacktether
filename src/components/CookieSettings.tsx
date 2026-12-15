@@ -77,7 +77,7 @@ export function CookieSettingsButton({ className = '' }: { className?: string })
           Cookie settings
         </h2>
         <p className="mt-3 text-[14px] leading-relaxed">
-          Essential cookies keep this site working and are always on. With your permission we also use HubSpot analytics cookies to understand which pages are useful and to connect your
+          Essential cookies keep this site working and are always on. With your permission we also use analytics cookies from a third-party CRM and analytics tool to understand which pages are useful and to connect your
           waitlist request to your visit.{' '}
           <a href="/privacy" className="text-ink underline underline-offset-2">
             Privacy Policy

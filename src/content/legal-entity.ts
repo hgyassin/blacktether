@@ -3,8 +3,8 @@
  * ⚠️ Bracketed values are placeholders: confirm them before launch (see README → "Before launch").
  */
 export const ENTITY = {
-  name: 'BlackTether Security Ltd.',
-  short: 'BlackTether Security Ltd.',
+  name: 'BlackTether Security',
+  short: 'BlackTether Security',
   jurisdiction: 'England and Wales',
   companyNumber: '[company number]',
   registeredOffice: '[registered office address]',

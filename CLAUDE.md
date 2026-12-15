@@ -16,10 +16,10 @@ They do it with **no code changes**, **in-memory PII masking** and **pay only fo
 
 Tagline **"Agentic security for agentic AI"** (no period) · slogan **"Protect agents, and the World."** (`BRAND` in `copy.ts`).
 
-The legal and company name is **"BlackTether Security Ltd."** everywhere in copy, forms, HubSpot and email. Only the wordmark in the nav and
+The legal and company name is **"BlackTether Security"** everywhere in copy, forms, HubSpot and email. Only the wordmark in the nav and
 footer is plain **"BlackTether"** (one word, capital B and T). The repository is `hgyassin/blacktether`, the Vercel project is `blacktether` and the live host is
 `https://blacktethersecurity.com` (domain registered at name.com in December 2026; `blacktether.vercel.app` stays as a fallback). The company mailbox, HubSpot owner login and Google
-calendar are `info.blacktether@gmail.com` until the Google Workspace cutover on the new domain is finished (`docs/HUBSPOT_SETUP.md` "Custom domain cutover"). One slug is still the founder's: the HubSpot meetings link
+calendar are `hesham@blacktethersecurity.com` (Google Workspace; aliases `hello@` = follow-up sender, `founders@`, `sales@`, `legal@`, `security@`). One slug is still the founder's: the HubSpot meetings link
 `https://meetings-eu1.hubspot.com/hesham-yassin` (changing it needs HubSpot Starter). HubSpot's own copies of the old name are listed in
 `docs/HUBSPOT_SETUP.md` ("Rename to BlackTether").
 
@@ -223,7 +223,7 @@ Never paraphrase. Section copy:
   - one body paragraph (`CLIMAX.body`); no manifesto and no drawing;
   - the CTA `Join the Founders Waitlist` → `/waitlist` (the form lives only there);
   - the footer (`FOOTER`): wordmark + slogan; `Privacy Policy • Terms of Use • Cookie Settings`; **Our mission** (bold)
-    and the mission text; legal line `© 2026 BlackTether Security Ltd., Agentic security for agentic AI`
+    and the mission text; legal line `© 2026 BlackTether Security, Agentic security for agentic AI`
 - **Waitlist option labels** must match the HubSpot property labels exactly (see §7).
 
 ## 6. The page, section by section
@@ -256,12 +256,12 @@ word-by-word H1, sub), and the same ink `SiteFooter` band (seam, footer, dot fie
    - Posts the same email to **"BlackTether Founders Waitlist – Step 2 (Discovery answers)"** (`585e0eeb-3bf7-48b0-bb09-4c97d50f1ac9`), which has **no** email.
    - HubSpot de-duplicates by email, so the contact is enriched, not duplicated.
    **Follow-up email:** `requestFollowUpEmail()` (`lib/hubspot.ts`, skipped in dev/`?demo`) posts the email to the Vercel function
-   `api/send-followup.ts`, which sends the copy in `api/_lib/followup-template.ts` from info.blacktether@gmail.com over Gmail SMTP.
+   `api/send-followup.ts`, which sends the copy in `api/_lib/followup-template.ts` from `hello@blacktethersecurity.com` (`MAIL_FROM`) over Google SMTP, logging in as `hesham@blacktethersecurity.com` (`SMTP_USER`).
    `api/t.ts` is the open pixel and click redirect; both log notes on the HubSpot contact. Everything is server-only and
    is configured and tested in production; it no-ops without its env vars (`SMTP_PASS` = Google app password, `TRACKING_SECRET` = self-generated random string, `HUBSPOT_PRIVATE_APP_TOKEN` = a HubSpot Service Key, `SMTP_USER` (mailbox), optional `MAIL_FROM`, `SITE_URL=https://blacktethersecurity.com`; full table in
    `docs/HUBSPOT_SETUP.md` §8). Never use a `VITE_` prefix for these.
 3. **Step 3:** confirmation, then the button to `/book?email=…`. That is the branded page wrapping the HubSpot Meetings scheduler
-   (one-on-one, 15 min, Mon–Fri 12:00–15:00, 15-min buffer, synced with info.blacktether@gmail.com;
+   (one-on-one, 15 min, Mon–Fri 12:00–15:00, 15-min buffer, synced with hesham@blacktethersecurity.com;
    demo page `https://meetings-eu1.hubspot.com/hesham-yassin`). `/book` also calls `identifyFromUrl()`, so visits from
    the follow-up email are attached to the contact.
 

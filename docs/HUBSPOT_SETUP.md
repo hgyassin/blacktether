@@ -8,11 +8,11 @@ account changes.
 
 | | Demo account (today) | Production account (after the custom domain) |
 |---|---|---|
-| Owner login | info.blacktether@gmail.com (the BlackTether mailbox) | a business mailbox on the custom domain, e.g. `founders@<domain>` |
+| Owner login | hesham@blacktethersecurity.com (Google Workspace mailbox) | the same, on the company's own account if it moves |
 | Portal ID | **149939075** | new: read it from Settings → Account Defaults |
 | Data centre | **EU** (`app-eu1.hubspot.com`, scripts on `js-eu1.hs-scripts.com`) | choose **EU** again at sign-up: it cannot be changed later |
 | Site | https://blacktethersecurity.com (Vercel project `blacktether`; `blacktether.vercel.app` stays as the fallback host) | `https://<domain>` |
-| Calendar / mailbox | the Google Workspace mailbox on blacktethersecurity.com (see "Custom domain cutover"); until the cutover: info.blacktether@gmail.com | the business Google Workspace calendar |
+| Calendar / mailbox | the Google Workspace mailbox hesham@blacktethersecurity.com | the same |
 
 The demo account stays live for a few early contacts. Nothing is copied between accounts automatically, so export the
 demo contacts (Contacts → Export, all properties) just before the switch and import them into the new account after §1.
@@ -51,14 +51,14 @@ demo portal now; the new account gets the new names from the start:
    *Wayfarers Founders Waitlist – Step 2 (Discovery answers)* → `BlackTether Founders Waitlist – Step 2 (Discovery answers)`.
    The GUIDs do not change, so the site keeps submitting to the same forms; nothing to redeploy.
 2. The Step 1 form's **Simple follow-up email**: paste `docs/hubspot/follow-up-email.txt` again (new name in the
-   subject, body, sign-off and footer). From name: `BlackTether Security Ltd.`.
+   subject, body, sign-off and footer). From name: `BlackTether Security`.
 3. The company name and email footer (the list below).
 4. The meetings page (§4): internal name and meeting title. Changing the page **slug** changes the meetings URL:
    if you do, put the new URL in `src/config.ts` (`VITE_HUBSPOT_MEETINGS_URL`) and §11.
 5. Settings → **Account Defaults → Branding**: upload `docs/brand/logo-mark-1024.png` as the logo (§4 step 6).
 6. Optional: name the Service Key (§10) `blacktether-site-admin`.
 
-Done by the owner in December 2026: HubSpot account email, calendar and meetings now use **info.blacktether@gmail.com**;
+Done by the owner in December 2026: HubSpot account email, calendar and meetings now use **hesham@blacktethersecurity.com**;
 the GitHub repository (`hgyassin/blacktether`), the Vercel project and the live URL (`blacktether.vercel.app`) were renamed.
 Still on the old slug: the meetings link `https://meetings-eu1.hubspot.com/hesham-yassin` (changing the slug needs the
 HubSpot Starter plan; the founder holds the meetings, so it stays until then).
@@ -68,19 +68,19 @@ its emails, which is not wanted before there are validated customers. Step 1 of 
 HubSpot, and the site's own function `api/send-followup.ts` sends the email (§8). Do **not** add a Simple follow-up
 email to the Step 1 form; step 2 of the list above no longer applies.
 
-### Company name in HubSpot: "BlackTether Security Ltd."
+### Company name in HubSpot: "BlackTether Security"
 
-The site, the forms' consent text and both email files say **BlackTether Security Ltd.** (the wordmark alone is
+The site, the forms' consent text and both email files say **BlackTether Security** (the wordmark alone is
 "BlackTether"). The tagline is **Agentic security for agentic AI** (no period); the slogan is **Protect agents, and
 the World.** HubSpot holds the name in a few places that only the UI can change. Set each one, in the demo
 portal now and in the new account during migration:
 
-1. Settings → **Account Defaults → General** → *Company name*: `BlackTether Security Ltd.` (used in email footers).
-2. Settings → **Marketing → Email → Configuration** → *Footer*: company name `BlackTether Security Ltd.` and the address.
+1. Settings → **Account Defaults → General** → *Company name*: `BlackTether Security` (used in email footers).
+2. Settings → **Marketing → Email → Configuration** → *Footer*: company name `BlackTether Security` and the address.
 3. The follow-up email on the Step 1 form (§3): stay with the **plain-text** version. Paste `docs/hubspot/follow-up-email.txt`
-   again so the body and sign-off carry "Ltd." and the new tagline and slogan. From name: `BlackTether Security Ltd.`.
+   again so the body and sign-off carry the new tagline and slogan. From name: `BlackTether Security`.
 4. The meetings page (§4): internal name and meeting title as listed there.
-5. The cookie banner (§5): its text names no company today. If you add one, write `BlackTether Security Ltd.`.
+5. The cookie banner (§5): its text names no company today. If you add one, write `BlackTether Security`.
 
 ## 1. Contact properties (do this first)
 
@@ -123,7 +123,7 @@ The label is what you see in HubSpot.
 Settings → **Privacy & Consent → Data Privacy** → turn on data privacy settings if they are off.
 The website's Step 1 checkbox sends a "consent to process" record with this exact wording:
 
-> I agree to BlackTether Security Ltd. storing and processing these details to respond to my request,
+> I agree to BlackTether Security storing and processing these details to respond to my request,
 > as described in the Privacy Policy.
 
 No marketing subscription is ticked on the visitor's behalf. Only the 1:1 follow-up email and the
@@ -194,7 +194,7 @@ them even if step 3 is left on.
 **Done in the demo account:** https://meetings-eu1.hubspot.com/hesham-yassin (set as the default `meetingsUrl` in
 `src/config.ts`). The settings below are what to reproduce in the new account.
 
-Your Google Calendar **info.blacktether@gmail.com** is already connected, which gives you:
+Your Google Calendar **hesham@blacktethersecurity.com** is already connected, which gives you:
 
 - **Busy blocking:** HubSpot reads that calendar's free/busy, so existing events hide those slots.
 - **Calendar events:** each booking creates an event in it, so the slot shows as busy afterwards.
@@ -203,8 +203,8 @@ Steps:
 
 1. Library (or Sales) → **Meetings Scheduler** → **Create scheduling page** → **One-on-one**.
 2. **Overview**:
-   - Internal name: *BlackTether Security Ltd. — 15-Min Discovery Call*.
-   - Meeting title: `BlackTether Security Ltd. · 15-Min Discovery Call`.
+   - Internal name: *BlackTether Security — 15-Min Discovery Call*.
+   - Meeting title: `BlackTether Security · 15-Min Discovery Call`.
    - Location: *Google Meet*. That adds a Meet link to every event.
    - Description: *A sharp founder-to-founder session to review your stack priorities and lock in Founders Cohort results-based pricing.*
    - Page URL slug: e.g. `blacktether/founder-call`.
@@ -298,7 +298,7 @@ field) because they post to the Forms API themselves (§3a).
 
 **Flow.** After Step 1 reaches HubSpot, the form calls `POST /api/send-followup` (`requestFollowUpEmail` in
 `src/lib/hubspot.ts`; skipped in dev and `?demo`). The function (`api/send-followup.ts`) sends the email from
-info.blacktether@gmail.com through Gmail SMTP and logs "Email sent" as a note on the contact. The copy is
+hello@blacktethersecurity.com (logging in as hesham@) through Google SMTP and logs "Email sent" as a note on the contact. The copy is
 `api/_lib/followup-template.ts` (subject, HTML, text; placeholders `{{BOOK_URL}}`, `{{PRIVACY_URL}}`, `{{PIXEL_URL}}`).
 It goes out immediately (the old HubSpot version waited 2 minutes).
 
@@ -314,8 +314,8 @@ It goes out immediately (the old HubSpot version waited 2 minutes).
 
 | Variable | Value |
 |---|---|
-| `SMTP_PASS` | a Google **app password** (never the account password; Gmail SMTP rejects it) for info.blacktether@gmail.com (Google Account → Security → 2-Step Verification on → App passwords). Without it the function does nothing. |
-| `SMTP_USER` | the mailbox that logs in to Google SMTP; defaults to `info.blacktether@gmail.com`, becomes the Workspace mailbox = `hesham@blacktethersecurity.com` at the cutover (the real Workspace user; an alias cannot log in) |
+| `SMTP_PASS` | a Google **app password** (never the account password; Google SMTP rejects it) for hesham@blacktethersecurity.com (Google Account → Security → 2-Step Verification on → App passwords). Without it the function does nothing. |
+| `SMTP_USER` | the mailbox that logs in to Google SMTP; = `hesham@blacktethersecurity.com` (the real Workspace user; an alias cannot log in) |
 | `MAIL_FROM` | optional visible sender = `hello@blacktethersecurity.com`: the follow-up email's visible sender and reply-to. It must be added in the hesham@ Gmail settings → Accounts → **Send mail as** (the alias, "Treat as an alias" ticked), otherwise Google rewrites the sender to hesham@. Meeting confirmations and calendar invites are sent by HubSpot/Google Calendar from the connected calendar account, not by this function |
 | `TRACKING_SECRET` | a long random string you generate yourself, e.g. `openssl rand -base64 32` (signs tracking links; tracking is ignored without it) |
 | `HUBSPOT_PRIVATE_APP_TOKEN` | a HubSpot **Service Key** (bearer token, contacts read/write scopes; §10) with contact read/write and note (`crm.objects.contacts.*`) scopes. Without it, mails still send but nothing is logged, and the "contact must exist" guard is off. |
@@ -360,8 +360,8 @@ The token is a secret: keep it in a password manager or a server-only env var, n
 | Meetings link | `src/config.ts` (`VITE_HUBSPOT_MEETINGS_URL`) | `https://meetings-eu1.hubspot.com/hesham-yassin` |
 | Site host in the email | none hard-coded: `SITE_URL` or Vercel's production host (`api/_lib/common.ts`) | `blacktethersecurity.com` |
 | Site URLs in meta / OG tags | built by `vite.config.ts` from `SITE_URL` or Vercel's production host | `blacktethersecurity.com` |
-| Consent wording (entity name) | `CONSENT_TEXT` in `src/lib/hubspot.ts`, §2 | `BlackTether Security Ltd.` |
-| Company name, tagline, slogan | `src/content/copy.ts` (`BRAND`, `FOOTER`), `src/content/legal-entity.ts`, the five `index.html` files, both email files | `BlackTether Security Ltd.` · `Agentic security for agentic AI` · `Protect agents, and everything they touch.` |
+| Consent wording (entity name) | `CONSENT_TEXT` in `src/lib/hubspot.ts`, §2 | `BlackTether Security` |
+| Company name, tagline, slogan | `src/content/copy.ts` (`BRAND`, `FOOTER`), `src/content/legal-entity.ts`, the five `index.html` files, both email files | `BlackTether Security` · `Agentic security for agentic AI` · `Protect agents, and everything they touch.` |
 
 All of these are public values; Vercel env vars override the defaults without a code change.
 
@@ -382,6 +382,6 @@ All of these are public values; Vercel env vars override the defaults without a 
    shows the email open, the click and a page view of `/book` (allow a few minutes).
 5. Book a slot:
    - the confirmation email and Google invite arrive;
-   - the event appears in info.blacktether@gmail.com;
+   - the event appears in hesham@blacktethersecurity.com;
    - the slot disappears from the page.
 6. In a private window, the cookie banner shows. Footer → *Cookie Settings* re-opens it.

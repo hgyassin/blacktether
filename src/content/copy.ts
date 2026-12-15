@@ -135,7 +135,7 @@ export const HERO_FILM = {
       { name: 'Repos', assets: ['support-bot', 'web-client', 'infra', 'sdk-js', 'prompts'] },
       { name: 'Cloud', assets: ['s3://exports', 'k8s-prod', 'gcs://logs', 'redis', 'edge-fn'] },
       { name: 'People', assets: ['cto', 'devops', 'ml-eng', 'support', 'intern'] },
-      { name: 'Vendors', assets: ['Stripe', 'Zendesk', 'Slack', 'HubSpot', 'LLM API'] },
+      { name: 'Vendors', assets: ['Stripe', 'Zendesk', 'Slack', 'CRM', 'LLM API'] },
       { name: 'Leaks', assets: ['ghp_ token', '.env.staging', 'sourcemap', 'jwt secret', 'paste'] },
     ],
     /** the attack path, as [category, asset] pairs, ending in the crown jewel */
@@ -173,6 +173,6 @@ export const BRAND = {
 export const FOOTER = {
   missionLabel: 'Our mission',
   mission:
-    'At BlackTether Security Ltd., our autonomous outside-in adversaries expose vulnerabilities today, while forging the intelligence for defensive operations to protect agents, and the World.',
-  legal: '© 2026 BlackTether Security Ltd., Agentic security for agentic AI',
+    'At BlackTether Security, our autonomous outside-in adversaries expose vulnerabilities today, while forging the intelligence for defensive operations to protect agents, and the World.',
+  legal: '© 2026 BlackTether Security, Agentic security for agentic AI',
 };

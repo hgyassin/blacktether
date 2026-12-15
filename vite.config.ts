@@ -23,6 +23,7 @@ export default defineConfig({
         home: resolve(__dirname, 'index.html'),
         privacy: resolve(__dirname, 'privacy/index.html'),
         terms: resolve(__dirname, 'terms/index.html'),
+        cookies: resolve(__dirname, 'cookies/index.html'),
         book: resolve(__dirname, 'book/index.html'),
         waitlist: resolve(__dirname, 'waitlist/index.html'),
       },

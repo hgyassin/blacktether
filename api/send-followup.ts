@@ -5,7 +5,7 @@ import { findContactId, logNote, siteUrl, trackUrl, validWorkEmail } from './_li
 /**
  * POST /api/send-followup  { email }
  * Called by the waitlist form right after Step 1 reached HubSpot. Sends the founder follow-up email from
- * the company mailbox (SMTP_USER, default info.blacktether@gmail.com; Google SMTP with an app password). MAIL_FROM optionally sets the visible sender alias. Safe by default: without SMTP_PASS it does nothing.
+ * the company mailbox (SMTP_USER, default hesham@blacktethersecurity.com; Google SMTP with an app password). MAIL_FROM optionally sets the visible sender alias. Safe by default: without SMTP_PASS it does nothing.
  * Guards: fixed template (no caller-supplied content), work emails only, HubSpot contact must exist
  * (when HUBSPOT_PRIVATE_APP_TOKEN is set), one email per address per hour per warm instance.
  */
@@ -23,7 +23,7 @@ export default async function handler(req: Req, res: Res) {
   if (!validWorkEmail(email)) return res.status(400).json({ ok: false, error: 'invalid_email' });
 
   const pass = process.env.SMTP_PASS;
-  const user = process.env.SMTP_USER || 'info.blacktether@gmail.com';
+  const user = process.env.SMTP_USER || 'hesham@blacktethersecurity.com';
   const from = process.env.MAIL_FROM || user;
   if (!pass || !siteUrl()) return res.status(202).json({ ok: true, sent: false, reason: 'not_configured' });
 

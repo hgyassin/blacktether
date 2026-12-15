@@ -81,8 +81,8 @@ function Privacy() {
       <p>We share personal data only with:</p>
       <ul>
         <li>
-          <strong>Sub-processors</strong> that host and support our website, CRM and Platform under written contracts — including HubSpot (CRM, forms, scheduling and email),
-          Google (calendar and workspace services used to schedule meetings) and Vercel (website hosting), and our cloud hosting providers.
+          <strong>Sub-processors</strong> that host and support our website, CRM and Platform under written contracts — including a third-party CRM and analytics tool (forms, contact management and scheduling),
+          a calendar and workspace provider (email and meetings) and a website hosting provider, and our cloud hosting providers.
         </li>
         <li>
           <strong>AI model providers</strong> used to deliver Platform features. Personal data encountered during testing is masked in memory at runtime and sanitised and anonymised
@@ -131,9 +131,9 @@ function Privacy() {
 
       <h2>11. Cookies</h2>
       <p>
-        Our website uses essential cookies to function and, with your consent, analytics and marketing cookies set by HubSpot (such as <code>hubspotutk</code>) to understand usage and
+        Our website uses essential cookies to function and, with your consent, analytics and marketing cookies set by our third-party CRM and analytics tool to understand usage and
         connect your waitlist submission to your visit. You can control non-essential cookies through our cookie banner — reopen it at any time with “Cookie Settings” in the footer — or
-        through your browser.
+        through your browser. More detail is in our <a href="/cookies">Cookie Policy</a>.
       </p>
 
       <h2>12. Changes to this policy</h2>

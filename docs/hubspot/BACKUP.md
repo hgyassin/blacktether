@@ -1,6 +1,6 @@
-# HubSpot assets backup (portal 149939075, EU1, "BlackTether Security Ltd.")
+# HubSpot assets backup (portal 149939075, EU1, "BlackTether Security")
 
-Snapshot taken December 2026, after the BlackTether rename and the move to info.blacktether@gmail.com.
+Snapshot taken December 2026, after the BlackTether rename and the move to the Google Workspace mailbox hesham@blacktethersecurity.com.
 
 | Asset | Backed up as | How it was verified |
 |---|---|---|
@@ -9,4 +9,4 @@ Snapshot taken December 2026, after the BlackTether rename and the move to info.
 | Contact properties `founder_stage_profile`, `current_security_tool`, `primary_security_trigger` | `properties.json` | read live from the portal (names, labels, option values) |
 | Follow-up email | **no longer in HubSpot.** Sent by `api/send-followup.ts`; copy in `api/_lib/followup-template.ts` (and the legacy `follow-up-email.html/.txt`) | n/a |
 | Meetings link `https://meetings-eu1.hubspot.com/hesham-yassin` | referenced in `src/config.ts` | the slug can only be changed on the Starter plan; meetings are held by the founder, so it stays |
-| Calendar / account email | info.blacktether@gmail.com | set by the owner in HubSpot |
+| Calendar / account email | hesham@blacktethersecurity.com | set by the owner in HubSpot |
