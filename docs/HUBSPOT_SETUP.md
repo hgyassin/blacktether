@@ -267,9 +267,9 @@ Order (the site keeps working on `blacktether.vercel.app` throughout):
 1. **Vercel**: Project → Settings → Domains → add `blacktethersecurity.com` (primary) and `www.blacktethersecurity.com` (redirect to apex). Vercel shows the DNS records to create.
 2. **name.com DNS**: add exactly those records (usually `A  @  76.76.21.21` and `CNAME  www  cname.vercel-dns.com`; use the values Vercel shows).
 3. **Vercel env var** `SITE_URL=https://blacktethersecurity.com`, then redeploy (emails and OG images use it).
-4. **Workspace**: create the mailbox (e.g. `hesham@`), add aliases `info@`, `founders@`, `legal@`, `security@`. Admin console → verify the domain (name.com TXT) and set the MX records Google shows.
-5. **Email authentication** (DNS at name.com): SPF `TXT @ "v=spf1 include:_spf.google.com ~all"`; DKIM: Admin console → Apps → Google Workspace → Gmail → Authenticate email → generate, publish the TXT it shows, click Start authentication; DMARC `TXT _dmarc "v=DMARC1; p=none; rua=mailto:<mailbox>"` (tighten to `quarantine` after a few weeks of clean reports).
-6. **Send from the new mailbox**: turn on 2-Step Verification for it, create a Google app password, and in Vercel set `SMTP_USER` (the mailbox) and `SMTP_PASS` (the new app password); optionally `MAIL_FROM`. Revoke the old Gmail app password. Redeploy.
+4. **Workspace**: the mailbox is `hesham@blacktethersecurity.com` with aliases `hello@`, `founders@`, `legal@`, `security@`, `sales@`. Admin console → verify the domain (name.com TXT) and set the MX records Google shows.
+5. **Email authentication** (DNS at name.com): SPF `TXT @ "v=spf1 include:_spf.google.com ~all"`; DKIM: Admin console → Apps → Google Workspace → Gmail → Authenticate email → generate, publish the TXT it shows, click Start authentication; DMARC `TXT _dmarc "v=DMARC1; p=none; rua=mailto:hesham@blacktethersecurity.com"` (tighten to `quarantine` after a few weeks of clean reports).
+6. **Send from the new mailbox**: turn on 2-Step Verification for it, create a Google app password, and in Vercel set `SMTP_USER` and `SMTP_PASS` (the new app password); `MAIL_FROM=hello@blacktethersecurity.com` (see below). Revoke the old Gmail app password. Redeploy.
 7. **HubSpot**: account email and connected calendar → the new mailbox (re-run the meetings page calendar connection, §4); Tracking code → Site domains (§6); Cookie banner domain (§5); Company website (§6).
 8. **Fill the legal placeholders** (`src/content/legal-entity.ts`: `legalEmail`, `securityEmail`) with the new aliases once they exist.
 9. **Warm-up**: send a handful of 1:1 emails a day for the first weeks; Workspace is not for bulk campaigns (about 2,000 messages a day cap), use a sending service on this domain for campaigns later.
@@ -315,8 +315,8 @@ It goes out immediately (the old HubSpot version waited 2 minutes).
 | Variable | Value |
 |---|---|
 | `SMTP_PASS` | a Google **app password** (never the account password; Gmail SMTP rejects it) for info.blacktether@gmail.com (Google Account → Security → 2-Step Verification on → App passwords). Without it the function does nothing. |
-| `SMTP_USER` | the mailbox that logs in to Google SMTP; defaults to `info.blacktether@gmail.com`, becomes the Workspace mailbox (e.g. `hesham@blacktethersecurity.com`) at the cutover |
-| `MAIL_FROM` | optional visible sender (an alias such as `founders@blacktethersecurity.com`; it must be added as a "Send mail as" alias in that mailbox, else leave unset) |
+| `SMTP_USER` | the mailbox that logs in to Google SMTP; defaults to `info.blacktether@gmail.com`, becomes the Workspace mailbox = `hesham@blacktethersecurity.com` at the cutover (the real Workspace user; an alias cannot log in) |
+| `MAIL_FROM` | optional visible sender = `hello@blacktethersecurity.com`: the follow-up email's visible sender and reply-to. It must be added in the hesham@ Gmail settings → Accounts → **Send mail as** (the alias, "Treat as an alias" ticked), otherwise Google rewrites the sender to hesham@. Meeting confirmations and calendar invites are sent by HubSpot/Google Calendar from the connected calendar account, not by this function |
 | `TRACKING_SECRET` | a long random string you generate yourself, e.g. `openssl rand -base64 32` (signs tracking links; tracking is ignored without it) |
 | `HUBSPOT_PRIVATE_APP_TOKEN` | a HubSpot **Service Key** (bearer token, contacts read/write scopes; §10) with contact read/write and note (`crm.objects.contacts.*`) scopes. Without it, mails still send but nothing is logged, and the "contact must exist" guard is off. |
 | `SITE_URL` | `https://blacktethersecurity.com` after the cutover (no trailing slash). Used for links in emails and OG image URLs; defaults to Vercel's production host. |

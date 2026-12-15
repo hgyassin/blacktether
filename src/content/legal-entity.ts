@@ -9,8 +9,8 @@ export const ENTITY = {
   companyNumber: '[company number]',
   registeredOffice: '[registered office address]',
   icoReference: '[ICO registration reference]',
-  legalEmail: '[legal contact email]',
-  securityEmail: '[security contact email]',
+  legalEmail: 'legal@blacktethersecurity.com',
+  securityEmail: 'security@blacktethersecurity.com',
   privacyUpdated: '7 December 2026',
   termsUpdated: '7 December 2026',
 };
