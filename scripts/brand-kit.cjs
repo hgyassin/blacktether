@@ -134,10 +134,11 @@ const fonts = `@font-face{font-family:Inter;src:url(${font('@fontsource-variable
 const hairline = 'inset 0 0 0 2px rgba(251,246,241,.25)';
 const aurora = 'linear-gradient(100deg,#d77757 0%,#f2b394 30%,#fbeee6 55%,#d6aad6 80%,#e8826e 100%)';
 // the obsidian mascot needs light behind it on ink: a soft aurora glow
-const glow = (size) =>
-  `<div style="position:absolute;left:50%;top:52%;width:${size}px;height:${size}px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(242,179,148,.55),rgba(215,119,87,.28) 45%,rgba(214,170,214,.12) 70%,transparent)"></div>`;
-const mascotAt = (width, withGlow) =>
-  `<div style="position:relative;width:${width}px">${withGlow ? glow(width * 1.7) : ''}<div style="position:relative">${mascot.svg}</div></div>`;
+// k = strength: the covers use a stronger glow so the obsidian figure separates clearly from the ink (low vision)
+const glow = (size, k = 1) =>
+  `<div style="position:absolute;left:50%;top:52%;width:${size}px;height:${size}px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(242,179,148,${Math.min(1, 0.55 * k)}),rgba(215,119,87,${Math.min(1, 0.28 * k)}) 45%,rgba(214,170,214,${Math.min(1, 0.12 * k)}) 70%,transparent)"></div>`;
+const mascotAt = (width, withGlow, k = 1) =>
+  `<div style="position:relative;width:${width}px">${withGlow ? glow(width * (k > 1 ? 2 : 1.7), k) : ''}<div style="position:relative">${mascot.svg}</div></div>`;
 const brandRow = (size, dark) =>
   `<div style="display:flex;align-items:center;gap:${size * 0.36}px"><div style="width:${fx((size * 1.15 * BOX.w) / BOX.h)}px;display:flex">${logo(dark ? C.paper : C.ink)}</div><span class="word" style="font-size:${size}px;color:${dark ? C.paper : C.ink}">${COPY.wordmark}</span></div>`;
 const field = (h, opacity = 1) => `<canvas class="f" style="height:${h}px;opacity:${opacity}"></canvas>`;
@@ -216,7 +217,7 @@ const cover = (w, h, [sx, sy, sw, sh], fieldH) => {
         <div style="margin-top:${fx(t * 0.28)}px;font-size:${fx(t)}px;line-height:1;letter-spacing:-.045em;font-weight:600">${COPY.tagline}</div>
         <div class="eye" style="margin-top:${fx(t * 0.42)}px;font-size:${fx(Math.max(11, t * 0.3))}px;color:${C.muted}">${COPY.slogan} <span style="color:${C.ember}">·</span> ${COPY.url}</div>
       </div>
-      ${mascotAt(mw, true)}
+      ${mascotAt(mw, true, 1.7)}
     </div></div>`,
   );
 };
