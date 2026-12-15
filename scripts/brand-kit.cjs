@@ -11,6 +11,7 @@
  *   docs/brand/logo-lockup-ink.png, logo-lockup-paper.png    mark + wordmark, transparent
  *   docs/brand/mascot.svg, mascot-1024.png                   the mascot, from the `mascot` sprite in voxel.tsx
  *   docs/brand/ad-square-1080x1080.png, ad-landscape-1200x628.png, ad-story-1080x1920.png
+ *   docs/brand/social/                                       profile pictures and covers for X, YouTube, Instagram, LinkedIn
  *
  * The SVGs need nothing but Node. The PNGs are screenshots, so the `playwright` package and its Chromium must
  * be resolvable (pre-installed in Claude cloud sessions; locally: `npm i --no-save playwright && npx playwright
@@ -114,6 +115,7 @@ const COPY = {
   tagline: 'Agentic security for agentic AI',
   slogan: 'Protect agents, and the World.',
   wordmark: 'BlackTether',
+  url: 'blacktethersecurity.com',
 };
 
 let chromium;
@@ -191,6 +193,46 @@ const ads = {
   ],
 };
 
+/* ---------------------------------------------------------------- social profiles and covers */
+
+// Profile pictures: the paper mark on ink, small enough to survive every platform's circle crop.
+const profile = (n) =>
+  `<body style="margin:0;width:${n}px;height:${n}px;background:${C.ink};display:grid;place-items:center"><div style="width:${fx((n * 0.5 * BOX.w) / BOX.h)}px;display:flex">${logo(C.paper)}</div></body>`;
+
+// Covers: ink, the ember wave field, and the content kept inside the platform's safe area (the part every
+// device shows and the profile picture never covers). safe = [x, y, w, h].
+const cover = (w, h, [sx, sy, sw, sh], fieldH) => {
+  const mw = Math.round(sh * 0.95 * (mascot.w / mascot.h));
+  const tw = sw - mw - sh * 0.25;
+  const t = Math.min(sh * 0.22, tw / (COPY.tagline.length * 0.5));
+  return page(
+    w,
+    h,
+    `<div style="background:${C.ink};width:100%;height:100%;color:${C.paper}">
+    ${field(fieldH, 0.55)}
+    <div style="position:absolute;left:${sx}px;top:${sy}px;width:${sw}px;height:${sh}px;display:flex;align-items:center;justify-content:space-between">
+      <div style="width:${fx(tw)}px">
+        <div class="word" style="font-size:${fx(t * 0.62)}px;color:${C.paper}">${COPY.wordmark}</div>
+        <div style="margin-top:${fx(t * 0.28)}px;font-size:${fx(t)}px;line-height:1;letter-spacing:-.045em;font-weight:600">${COPY.tagline}</div>
+        <div class="eye" style="margin-top:${fx(t * 0.42)}px;font-size:${fx(Math.max(11, t * 0.3))}px;color:${C.muted}">${COPY.slogan} <span style="color:${C.ember}">·</span> ${COPY.url}</div>
+      </div>
+      ${mascotAt(mw, true)}
+    </div></div>`,
+  );
+};
+
+const social = {
+  // [width, height, html]
+  'x-profile-400x400': [400, 400, profile(400)],
+  'x-header-1500x500': [1500, 500, cover(1500, 500, [430, 70, 1000, 360], 170)],
+  'youtube-profile-800x800': [800, 800, profile(800)],
+  'youtube-banner-2560x1440': [2560, 1440, cover(2560, 1440, [507, 508, 1546, 423], 420)],
+  'instagram-profile-1080x1080': [1080, 1080, profile(1080)],
+  'linkedin-logo-400x400': [400, 400, profile(400)],
+  'linkedin-company-cover-1128x191': [1128, 191, cover(1128, 191, [250, 22, 850, 147], 70)],
+  'linkedin-personal-banner-1584x396': [1584, 396, cover(1584, 396, [470, 50, 1060, 296], 130)],
+};
+
 (async () => {
   const browser = await chromium.launch();
   const shot = async (w, h, html, file, transparent = false) => {
@@ -212,5 +254,7 @@ const ads = {
   const mw = Math.round((1024 * 0.86 * mascot.w) / mascot.h);
   await shot(1024, 1024, `<body style="margin:0;background:transparent;display:grid;place-items:center;width:1024px;height:1024px"><div style="width:${mw}px">${mascot.svg}</div></body>`, 'docs/brand/mascot-1024.png', true);
   for (const [name, [w, h, body]] of Object.entries(ads)) await shot(w, h, page(w, h, body), `docs/brand/${name}.png`);
+  fs.mkdirSync(out('docs/brand/social'), { recursive: true });
+  for (const [name, [w, h, html]] of Object.entries(social)) await shot(w, h, html, `docs/brand/social/${name}.png`);
   await browser.close();
 })();
