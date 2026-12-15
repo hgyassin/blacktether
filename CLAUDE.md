@@ -14,7 +14,7 @@ AI-native products before an enterprise buyer or an attacker does:
 
 They do it with **no code changes**, **in-memory PII masking** and **pay only for verified vulnerabilities**.
 
-Tagline **"Agentic security for agentic AI"** (no period) · slogan **"Protect agents, and everything they touch."** (`BRAND` in `copy.ts`).
+Tagline **"Agentic security for agentic AI"** (no period) · slogan **"Protect agents, and the World."** (`BRAND` in `copy.ts`).
 
 The legal and company name is **"BlackTether Security Ltd."** everywhere in copy, forms, HubSpot and email. Only the wordmark in the nav and
 footer is plain **"BlackTether"** (one word, capital B and T). The repository is `hgyassin/blacktether`, the Vercel project is `blacktether` and the live host is
@@ -219,7 +219,7 @@ Never paraphrase. Section copy:
   - 4 value cards (see `VALUE_CARDS`).
 - **S4 Climax:**
   - eyebrow `PRIVATE MVP COHORT`;
-  - H2 `Protect AI Agents, and everything they touch.`;
+  - H2 `Protect AI Agents, and the World.`;
   - one body paragraph (`CLIMAX.body`); no manifesto and no drawing;
   - the CTA `Join the Founders Waitlist` → `/waitlist` (the form lives only there);
   - the footer (`FOOTER`): wordmark + slogan; `Privacy Policy • Terms of Use • Cookie Settings`; **Our mission** (bold)

@@ -159,7 +159,7 @@ export const HERO_FILM = {
 
 export const CLIMAX = {
   eyebrow: 'PRIVATE MVP COHORT',
-  headline: 'Protect AI Agents, and everything they touch.',
+  headline: 'Protect AI Agents, and the World.',
   body: [
     'We are onboarding a select group of AI-native startup founders and security leaders into our private MVP program. Apply now for priority outside-in offensive pentesting, direct architectural input and locked-in results-based pricing.',
   ],
@@ -167,12 +167,12 @@ export const CLIMAX = {
 
 export const BRAND = {
   tagline: 'Agentic security for agentic AI',
-  slogan: 'Protect agents, and everything they touch.',
+  slogan: 'Protect agents, and the World.',
 };
 
 export const FOOTER = {
   missionLabel: 'Our mission',
   mission:
-    'At BlackTether Security Ltd., our autonomous outside-in adversaries expose vulnerabilities today, while forging the intelligence for defensive operations to protect agents, and everything they touch.',
+    'At BlackTether Security Ltd., our autonomous outside-in adversaries expose vulnerabilities today, while forging the intelligence for defensive operations to protect agents, and the World.',
   legal: '© 2026 BlackTether Security Ltd., Agentic security for agentic AI',
 };

@@ -72,7 +72,7 @@ email to the Step 1 form; step 2 of the list above no longer applies.
 
 The site, the forms' consent text and both email files say **BlackTether Security Ltd.** (the wordmark alone is
 "BlackTether"). The tagline is **Agentic security for agentic AI** (no period); the slogan is **Protect agents, and
-everything they touch.** HubSpot holds the name in a few places that only the UI can change. Set each one, in the demo
+the World.** HubSpot holds the name in a few places that only the UI can change. Set each one, in the demo
 portal now and in the new account during migration:
 
 1. Settings → **Account Defaults → General** → *Company name*: `BlackTether Security Ltd.` (used in email footers).

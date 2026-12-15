@@ -112,7 +112,7 @@ const COPY = {
   cta: 'Join the Founders Waitlist',
   eyebrow: 'Private MVP cohort now open',
   tagline: 'Agentic security for agentic AI',
-  slogan: 'Protect agents, and everything they touch.',
+  slogan: 'Protect agents, and the World.',
   wordmark: 'BlackTether',
 };
 
